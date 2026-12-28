@@ -6,9 +6,9 @@
 - **Loop:** orchestrator (Opus 5.6) → `feature-builder` (Sonnet 5.6) → `reviewer` (Sonnet 5.6) PASS → commit.
 - **Git:** public repo `https://github.com/varunamitabh/rec-sys.git` (`origin`), with `main` and `xm-t1-blind-test`. Further pushes need the user's yes. Work happens on task branches; merging into `main` needs the user's yes.
 
-## Resume here (state on 2026-12-27, end of the second session)
+## Resume here (state on 2026-12-27, third session)
 
-Steps 1.4 and 1.5 are finished. Nothing is running and nothing is uncommitted. Next is **1.7**, which needs the user's answer to Q3b first.
+Step **1.7** is being built in `.worktrees/t1-blind-test`; check `git status` there and `dev/t1-blind-test/BUILD_LOG.md`. Its rules are fixed in PLAN 1.7.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
@@ -16,7 +16,7 @@ Steps 1.4 and 1.5 are finished. Nothing is running and nothing is uncommitted. N
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
 2. **Merge `main` into the task branch** for the latest docs.
-3. **Ask Q3b** with a specific size and cap, chosen without looking at any pick. Then build 1.7. The proposal must also say: which cast counts (long TV lists and prolific voice actors link almost everything), how it combines with the existing 0.08 for a shared creator, and what the combined cap is.
+3. Finish 1.7: build → `src/catalogue.py` for real (it fetches people's names) → review → commit.
 4. Then 1.2 with 1.3 (including 1.8) → 1.6 → audit of the branch → the user's yes to merge → the user rates.
 
 ## Where T1 stands
@@ -27,7 +27,7 @@ Steps 1.4 and 1.5 are finished. Nothing is running and nothing is uncommitted. N
 | 1.1 | Text model as an explicit fifth method | **Done**, `ff142be` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
 | 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
-| 1.7 | People as a signal | Approach approved; Q3b open |
+| 1.7 | People as a signal | Approved with its size (D-15); being built |
 | 1.2 | Scorer follows the pass rule | Approved, not started |
 | 1.3 | Page keeps earlier answers | Approved, not started |
 | 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
@@ -37,8 +37,9 @@ Steps 1.4 and 1.5 are finished. Nothing is running and nothing is uncommitted. N
 
 Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14), and people as a small capped bonus (D-15).
 
-- **Q3b Size of the people bonus.** The approach is settled; the number and its cap need a yes before 1.7 is built (ENGINEERING §2.2).
-- **Q6 Where the one-line descriptions come from** (needed for 1.3, not decided). It must be open data, the same kind for every pick, and say enough to judge an unseen title. Propose a source to the user before building.
+Answered in the third session: the size of the people bonus (D-15), where descriptions come from (D-17), and the end product, a platform with user profiles (D-16).
+
+Nothing is open for T1. For Phase 2, not now: how people sign in, where their data lives, and who pays for hosting.
 
 ## Watch out for
 
@@ -81,3 +82,4 @@ Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14)
 | 2026-12-27 | T1/1.4 built, story rule refined with the user's yes, reviewed (FAIL, then PASS), vectors remade | `fbf980d` (branch) |
 | 2026-12-27 | History cleaned and first push to GitHub | this commit |
 | 2026-12-27 | T1/1.5 built and reviewed (three FAILs for missing tests, then PASS); same-story pairs 390 → 126 | `24e9fda` (branch) |
+| 2026-12-27 | User described the end product (a platform with profiles), and settled the people bonus and descriptions | this commit |
