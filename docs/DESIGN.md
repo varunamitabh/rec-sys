@@ -69,7 +69,16 @@ Read from top to bottom; the first case that applies decides.
 - The `chatbot` comparison is printed as information only. Its picks were fixed in advance, so they alone don't go through the one-per-franchise rule; 3 of its 150 slots hold two titles of one franchise.
 - **The first verdict is final** (D-13). Rating more afterwards and scoring again is allowed, but it doesn't replace the verdict.
 
-**Why 30.** A simulation made for the earlier 0 to 2 scale (RESULTS R4; to be redone for 0 to 3 in step 1.2) says how often the rule finds a real advantage: at 15 titles, 26% of the time for a 0.3-point advantage; at 35, about 60%; at 48, about 80%. More titles are better. 30 is the least worth reading.
+**Why 30.** A simulation for the 0 to 3 scale (RESULTS R7) says how often the rule finds a real advantage. The ranges come from two guesses about how much ratings vary, and "Don't know" answers lower the chances:
+
+| Usable titles | 0.3 points better | 0.45 points better |
+|---|---|---|
+| 25 | 31% to 56% | 74% to 95% |
+| **30** | 39% to 67% | 84% to 98% |
+| 35 | 47% to 76% | 90% to 99% |
+| 48 | 66% to 91% | 98% to 100% |
+
+More titles are better. 30 is the least worth reading, and with a small advantage "inconclusive" is a likely answer there. The user confirmed 30 for the new scale on 2026-12-28.
 
 ### What the test cannot show
 

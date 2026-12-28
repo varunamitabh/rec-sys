@@ -6,18 +6,19 @@
 - **Loop:** orchestrator (Opus 5.6) → `feature-builder` (Sonnet 5.6) → `reviewer` (Sonnet 5.6) PASS → commit.
 - **Git:** public repo `https://github.com/varunamitabh/rec-sys.git` (`origin`), with `main` and `xm-t1-blind-test`. Further pushes need the user's yes. Work happens on task branches; merging into `main` needs the user's yes.
 
-## Resume here (state on 2026-12-28, third session)
+## Resume here (state on 2026-12-28, end of the third session)
 
-Step 1.7 is finished. Step **1.2** (the scorer) is being built in `.worktrees/t1-blind-test`; check `git status` there and `dev/t1-blind-test/BUILD_LOG.md`.
+Step 1.7 is finished. Step **1.2** (the scorer) is built, with 594 tests passing, and **its review was still running when this was written**. It is uncommitted in `.worktrees/t1-blind-test`, on base commit `1cd36e2`. The user asked for no new work in the third session after that review.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
    git worktree add ".worktrees/t1-blind-test" xm-t1-blind-test
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
-2. **Merge `main` into the task branch** for the latest docs.
-3. Finish 1.2: build → review → commit. Then show the user the redone simulation: the 30-title minimum for the 0 to 3 scale (DESIGN §4, D-08) needs their yes before 1.6.
-4. Then 1.3 → 1.6 → audit of the branch → the user's yes to merge → the user rates.
+2. **Close step 1.2.** If `git log` on the branch has no "T1/1.2" commit, run a fresh `reviewer` on it. On PASS, commit it.
+3. **Merge `main` into the task branch** for the latest docs.
+4. **Build 1.3** (approved, with the descriptions and scale of 1.8). The minimum stays at 30.
+5. Then 1.6 → audit of the branch → the user's yes to merge → the user rates.
 
 ## Where T1 stands
 
@@ -28,7 +29,7 @@ Step 1.7 is finished. Step **1.2** (the scorer) is being built in `.worktrees/t1
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
 | 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
 | 1.7 | People as a signal | **Done**, `f4e91c9` on `xm-t1-blind-test`, PASS on the first review, real check passed |
-| 1.2 | Scorer follows the pass rule | Approved, being built |
+| 1.2 | Scorer follows the pass rule | Built, uncommitted, in review |
 | 1.3 | Page keeps earlier answers | Approved, not started |
 | 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
 | 1.6 | Rebuild once, and freeze | After all of the above |
@@ -39,12 +40,15 @@ Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14)
 
 Answered in the third session: the size of the people bonus (D-15), where descriptions come from (D-17), and the end product, a platform with user profiles (D-16).
 
-Nothing is open for T1. For Phase 2, not now: how people sign in, where their data lives, and who pays for hosting.
+The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). Nothing is open for T1. For Phase 2, not now: how people sign in, where their data lives, and who pays for hosting.
 
 ## Watch out for
 
 - **The user is rating blind (I1).** Don't tell them which method made a pick.
 - **Their ratings:** `ratings-2026-12-27.json` in this folder (git-ignored, a copy of the file in Downloads) and the browser storage behind the old `rate.html`. Never edit either (I2). The first session saw the answers; don't open them to guide a fix. The user was asked to pause rating until the new page.
+- **The first verdict is permanent.** The new scorer writes `data/verdict.json` the first time it sees 30 usable titles. Any test or browser check of scoring runs in a scratch copy, never in a checkout. Don't git-ignore that file.
+- **The new scorer stops on the answer key in the repo until 1.6,** because that key has no `embedding` picks yet.
+- **Descriptions for 1.3:** a plain word search for premise sentences also catches sentences about reception and awards, so the rule needs tests against those.
 - **`main` still has the old four-method page and scorer.** Don't run `src/build_test.py` or `src/score.py` there.
 - **`data/embeddings.npz` on the branch matches the clean story text** (made 2026-12-27, about 2 minutes). Any change to a title or its story means running `src/embed.py` again, with Ollama running.
 - **Rating effort:** at the current rate, 30 usable titles means rating about 38 of 50 (RESULTS R6).
@@ -84,3 +88,4 @@ Nothing is open for T1. For Phase 2, not now: how people sign in, where their da
 | 2026-12-27 | T1/1.5 built and reviewed (three FAILs for missing tests, then PASS); same-story pairs 390 → 126 | `24e9fda` (branch) |
 | 2026-12-27 | User described the end product (a platform with profiles), and settled the people bonus and descriptions | this commit |
 | 2026-12-28 | T1/1.7 built and reviewed (PASS). The user was told that names can also come from an English Wikipedia title, added after the first real run stopped at one unnamed actor | `f4e91c9` (branch) |
+| 2026-12-28 | T1/1.2 built and sent for review; simulation redone for the 0 to 3 scale (R7); the user kept 30 as the minimum | this commit |
