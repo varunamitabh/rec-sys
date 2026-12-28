@@ -19,7 +19,7 @@ Every step's checkpoint includes the full suite and the §11.6 lint, run from th
 
 ## T1: Make the blind test trustworthy — approved 2026-12-27 (user's answers: add the text model, pass rule, keep ratings)
 
-Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.7, 1.2, 1.3, 1.6. **1.7 and the new scale in 1.8 need their open questions answered first** (PROGRESS, "Questions for the user").
+Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.7, 1.2, 1.3, 1.6. The scale and descriptions in 1.8 and the approach in 1.7 were confirmed by the user on 2026-12-27. **The size and cap of the bonus in 1.7 still need a yes before it is built.**
 
 **Rule for 1.1, 1.2 and 1.3:** the picks of `profile`, `text`, `genre` and `chatbot` don't change, and the step proves it. Steps 1.4 and 1.5 do change picks, with the user's yes of 2026-12-27 (D-12). They are designed from the text and the facts **without looking at how the picks change**: nobody inspects picks to choose between two fixes.
 
@@ -71,19 +71,19 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Files:* `src/recommend.py`, `data/same_story.json`, tests, IMPLEMENTATION, RESULTS.
   - *Results:* `!! CHANGES RESULTS`.
 
-- [ ] **1.7 People as a signal: cast, directors, writers.** (requested by the user 2026-12-27, D-15; details **proposed, not approved**)
+- [ ] **1.7 People as a signal: cast, directors, writers.** (requested by the user 2026-12-27, D-15; approach **approved** 2026-12-27, size and cap of the bonus **not yet**)
   - *Goal:* two titles that share people can score higher, and the reason names them.
   - *Must come before 1.6.* After the freeze, a change to `profile` needs new starting titles (I3).
   - *What exists today:* a shared director, author or studio already adds 0.08. Actors aren't used.
   - *Data:* Wikidata, CC0, already in the local cache: cast for 154 of 165 films and 121 of 139 shows, voice actors for 41 of 135 games. Books only have authors. So actors mostly help between films and shows. Names for the reasons still have to be fetched (orchestrator, one batched run).
-  - *Proposed approach:* one small bonus for shared people, capped so it can lift a thematic match but never replace one. Set before looking at any pick.
+  - *Approach:* one small bonus for shared people, capped so it can lift a thematic match but never replace one. Set before looking at any pick.
   - *Edge cases:* long TV cast lists with guest actors link almost everything; prolific voice actors do the same for games and anime; a person who both acts and directs.
   - *Files:* `src/catalogue.py`, `src/recommend.py`, tests, IMPLEMENTATION, RESULTS. *Results:* `!! CHANGES RESULTS`.
 
-- [ ] **1.8 A finer rating scale.** (requested by the user 2026-12-27, D-14; wording and conversion **proposed, not approved**). Built as part of 1.2 and 1.3, not as a separate build.
-  - *Proposed scale:* **Great** (3), would recommend it at once; **Good** (2), clearly shares something that matters; **Similar** (1), some overlap, wouldn't recommend it for that; **Bad** (0), not a match; **Don't know**.
-  - *Proposed conversion of the 273 saved answers:* Great, Bad and Don't know carry over and can be changed. The 76 "OK" answers are asked again, because OK could mean Good or Similar. The old file is never changed (I2).
-  - *Also proposed:* a one-line description under each pick, the same kind for every pick, so that titles the user hasn't seen can still be judged. 40% of the answers so far are "Don't know" (books 60%, games 57%).
+- [ ] **1.8 A finer rating scale.** (requested by the user 2026-12-27, D-14; **approved** 2026-12-27). Built as part of 1.2 and 1.3, not as a separate build.
+  - *Scale:* **Great** (3), would recommend it at once; **Good** (2), clearly shares something that matters; **Similar** (1), some overlap, wouldn't recommend it for that; **Bad** (0), not a match; **Don't know**.
+  - *Conversion of the 273 saved answers:* Great, Bad and Don't know carry over and can be changed. The 76 "OK" answers are asked again, because OK could mean Good or Similar. The old file is never changed (I2).
+  - *Descriptions:* a one-line description under each pick, the same kind for every pick, so that titles the user hasn't seen can still be judged. 40% of the answers so far are "Don't know" (books 60%, games 57%).
   - *Follows from it:* redo the simulation behind the 30-title minimum for a 0–3 scale, and update DESIGN §4 (D-08) with the user's yes. The form of the pass rule stays.
 
 - [ ] **1.6 Rebuild once, and freeze.** (orchestrator, Tier R)

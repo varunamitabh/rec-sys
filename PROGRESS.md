@@ -28,18 +28,17 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
 | 1.1 | Text model as an explicit fifth method | **Done**, `8cebefd` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | Approved, not started |
 | 1.5 | "Same story" filter | Approved, not started |
-| 1.7 | People as a signal | Requested; Q3 open |
+| 1.7 | People as a signal | Approach approved; Q3b open |
 | 1.2 | Scorer follows the pass rule | Approved, not started |
 | 1.3 | Page keeps earlier answers | Approved, not started |
-| 1.8 | Finer rating scale | Requested; Q1 and Q2 open |
+| 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
 | 1.6 | Rebuild once, and freeze | After all of the above |
 
 ## Questions for the user
 
-- **Q1 Scale (D-14).** Is this right? *Great*: would recommend it at once. *Good*: clearly shares something that matters. *Similar*: some overlap, wouldn't recommend it for that. *Bad*: not a match. Plus *Don't know*.
-- **Q2 The 273 saved answers.** Proposed: keep Great, Bad and Don't know, and ask only the 76 "OK" ones again.
-- **Q3 Actors and directors (D-15).** Proposed: a small bonus inside theme matching, added before the freeze. The alternative is a separate sixth method, which means more to rate.
-- **Q4 Descriptions.** Proposed: one line under each pick, so unseen titles can be judged. 40% of answers so far are "Don't know".
+Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14), and people as a small capped bonus (D-15).
+
+- **Q3b Size of the people bonus.** The approach is settled; the number and its cap need a yes before 1.7 is built (ENGINEERING §2.2).
 - **Q5 GitHub.** Private or public, and the repo name? See "Before the first push".
 
 ## Watch out for

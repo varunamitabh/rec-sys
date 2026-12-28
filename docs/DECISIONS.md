@@ -107,18 +107,20 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Why:** scoring, rating a little more and scoring again until it passes would make a pass meaningless.
 - **Where:** `src/score.py` (PLAN 1.2), `data/verdict.json`.
 
-**D-14 — A finer rating scale** (2026-12-27, user asked for it; **wording and conversion still open**)
+**D-14 — A finer rating scale** (2026-12-27, user; wording, conversion and descriptions confirmed the same day)
 
-- **Decision:** replace Great / OK / Bad with something like Great / Good / Similar / Bad, plus Don't know.
+- **Decision:** replace Great / OK / Bad with **Great** (3, would recommend it at once), **Good** (2, clearly shares something that matters), **Similar** (1, some overlap, wouldn't recommend it for that) and **Bad** (0, not a match), plus **Don't know**.
+- **Saved answers:** Great, Bad and Don't know carry over. The 76 "OK" answers are asked again, because OK could mean Good or Similar. The saved file is never changed.
+- **Descriptions:** every pick gets a one-line description of the same kind, so unseen titles can be judged and the line hints at no method.
 - **Why:** in the user's words, the three ratings "don't purely justify the similarity between titles". "OK" mixed two different things: a decent recommendation, and a mere resemblance.
 - **Alternatives:** keep three levels; two separate questions per pick, similarity and recommendation (doubles the work).
 - **Affects:** what a rating means, the page, the scorer, the 14 titles already rated, and the simulation behind D-08. Done before any score was computed.
-- **Where:** PLAN 1.8 (proposal), then 1.2 and 1.3.
+- **Where:** PLAN 1.8, built in 1.2 and 1.3.
 
-**D-15 — Shared people count towards a match** (2026-12-27, user asked for it; **method still open**)
+**D-15 — Shared people count towards a match** (2026-12-27, user; method confirmed the same day, **exact size still open**)
 
-- **Decision:** similarity may also come from shared actors and directors, beside themes.
-- **Alternatives:** add it to `profile` as a small bonus before the freeze (proposed); test it as a sixth method (shows whether it helps by itself, but means more picks to rate); leave it for after Phase 0.
+- **Decision:** similarity may also come from shared actors, directors and writers, beside themes. It is a small, capped bonus inside `profile`, added before the freeze: it can lift a thematic match but never replace one.
+- **Alternatives:** test it as a sixth method (shows whether it helps by itself, but means more picks to rate); leave it for after Phase 0.
 - **Why now or later matters:** once the page is frozen, changing `profile` needs new starting titles (I3).
 - **Limits:** books have no cast and most games list none, so it mainly helps between films and shows.
-- **Where:** PLAN 1.7 (proposal).
+- **Where:** PLAN 1.7.
