@@ -4,7 +4,7 @@
 
 - **Phase:** 0, the quality test. No app yet (D-01).
 - **Loop:** orchestrator (Opus 5.6) → `feature-builder` (Sonnet 5.6) → `reviewer` (Sonnet 5.6) PASS → commit.
-- **Git:** local only, no remote. Work happens on task branches; merging into `main` needs the user's yes.
+- **Git:** remote `origin` is set, nothing pushed yet (Q5). Work happens on task branches; merging into `main` needs the user's yes.
 
 ## Resume here (state on 2026-12-27, end of the first session)
 
@@ -39,7 +39,7 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
 Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14), and people as a small capped bonus (D-15).
 
 - **Q3b Size of the people bonus.** The approach is settled; the number and its cap need a yes before 1.7 is built (ENGINEERING §2.2).
-- **Q5 GitHub.** Private or public, and the repo name? See "Before the first push".
+- **Q5 GitHub.** The user gave the repo: `https://github.com/varunamitabh/rec-sys.git` (set as `origin`, **nothing pushed yet**). On 2026-12-27 it was empty and **public**. Open: make it private, or keep it public and hide the email first? See "Before the first push".
 
 ## Watch out for
 
