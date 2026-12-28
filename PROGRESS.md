@@ -8,7 +8,7 @@
 
 ## Resume here (state on 2026-12-27, end of the second session)
 
-Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1.5**, which is approved and needs no answers.
+**Step 1.5 is built but not committed: its second review was a FAIL, so the user decides (ENGINEERING §11.3).** The work is uncommitted in the worktree; don't delete it. The filter is right (390 → 126 joined pairs, 261 tests pass). What is missing is tests: `same_story()` can lose the shared franchise, universe, source (`based_on`) or own-item key and every test still passes. Fix: made-up rows with unmatched names, one case for each, in both orders. Small ones: test an unknown id in first place in `same_story.json`; rename the local `words` that shadows the new function. If the user says yes: fix, review again, commit, push both branches (they asked for the push once it passes).
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
@@ -27,7 +27,7 @@ Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1
 | 0.2 | Audit of the prototype | Done: FAIL, 13 findings (RESULTS R5) |
 | 1.1 | Text model as an explicit fifth method | **Done**, `ff142be` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
-| 1.5 | "Same story" filter | Approved, not started |
+| 1.5 | "Same story" filter | Built, uncommitted; second review FAIL (missing tests) |
 | 1.7 | People as a signal | Approach approved; Q3b open |
 | 1.2 | Scorer follows the pass rule | Approved, not started |
 | 1.3 | Page keeps earlier answers | Approved, not started |
