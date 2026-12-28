@@ -17,7 +17,7 @@ This page is a test of the engine, not the product.
 
 1. Open `rate.html` in a browser and rate the picks. You aren't told which method chose what.
 2. Finish as many of the 50 starting titles as you can. **30 is the minimum for a verdict, and more is better.** Answers save themselves.
-3. Press **Save ratings**, then run `python src/score.py ~/Downloads/ratings.json`.
+3. When you are done rating, press **Save ratings**, then run `python src/score.py ~/Downloads/ratings.json`. **The first verdict is final:** it is given the first time you score 30 usable titles or more, and rating more afterwards doesn't replace it.
 
 To stay blind, don't open anything in `data/`, and don't run `src/recommend.py` on a starting title until you've finished.
 
@@ -51,4 +51,5 @@ python src/recommend.py severance
 ## Data credits
 
 - Plot text in `data/catalogue.json` comes from [Wikipedia](https://en.wikipedia.org) contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shortened to the sections about the story, or to the start of the article. Each entry's `page` field names its article.
+- The short descriptions in `data/descriptions.json` are one or two sentences from the introductions of the same Wikipedia articles, also CC BY-SA 4.0. Bracketed pronunciations and foreign names are removed.
 - Facts and identifiers come from [Wikidata](https://www.wikidata.org), CC0.

@@ -69,7 +69,18 @@ Read from top to bottom; the first case that applies decides.
 - The `chatbot` comparison is printed as information only. Its picks were fixed in advance, so they alone don't go through the one-per-franchise rule; 3 of its 150 slots hold two titles of one franchise.
 - **The first verdict is final** (D-13). Rating more afterwards and scoring again is allowed, but it doesn't replace the verdict.
 
-**Why 30.** A simulation made for the earlier 0 to 2 scale (RESULTS R4; to be redone for 0 to 3 in step 1.2) says how often the rule finds a real advantage: at 15 titles, 26% of the time for a 0.3-point advantage; at 35, about 60%; at 48, about 80%. More titles are better. 30 is the least worth reading.
+**Why 30.** A simulation for the 0 to 3 scale (RESULTS R7) says how often the rule finds a real advantage over three equally good rivals. The ranges come from two guesses about how much ratings vary. So far 40% of the user's answers were "Don't know" (R6), so the last two columns are the ones to expect:
+
+| Usable titles | 0.3 better, every pick known | 0.45 better, every pick known | 0.3 better, 40% "Don't know" | 0.45 better, 40% "Don't know" |
+|---|---|---|---|---|
+| 25 | 31% to 56% | 74% to 95% | 19% to 37% | 52% to 80% |
+| **30** | 39% to 67% | 84% to 98% | **25% to 46%** | **63% to 89%** |
+| 35 | 47% to 76% | 90% to 99% | 30% to 53% | 71% to 93% |
+| 48 | 66% to 91% | 98% to 100% | 44% to 72% | 88% to 99% |
+
+**A false win** happens at most 0.4% of the time when the rivals are equally good. When `profile` only ties with one rival and is well ahead of the other two, it is about 3% at 30 titles.
+
+More titles are better. 30 is the least worth reading, and with a small advantage "inconclusive" is the likelier answer there. The user confirmed 30 for the new scale on 2026-12-28 after seeing only the figures for known picks. They were shown the corrected ones the same day and haven't changed it.
 
 ### What the test cannot show
 
