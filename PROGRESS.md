@@ -25,7 +25,7 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
 | Step | What | State |
 |---|---|---|
 | 0.2 | Audit of the prototype | Done: FAIL, 13 findings (RESULTS R5) |
-| 1.1 | Text model as an explicit fifth method | **Done**, `8cebefd` on `xm-t1-blind-test`, PASS, real check passed |
+| 1.1 | Text model as an explicit fifth method | **Done**, `ff142be` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | Approved, not started |
 | 1.5 | "Same story" filter | Approved, not started |
 | 1.7 | People as a signal | Requested; Q3 open |
@@ -71,8 +71,8 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
 | Date | What happened | Commit |
 |---|---|---|
 | 2026-12-27 | Research report delivered; Phase 0 chosen by the user | before history |
-| 2026-12-27 | Prototype built: 595 titles, four methods, rating page, scorer, 10 tests | `43da6c9` |
-| 2026-12-27 | Docs, agents and rules set up (T0/0.1) | `40c0715` |
-| 2026-12-27 | Prototype audited: FAIL. User chose to fix the inputs once (D-12) | `3e7f3fa` |
-| 2026-12-27 | T1/1.1 built, reviewed (PASS) and checked with the real model | `8cebefd` (branch) |
+| 2026-12-27 | Prototype built: 595 titles, four methods, rating page, scorer, 10 tests | `9f0132e` |
+| 2026-12-27 | Docs, agents and rules set up (T0/0.1) | `4885ecc` |
+| 2026-12-27 | Prototype audited: FAIL. User chose to fix the inputs once (D-12) | `984c771` |
+| 2026-12-27 | T1/1.1 built, reviewed (PASS) and checked with the real model | `ff142be` (branch) |
 | 2026-12-27 | User sent 14 rated titles, asked for a finer scale and for actors and directors to count | this commit |

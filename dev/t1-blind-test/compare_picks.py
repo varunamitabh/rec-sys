@@ -1,4 +1,4 @@
-"""Compare the four first methods' picks with data/answer_key.json at commit 40c0715. Prints no picks; exits 1 on a difference."""
+"""Compare the four first methods' picks with data/answer_key.json at commit 4885ecc. Prints no picks; exits 1 on a difference."""
 import json, subprocess, sys
 from pathlib import Path
 
@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import recommend  # noqa: E402
 
-base = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "40c0715:data/answer_key.json"],
+base = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "4885ecc:data/answer_key.json"],
                                  check=True, capture_output=True, text=True).stdout)
 cat = recommend.Catalogue.load()
 sys_ = recommend.systems(cat)

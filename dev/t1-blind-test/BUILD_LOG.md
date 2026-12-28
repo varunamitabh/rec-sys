@@ -1,6 +1,6 @@
 # Build log: T1, trustworthy blind test
 
-## T1/1.1 — The text model is a method like any other (base 40c0715)
+## T1/1.1 — The text model is a method like any other (base 4885ecc)
 
 ### Micro-plan
 
@@ -26,7 +26,7 @@ In a scratch copy with the fixture's patch made permissive (old code has no `EMB
 - Also added `strict=False` to the `zip` in `chatbot_picks()` (an unchanged line of a changed file that the §11.6 lint flags); same behaviour.
 - `/opt/anaconda3/bin/python -m pytest -q tests` → 40 passed, **1 failed, expected**: `test_committed_vectors_match_the_committed_catalogue` (`data/embeddings.npz can't be used: No such file`). It passes once the orchestrator adds the file.
 - Lint (§11.6) on the changed Python: all checks passed.
-- `/opt/anaconda3/bin/python dev/t1-blind-test/compare_picks.py` → 600 pick lists (50 starts, 4 methods, 3 media), ordered comparison with `40c0715:data/answer_key.json`: **0 differ**. Run before and after the change.
+- `/opt/anaconda3/bin/python dev/t1-blind-test/compare_picks.py` → 600 pick lists (50 starts, 4 methods, 3 media), ordered comparison with `4885ecc:data/answer_key.json`: **0 differ**. Run before and after the change.
 - `rate.html`, `data/answer_key.json` and every input in `data/` are untouched.
 
 ### Mutants (scratch copy, real-file test deselected): 11 of 11 caught
@@ -56,7 +56,7 @@ PASS IF: `ollama list` shows nomic-embed-text with id 0a109f422b47; embed.py exi
 FAIL IF: any of these differs. (If only the error code for a missing model differs, the message is still printed, but the fake in the tests must be corrected.)
 ```
 
-## T1/1.4 — The catalogue describes the right works, with story text (base ec0b145)
+## T1/1.4 — The catalogue describes the right works, with story text (base 5bf276b)
 
 ### Second pass: micro-plan (the refinement of the section rule, user's yes 2026-12-27)
 
@@ -94,7 +94,7 @@ FAIL IF: any of these differs. (If only the error code for a missing model diffe
 - `plain()`: a ref such as `<ref name="/Film" />` was not seen as self-closing and ate everything up to the next `</ref>`. 13 pages lost text; on `tv:The Mandalorian` a whole Themes section was gone. Fixed, because D-12 asks for clean story text.
 - An exception allows only the types it lists; an unneeded one stops the run, as an unknown id does.
 
-### Old against new (ec0b145, first pass)
+### Old against new (5bf276b, first pass)
 
 - Same 595 ids in the same order; `id`, `medium`, `wiki`, `title`, `profile`: 0 differ.
 - `page`, `qid`, `kinds`, `sitelinks`: the 4 overrides only. `genres`: 3. `chars`: 17. `story`: 575.
@@ -122,10 +122,10 @@ Seen failing first (new tests, first-pass code): 37 failed, 94 passed. Theme par
 Two older expectations changed with the approved rule: "Overview" no longer counts as a non-story heading, and "Characters and settings" (left out before) now counts through "settings", as "Setting and characters" always did. "Characters and locations" took its place in that test.
 
 - Full suite: 171 passed, **1 failed, expected** (`test_committed_vectors_match_the_committed_catalogue`); `data/embeddings.npz` untouched. Lint §11.6: all checks passed.
-- Rebuilt offline (`urlopen` raising): exit 0, 0 problems, second run same bytes, cache still 65 files. Same 595 ids in the same order as ec0b145; `id`, `medium`, `wiki`, `title`, `profile`: 0 differ.
+- Rebuilt offline (`urlopen` raising): exit 0, 0 problems, second run same bytes, cache still 65 files. Same 595 ids in the same order as 5bf276b; `id`, `medium`, `wiki`, `title`, `profile`: 0 differ.
 - Mutants (scratch copy): 19 of 19 caught (4 for (a), 7 for (b), 8 for (c)).
-- Against the first pass: only `story` differs, on **66 rows**. Against ec0b145: `story` 575, other fields as above (`facts` 89 rows).
-- **Fallback rows: 46 -> 35** (24 at ec0b145): tv 23, game 11, book 1. One row is new to the fallback: `tv:American Horror Story`, whose page has no summary heading by name. Twelve left it.
+- Against the first pass: only `story` differs, on **66 rows**. Against 5bf276b: `story` 575, other fields as above (`facts` 89 rows).
+- **Fallback rows: 46 -> 35** (24 at 5bf276b): tv 23, game 11, book 1. One row is new to the fallback: `tv:American Horror Story`, whose page has no summary heading by name. Twelve left it.
 - Median story length 4,529, under 600 characters 12 (both as in the first pass).
 - *The Walking Dead*, *Lost*, *Fargo*, *The Office*: now the season summaries.
 
@@ -171,7 +171,7 @@ FAIL IF: any of these differs.
 
 **RESULT (run by the orchestrator, 2026-12-27; recorded here as reported):** PASS. `src/embed.py` exit 0, (595, 768) saved; 172 tests passed; six sampled titles re-embedded singly each best matched their own row.
 
-### Fixes after the review FAIL (base ec0b145)
+### Fixes after the review FAIL (base 5bf276b)
 
 Micro-plan:
 
@@ -189,7 +189,7 @@ Micro-plan:
 - `/opt/anaconda3/bin/python -m pytest -q tests` -> 181 passed, none expected to fail (177 before the tests of the next section).
 - Lint §11.6 on `src/catalogue.py`, `tests/test_catalogue.py`: all checks passed.
 - `data/catalogue.json` SHA-256 `270a28607c1177711fc397434357c454e15ccc25aeadfa36c4eabbf2d6e5224b` before and after. Offline rebuild in a scratch copy (`urlopen` raising, old file removed first): exit 0, 595 titles, 0 problems, the same bytes, cache still 65 files. `data/embeddings.npz` SHA-256 `bef8bb92c5fc7d68b6049e5369ea5a815dc4e05158cd9937d40878ee0b529d3c`, untouched.
-- Story texts against ec0b145, recounted: 575 differ, 257 in words, 318 in whitespace only.
+- Story texts against 5bf276b, recounted: 575 differ, 257 in words, 318 in whitespace only.
 
 **Mutants** (scratch copy, `tests/test_catalogue.py`):
 
