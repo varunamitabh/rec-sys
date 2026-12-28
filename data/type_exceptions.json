@@ -1,0 +1,123 @@
+{
+ "tv:Code Geass": {
+  "allow": [
+   "media franchise"
+  ],
+  "why": "The only article: it opens by calling Code Geass an anime television series, but its Wikidata item is typed as a franchise."
+ },
+ "movie:2001: A Space Odyssey": {
+  "allow": [
+   "media franchise"
+  ],
+  "why": "The article and item are the 1968 film; Wikidata types the item as a franchise as well as a film."
+ },
+ "book:The Lord of the Rings": {
+  "allow": [
+   "novel series",
+   "literary trilogy"
+  ],
+  "why": "One novel published in three volumes."
+ },
+ "book:The First Law": {
+  "allow": [
+   "literary trilogy"
+  ],
+  "why": "Listed as the trilogy, which is read as one story. The article also covers the stand-alone books and the later trilogy, and most of its story text is about the stand-alone books."
+ },
+ "book:The Black Company": {
+  "allow": [
+   "novel series"
+  ],
+  "why": "Listed as the whole series of books."
+ },
+ "book:The Once and Future King": {
+  "allow": [
+   "novel series"
+  ],
+  "why": "Four linked novels published as one book."
+ },
+ "book:The Saxon Stories": {
+  "allow": [
+   "novel series"
+  ],
+  "why": "Listed as the whole series of books."
+ },
+ "book:Silo (series)": {
+  "allow": [
+   "novel series"
+  ],
+  "why": "Listed as the whole series of books."
+ },
+ "book:Berserk (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Vagabond (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Vinland Saga (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Monster (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:One Piece": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Naruto": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Akira (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Nausicaä of the Valley of the Wind (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Chainsaw Man": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:A Silent Voice (manga)": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Lone Wolf and Cub": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ },
+ "book:Uzumaki": {
+  "allow": [
+   "manga series"
+  ],
+  "why": "A manga is one work published in instalments."
+ }
+}

@@ -7,6 +7,8 @@ Describes the code as it is, not as planned. The builder updates it in the same 
 ```
 data/{tv,movie,book,game}.txt   hand-listed titles + theme profiles
 data/vocabulary.json            the allowed tags
+data/pages.json                 ids that use another Wikipedia page
+data/type_exceptions.json       ids whose Wikidata type is allowed anyway, with why
         │
         ▼  src/catalogue.py     checks each title against Wikipedia and Wikidata (network, cached)
 data/catalogue.json             595 verified titles: profile, text, facts, popularity
@@ -25,7 +27,7 @@ ratings.json  ──►  src/score.py ──►  the verdict
 
 | File | Does | Network |
 |---|---|---|
-| `src/catalogue.py` | Reads the profile files, checks tags, finds each page and its Wikidata entry, checks type, length and duplicates, writes `catalogue.json` | Yes, cached in `data/cache/` |
+| `src/catalogue.py` | Reads the profile files, checks tags, finds each page and its Wikidata entry, checks type, length and duplicates, writes `catalogue.json` only if everything passes | Yes, cached in `data/cache/` |
 | `src/recommend.py` | `Catalogue` holds the score tables and `rank()`, `same_story()`, `linked()`, `why()`. `systems()` lists the methods | No |
 | `src/embed.py` | Turns each title's text into numbers with a local Ollama model, checks them and writes `data/embeddings.npz` | Local only |
 | `src/build_test.py` | Writes `rate.html` and `data/answer_key.json` | No |
@@ -42,9 +44,15 @@ ratings.json  ──►  src/score.py ──►  the verdict
 
 **Requests** go out one at a time, 50 titles each, and wait as long as the server asks. Every response is saved in `data/cache/` (about 130 MB, not in git), so a rerun fetches only what is missing.
 
-**Checks.** The page exists and isn't a disambiguation page; Wikidata's "instance of" fits the medium; the cleaned article has at least 2,000 characters; no two titles are the same Wikidata item.
+**Page overrides.** `data/pages.json` maps an id to the page to use when the name in the profile file leads to the wrong one (three games, one novel). The id and title stay, so ratings keyed by id still find their title.
 
-**A row in `catalogue.json`:** `id, medium, wiki, profile, page, qid, kinds, sitelinks, story, chars, title, facts, genres`. `story` is the plot, setting and theme sections, or the first 3,000 characters if those are shorter than 300. `sitelinks` counts Wikipedia languages and stands in for fame.
+**Checks.** The page exists and isn't a disambiguation page; Wikidata's "instance of" fits the medium (`KIND`) and names no series, franchise, character or fictional universe, nor, for a book, anything on a screen (`REFUSE`); the cleaned article has at least 2,000 characters; no two titles are the same Wikidata item. `data/type_exceptions.json` allows named types for named ids, each with a reason (books that are really series, manga, two film or TV items typed as franchises). An exception excuses only the types it lists: if the item has other types too, one of those must still fit the medium. One that is no longer needed is a problem. So is an override or exception for an unknown id, which stops the run before anything is fetched.
+
+**On any problem** the script prints it, exits 1 and leaves the old `catalogue.json` untouched. Otherwise it writes `catalogue.json.new` and swaps it in.
+
+**Creators** are authors, directors, developers and creators (P50, P57, P178, P170). For TV, directors (P57) are left out: they direct episodes.
+
+**A row in `catalogue.json`:** `id, medium, wiki, profile, page, qid, kinds, sitelinks, story, chars, title, facts, genres`. `story` is every section, at any heading level, whose heading has one of the whole words plot(s), synopsis, synopses, premise, story, storyline(s), setting(s), theme(s), summary or summaries, or is nothing but "Overview" or "Series overview", with its subsections; cast, character lists, history, reception and episode lists inside it are left out. A heading about a theme song, theme music, theme tune or theme park never counts. Nor does a story heading that sits under a section about something else (production, development, creation, release, marketing, reception, controversies, music, cast, other media, adaptations, spin-offs, continuations, comparisons, downloadable content). Such words don't remove a subsection from inside a story section: a plot's own "Release" part stays. If what is left is shorter than 300 characters, the first 3,000 of the article stand in. `sitelinks` counts Wikipedia languages and stands in for fame.
 
 ## Methods (`src/recommend.py`)
 
@@ -83,7 +91,7 @@ Python 3.12 at `/opt/anaconda3/bin/python`, with numpy, scikit-learn and pytest.
 ```
 python -m pytest -q tests        # offline, seconds
 python src/recommend.py severance  # picks for one title; spoils the blind test for starting titles
-python src/catalogue.py          # network; only what the cache lacks
+python src/catalogue.py          # network only for what the cache lacks; exits 1 and writes nothing on a problem
 python src/embed.py              # local Ollama; needed again whenever the catalogue's titles or texts change
 ```
 
