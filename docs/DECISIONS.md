@@ -82,7 +82,7 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Decision:** add `nomic-embed-text` (274 MB, Apache 2.0, Ollama id `0a109f422b47`) as a method. Input is the title plus the first 4,000 characters of the plot text, with the model's `clustering:` prefix.
 - **Alternatives:** no modern rival; `all-minilm` (smaller, reads much less text).
 - **Why:** beating word overlap proves little. This is what a sensible developer would try first.
-- **Where:** `src/embed.py`, `data/embeddings.npy`.
+- **Where:** `src/embed.py`, `data/embeddings.npz`.
 
 **D-11 — Adding a method after rating began** (2026-12-27, user chose to keep their ratings)
 
@@ -90,3 +90,19 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Alternatives:** start over; leave the text model out.
 - **Why:** on an already-rated title, the unanswered picks can only have come from the added method, so those picks aren't fully blind. Printing both numbers shows whether that mattered.
 - **Where:** `src/rate_template.html`, `src/score.py` (PLAN 1.2 and 1.3).
+
+**D-12 — Fix the inputs once, after rating began** (2026-12-27, user)
+
+- **Decision:** clean the story text, correct four wrong pages, and correct the "same story" and "creator" facts. Then rebuild the page once and freeze it. Earlier answers are kept; new picks will appear.
+- **Alternatives:** correct only the four pages; change nothing and list the flaws as limits.
+- **Why:** the audit showed that the text given to the rivals was often not about the story. Beating handicapped rivals would prove nothing. Doing it now costs some extra rating; doing it later would cost the whole test.
+- **Guard:** the fixes are chosen from the text and the facts, never by looking at which picks they produce.
+- **Limits:** on titles rated before the rebuild, the new picks come mostly from `text` and `embedding`, so they aren't fully blind there (D-11).
+- **Where:** PLAN 1.4 to 1.6.
+
+**D-13 — The first verdict is final** (2026-12-27, orchestrator)
+
+- **Decision:** the scorer saves the first verdict it gives. Later runs show it and mark their own numbers as "not the verdict".
+- **Alternatives:** a fixed number of titles (the user may not know enough of them); trust (easy to fool ourselves).
+- **Why:** scoring, rating a little more and scoring again until it passes would make a pass meaningless.
+- **Where:** `src/score.py` (PLAN 1.2), `data/verdict.json`.

@@ -8,7 +8,7 @@
 
 ## Resume here
 
-Setting up. Next: 0.2, the audit of the prototype.
+T1 in progress on branch `xm-t1-blind-test` (worktree `.worktrees/t1-blind-test`). Order: 1.1 → 1.4 → 1.5 → 1.2 → 1.3 → 1.6. **1.1 is built and is with the reviewer.** The user has started rating on the old `rate.html` and was asked to pause until the new page is ready.
 
 ## Log
 

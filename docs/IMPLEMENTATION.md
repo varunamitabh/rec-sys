@@ -13,7 +13,7 @@ data/catalogue.json             595 verified titles: profile, text, facts, popul
         │
         ▼  src/recommend.py     the methods; each ranks one medium for one starting title
         │      ▲ data/chatbot_picks.txt   (fixed picks, not computed)
-        │      ▲ data/embeddings.npy      (from src/embed.py, local model)
+        │      ▲ data/embeddings.npz      (from src/embed.py, local model)
         ▼  src/build_test.py    pools and shuffles the picks
 rate.html                       the blind rating page      data/answer_key.json   who picked what
         │
@@ -51,7 +51,7 @@ ratings.json  ──►  src/score.py ──►  the verdict
 - **`profile`:** each part (themes, tones, worlds, shapes) becomes a vector. Earlier themes weigh more (1, 0.85, 0.7, 0.55, 0.4) and rare tags weigh more. Parts are compared by cosine and added up with `WEIGHTS`; `LINK_BONUS` (0.08) is added for a shared creator or a direct "inspired by".
 - **`text`:** TF-IDF on `story`, cosine.
 - **`genre`:** number of shared genre words, at most 2, then fame.
-- **`embedding`:** cosine between the vectors in `data/embeddings.npy`. Included only if that file exists.
+- **`embedding`:** cosine between the vectors in `data/embeddings.npz`. Included only if that file exists.
 - **`chatbot`:** read from `data/chatbot_picks.txt`. `§` in that file stands for a `;` inside a title.
 
 **Shared filter, in `rank()`:** skips the starting title, other media, anything that is the same story as the start, and anything that is the same story as a pick already made.
