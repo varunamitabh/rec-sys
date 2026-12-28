@@ -33,7 +33,7 @@ Adapted from the user's Red Queen project (2026-12-27). What changed and why is 
 
 Trivial doc edits by the orchestrator need no approval.
 
-**2.3 Execute one step at a time.** Failing test first, then the least code that passes, then the checkpoint, then re-read the diff. Never start the next step while this one is red. If a checkpoint fails twice for an unclear reason, stop and find the cause.
+**2.3 Each builder executes one step at a time.** Failing test first, then the least code that passes, then the checkpoint, then re-read the diff. Never start the next step while this one is red. If a checkpoint fails twice for an unclear reason, stop and find the cause.
 
 ## 3. Evidence and invariants
 
@@ -168,7 +168,10 @@ The agent files pin the exact model id. Don't pass a `model` when starting `feat
 
 ### 11.3 The loop
 
-1. One numbered step at a time per task. Tasks that touch different files may run in parallel, in separate worktrees, at most 3.
+1. At most three agents at once: two `feature-builder`s and one `reviewer` (user's rule, 2026-12-28). It is a maximum, not a target.
+   - Two steps, of one task or of two, may be built at the same time only if they edit no file in common and neither needs the other's result. Each gets its own worktree and branch. A doc that both would change is written by the later step, and the PLAN says so.
+   - The reviewer audits one finished step at a time, in a worktree where nothing is being built. It may run while builders work elsewhere. A second finished step waits its turn.
+   - A step built on its own branch is merged into the task branch after its PASS and commit, and the full suite is run again there.
 2. Start `feature-builder` with: the main checkout's path, the worktree's path, the base commit, the step's text, and the doc sections it must meet.
 3. On `DONE`, start `reviewer` with the same. `NEEDS_USER` and `BLOCKED` go to the user.
 4. On `FAIL`, start a fresh builder with the exact blockers, then a fresh reviewer. After a second `FAIL` on the same step, stop and ask the user.

@@ -19,7 +19,7 @@ Every step's checkpoint includes the full suite and the §11.6 lint, run from th
 
 ## T1: Make the blind test trustworthy — approved 2026-12-27 (user's answers: add the text model, pass rule, keep ratings)
 
-Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.7, 1.2, 1.3, 1.6. The scale and descriptions in 1.8 and the approach in 1.7 were confirmed by the user on 2026-12-27. The size and cap of the bonus in 1.7 were confirmed the same day.
+Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.7, then 1.2 beside 1.3a, then 1.3b, 1.6. The scale and descriptions in 1.8 and the approach in 1.7 were confirmed by the user on 2026-12-27. The size and cap of the bonus in 1.7 were confirmed the same day.
 
 **Rule for 1.1, 1.2 and 1.3:** the picks of `profile`, `text`, `genre` and `chatbot` don't change, and the step proves it. Steps 1.4 and 1.5 do change picks, with the user's yes of 2026-12-27 (D-12). They are designed from the text and the facts **without looking at how the picks change**: nobody inspects picks to choose between two fixes.
 
@@ -43,7 +43,14 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Also, from the review of 1.7 (tests only):* the skip of deprecated statements stays limited to writers and cast; a missing name in `why()` stops with an error and never shows a Q-number or drops the person; the command line separates several makers; `tests/test_catalogue.py` no longer calls the sitelinks reply UNVERIFIED.
   - *Results:* `!! CHANGES RESULTS`: the scoring rule. No score exists yet.
 
-- [ ] **1.3 The page keeps earlier answers when it is rebuilt.**
+- [ ] **1.3a A short description for every title.** (split from 1.3 on 2026-12-28 so that it can be built beside 1.2; the source is approved, D-17)
+  - *Goal:* `data/descriptions.json` maps each of the 595 ids to its description: the first sentence of the Wikipedia introduction, plus the first later sentence of the introduction about the premise, if there is one.
+  - *Approach:* a new `src/describe.py` reads the pages already in `data/cache/`, through the catalogue's own page names, so `data/pages.json` applies. One rule for every title, judged by the text alone and never by who picked what. Nothing is fetched. A title without a usable first sentence is a problem: it is named, the script exits non-zero and the old file stays. It prints how many titles have a premise sentence and how many have only the first.
+  - *Edge cases:* sentences about reception, awards, sales or the making that contain a premise word (not a premise); abbreviations, initials, titles ending in "!" or "?" and decimals (not a sentence end); pronunciation and foreign names in brackets; words lost with a template; a very short introduction; non-Latin letters.
+  - *Files:* `src/describe.py`, `data/descriptions.json`, `tests/test_describe.py`, its own build log `dev/t1-descriptions/BUILD_LOG.md`. No existing file changes. Its section in IMPLEMENTATION is written in 1.3b, because 1.2 is editing that file.
+  - *Results:* none by itself. Showing it changes what the user sees, and gets its label in 1.3b.
+
+- [ ] **1.3b The page keeps earlier answers when it is rebuilt.** (after 1.2 and 1.3a; the text below was step 1.3) It also shows the descriptions of 1.3a, credits Wikipedia, and uses the scale of 1.8.
   - *Goal:* the user reloads the new page and every earlier answer is there.
   - *Why:* they have already rated some titles (I2).
   - *Approach:* the new page saves under a new key, `blind-ratings-v2`. On every load it copies in any answer in `blind-ratings-v1` that the new key lacks, and never writes to the old key. The first time, it records the titles that had any old answer as `rated_before_text_model`. It opens at the first title without a complete set of answers, and there is a way to jump to the next unfinished one. The order of starting titles no longer depends on how many picks each has, so a later rebuild doesn't reshuffle it. Text on the page says 30 is the minimum, and more is better. If storage is blocked, the page says so instead of losing answers silently. Saving exports the format in 1.2.

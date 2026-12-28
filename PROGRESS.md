@@ -8,6 +8,8 @@
 
 ## Resume here (state on 2026-12-28, end of the third session)
 
+**Fourth session, in progress:** two builders at once, by the user's new rule (ENGINEERING §11.3). One fixes the findings of 1.2 below, in `.worktrees/t1-blind-test`. The other builds 1.3a (descriptions), in `.worktrees/t1-descriptions` on branch `xm-t1-descriptions`. Both worktrees hold uncommitted work: check them before anything else. The README note (finding g) is the orchestrator's.
+
 Step 1.7 is finished. Step **1.2** (the scorer) is built, 594 tests pass, but its **first review was a FAIL** with one blocker. It is uncommitted in `.worktrees/t1-blind-test`, on base commit `1cd36e2`: don't discard those files. Nothing is running. The user asked for no new work in the third session, so the fix hasn't been started.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
@@ -39,7 +41,8 @@ The reviewer found no defect in the scorer's logic: its own scoring and resampli
 | 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
 | 1.7 | People as a signal | **Done**, `f4e91c9` on `xm-t1-blind-test`, PASS on the first review, real check passed |
 | 1.2 | Scorer follows the pass rule | Built, uncommitted; first review FAIL (one blocker, in the simulation) |
-| 1.3 | Page keeps earlier answers | Approved, not started |
+| 1.3a | Descriptions | Being built, on `xm-t1-descriptions` |
+| 1.3b | Page keeps earlier answers | Approved, after 1.2 and 1.3a |
 | 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
 | 1.6 | Rebuild once, and freeze | After all of the above |
 
