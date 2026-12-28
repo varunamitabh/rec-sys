@@ -55,7 +55,7 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
 
 ## R5 — 2026-12-27 — Audit of the prototype (T0/0.2)
 
-- **Run:** `reviewer` over commit `43da6c9` and the first docs (`40c0715`). Verdict **FAIL**.
+- **Run:** `reviewer` over commit `9f0132e` and the first docs (`4885ecc`). Verdict **FAIL**.
 - **Sound:** the page gives no clue about methods; the pick files rebuild exactly; all chatbot picks exist; the counts in R2 and overlaps in R3 are right.
 - **Wrong:**
   - the story text of about 100 titles is mostly not story (106 rows by the orchestrator's recount, 80 by the reviewer's stricter one);

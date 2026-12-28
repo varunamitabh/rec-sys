@@ -23,7 +23,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
 
 **Rule for 1.1, 1.2 and 1.3:** the picks of `profile`, `text`, `genre` and `chatbot` don't change, and the step proves it. Steps 1.4 and 1.5 do change picks, with the user's yes of 2026-12-27 (D-12). They are designed from the text and the facts **without looking at how the picks change**: nobody inspects picks to choose between two fixes.
 
-- [R] **1.1 The text model is a method like any other.** Reviewer PASS and real check passed 2026-12-27, `8cebefd` on the task branch.
+- [R] **1.1 The text model is a method like any other.** Reviewer PASS and real check passed 2026-12-27, `ff142be` on the task branch.
   - *Goal:* the five methods are an explicit list. A missing or mismatched `data/embeddings.npz` stops the run with a message that says how to make it.
   - *Why:* today the method silently disappears if its file is missing (P4), so a verdict could be given against fewer rivals than the pass rule names.
   - *Approach:* `systems()` always returns all five. `embed.py` checks that it got one vector per title, all the same length, finite and not zero. It stores, beside the vectors, the title ids and a fingerprint of the text they were made from, and `Catalogue.embedding` refuses vectors whose ids, order or texts differ from the catalogue. Input text is as in D-10.
@@ -50,7 +50,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Results:* `!! CHANGES RATINGS FORMAT`.
   - *Real check (orchestrator):* in a browser, on a copy whose storage keys are renamed for the test: put old-format answers in, load, and see them kept, the new picks blank, and the old key unchanged; then rate, save and score the file.
 
-- [ ] **1.4 The catalogue describes the right works, with story text.** (D-12)
+- [R] **1.4 The catalogue describes the right works, with story text.** (D-12) Second review PASS and real check passed 2026-12-27, `fbf980d` on the task branch.
   - *Goal:* every row is a single work of its medium, and `story` is about the story.
   - *Why:* 106 rows are mostly history, cast or analysis, because "story" also matches "Hi**story**" and "characters" takes cast lists. *The Hobbit* has no plot at all, because its plot is a subsection. That weakens `text` and `embedding`, the rivals `profile` has to beat. *The Last of Us*, *Life Is Strange* and *Dark Souls* point to the series, and *Elric of Melniboné* to the character.
   - *Approach:*

@@ -41,5 +41,5 @@ python src/recommend.py severance
 
 ## Data credits
 
-- Plot text in `data/catalogue.json` comes from [Wikipedia](https://en.wikipedia.org) contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cut down to plot and theme sections. Each entry's `page` field names its article.
+- Plot text in `data/catalogue.json` comes from [Wikipedia](https://en.wikipedia.org) contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shortened to the sections about the story, or to the start of the article. Each entry's `page` field names its article.
 - Facts and identifiers come from [Wikidata](https://www.wikidata.org), CC0.
