@@ -1,0 +1,139 @@
+Game of Thrones|power,betrayal,family,politics,war|epic,brutal,tense|medieval-fantasy,royal-court|ensemble,war-campaign|4
+House of the Dragon|power,family,betrayal,politics,war|epic,tense,brutal|medieval-fantasy,royal-court|ensemble,rivalry|4
+The Witcher (TV series)|monsters,fate,found-family,prejudice,morality|gritty,adventurous,brutal|medieval-fantasy|quest,ensemble|3
+The Lord of the Rings: The Rings of Power|power,heroism,corruption,fate,friendship|epic,adventurous,hopeful|medieval-fantasy,mythic|ensemble,quest|4
+Vikings (TV series)|ambition,power,faith,war,family|brutal,epic,gritty|historical|rise-and-fall,war-campaign|3
+The Last Kingdom (TV series)|identity,war,faith,revenge,politics|gritty,epic,adventurous|historical|war-campaign,lone-journey|3
+Rome (TV series)|power,betrayal,class,ambition,war|brutal,gritty,epic|historical,royal-court|ensemble,rise-and-fall|4
+Black Sails (TV series)|freedom,betrayal,ambition,colonialism,power|gritty,tense,adventurous|historical,ocean|ensemble,rise-and-fall|3
+Spartacus (TV series)|freedom,revenge,war,class,sacrifice|brutal,epic|historical|rise-and-fall,war-campaign|3
+Shōgun (2024 TV series)|power,politics,fate,love,colonialism|tense,epic,melancholy|historical,royal-court|ensemble,rivalry|4
+Marco Polo (2014 TV series)|power,identity,politics,war,betrayal|epic,brutal|historical,royal-court|ensemble|4
+The Tudors|power,love,politics,faith,betrayal|romantic,tense|historical,royal-court|rise-and-fall|3
+The Crown (TV series)|power,family,class,sacrifice,politics|melancholy,cerebral|historical,royal-court|character-study,ensemble|3
+Succession (TV series)|power,family,greed,betrayal,ambition|satirical,tense,bleak|modern-city|ensemble,rivalry|2
+House of Cards (American TV series)|power,politics,corruption,ambition,betrayal|tense,bleak|modern-city|rise-and-fall|3
+The West Wing|politics,ambition,friendship,morality|hopeful,cerebral|modern-city|ensemble,episodic|3
+Billions (TV series)|greed,power,ambition,justice,obsession|tense,satirical|modern-city|rivalry|2
+Mad Men|identity,ambition,decline,loneliness,class|melancholy,cerebral|historical,modern-city|character-study,ensemble|2
+Breaking Bad|crime,ambition,morality,family,greed|tense,gritty,bleak|modern-city,underworld|rise-and-fall,character-study|2
+Better Call Saul|crime,morality,identity,ambition,love|melancholy,tense|modern-city,underworld|character-study,rise-and-fall|2
+The Sopranos|crime,family,decline,identity,power|bleak,satirical,gritty|underworld,domestic|character-study,ensemble|2
+The Wire|corruption,crime,class,justice,politics|gritty,bleak,cerebral|modern-city,underworld|ensemble,investigation|3
+Boardwalk Empire|crime,corruption,power,ambition,betrayal|gritty,epic|historical,underworld|rise-and-fall,ensemble|3
+Peaky Blinders (TV series)|crime,family,ambition,war,class|gritty,tense|historical,underworld|rise-and-fall|3
+Narcos|crime,power,corruption,greed,justice|gritty,brutal,tense|modern-city,underworld|rise-and-fall,investigation|3
+Ozark (TV series)|crime,family,greed,survival,morality|bleak,tense|small-town,underworld|rise-and-fall|2
+Sons of Anarchy|crime,found-family,betrayal,revenge,decline|brutal,gritty|small-town,underworld|rise-and-fall,ensemble|2
+Gomorrah (TV series)|crime,power,betrayal,family|bleak,brutal,gritty|modern-city,underworld|rise-and-fall,rivalry|2
+Money Heist|crime,love,freedom,greed,found-family|tense,adventurous|modern-city|heist|2
+Lupin (French TV series)|revenge,justice,family,class|playful,adventurous|modern-city|heist|2
+Fargo (TV series)|greed,morality,crime,fate|satirical,brutal,eerie|small-town|investigation,ensemble|2
+True Detective|truth,madness,corruption,time,obsession|bleak,eerie,cerebral|small-town,gothic|investigation,character-study|2
+Mindhunter (TV series)|madness,truth,obsession,crime|tense,cerebral,eerie|historical,modern-city|investigation|2
+Sherlock (TV series)|truth,friendship,obsession,loneliness|playful,cerebral,tense|modern-city|investigation,rivalry|2
+Broadchurch|grief,truth,family,betrayal|melancholy,tense|small-town|investigation,mystery|1
+The Killing (Danish TV series)|grief,truth,politics,obsession|bleak,tense|modern-city|investigation|2
+Twin Peaks|truth,grief,madness,monsters|surreal,eerie,whimsical|small-town,dreamscape|mystery,investigation|2
+Dexter (TV series)|identity,crime,justice,morality|satirical,tense,brutal|modern-city|character-study,investigation|2
+Hannibal (TV series)|madness,obsession,monsters,identity|eerie,surreal,brutal|gothic,modern-city|rivalry,investigation|1
+You (TV series)|obsession,love,madness,identity|satirical,eerie|modern-city|character-study|1
+Columbo|justice,class,truth|cozy,playful|modern-city|investigation,episodic|1
+Only Murders in the Building|friendship,loneliness,truth,creativity|cozy,playful|modern-city|mystery|1
+Deadwood (TV series)|power,greed,justice,crime,colonialism|gritty,brutal|frontier,historical|ensemble|2
+Yellowstone (American TV series)|family,power,decline,greed,colonialism|gritty,tense|frontier|ensemble,rivalry|2
+Justified (TV series)|crime,justice,family,identity|gritty,playful|small-town,frontier|rivalry,episodic|2
+Godless (TV series)|revenge,redemption,survival,justice|gritty,melancholy|frontier,historical|rivalry|2
+1883 (TV series)|survival,family,nature,grief,freedom|melancholy,brutal,epic|frontier,historical|quest|2
+Westworld (TV series)|artificial-life,freedom,identity,technology,memory|cerebral,brutal,tense|frontier,near-future|mystery,ensemble|3
+Black Mirror|technology,identity,morality,obsession|bleak,satirical,cerebral|near-future|episodic|2
+Severance (TV series)|identity,memory,freedom,truth,grief|eerie,surreal,satirical|near-future|mystery|2
+Mr. Robot|technology,loneliness,freedom,madness,identity|tense,surreal,bleak|modern-city|character-study,mystery|3
+Devs (TV series)|fate,technology,grief,faith|cerebral,eerie|near-future|mystery|2
+Altered Carbon (TV series)|identity,class,technology,memory|gritty,brutal|cyberpunk|investigation|3
+Person of Interest (TV series)|technology,redemption,justice,artificial-life|tense,hopeful|modern-city|episodic,investigation|3
+Silo (TV series)|truth,freedom,survival,power|tense,eerie|post-apocalypse|mystery,investigation|3
+Dark (TV series)|time,fate,family,grief,truth|bleak,eerie,cerebral|small-town|mystery,puzzle|3
+Lost (TV series)|survival,faith,redemption,fate,truth|adventurous,eerie,tense|wilderness|mystery,ensemble|3
+The Leftovers (TV series)|grief,faith,madness,family|melancholy,surreal|small-town|character-study,ensemble|2
+Fringe (TV series)|family,truth,technology,love,sacrifice|eerie,adventurous|modern-city,alt-history|investigation,episodic|3
+The X-Files|truth,faith,monsters,friendship|eerie,tense,playful|modern-city,small-town|investigation,episodic|3
+Stranger Things|friendship,monsters,coming-of-age,sacrifice|adventurous,eerie,hopeful|small-town,school|mystery,ensemble|2
+The Umbrella Academy (TV series)|family,time,grief,collapse|playful,surreal|superhero|ensemble|3
+The Boys (TV series)|corruption,power,revenge,politics|satirical,brutal|superhero,modern-city|ensemble,rivalry|3
+Watchmen (TV series)|justice,prejudice,memory,identity|cerebral,surreal|superhero,alt-history|mystery|3
+Daredevil (TV series)|justice,morality,faith,crime|gritty,brutal,tense|superhero,modern-city|rivalry|2
+Arcane (TV series)|family,class,technology,betrayal,ambition|melancholy,tense,epic|superhero,modern-city|ensemble,rise-and-fall|3
+The Expanse (TV series)|politics,war,class,found-family,exploration|tense,epic,cerebral|space|ensemble,mystery|4
+Battlestar Galactica (2004 TV series)|survival,artificial-life,faith,war,identity|bleak,tense,epic|space|ensemble,war-campaign|4
+Star Trek: The Next Generation|exploration,morality,friendship,artificial-life|hopeful,cerebral|space|episodic,ensemble|4
+Star Trek: Deep Space Nine|war,politics,faith,morality,prejudice|cerebral,hopeful,tense|space|ensemble|4
+Babylon 5|politics,war,fate,power|epic,cerebral|space|ensemble,war-campaign|4
+Firefly (TV series)|found-family,freedom,survival,crime|playful,adventurous|space,frontier|ensemble,episodic|2
+The Mandalorian|found-family,redemption,identity,heroism|adventurous,gritty|space,frontier|lone-journey,episodic|3
+Andor (TV series)|freedom,politics,sacrifice,class|tense,gritty,cerebral|space|ensemble,heist|4
+For All Mankind (TV series)|exploration,ambition,politics,sacrifice|hopeful,tense|space,alt-history|ensemble|4
+Foundation (TV series)|decline,fate,power,collapse,time|epic,cerebral|space,royal-court|ensemble|4
+Doctor Who|time,exploration,friendship,heroism|whimsical,adventurous|space|episodic|4
+Red Dwarf|loneliness,friendship,survival|playful,satirical|space|episodic|1
+Cowboy Bebop|loneliness,memory,crime,found-family|melancholy,playful|space,frontier|episodic,ensemble|2
+Neon Genesis Evangelion|loneliness,identity,madness,coming-of-age,collapse|surreal,bleak,cerebral|near-future|character-study|4
+Ghost in the Shell: Stand Alone Complex|identity,technology,politics,artificial-life|cerebral,tense|cyberpunk|investigation,episodic|3
+Attack on Titan (TV series)|freedom,war,monsters,revenge,prejudice|brutal,bleak,epic|post-apocalypse,war-zone|war-campaign,mystery|4
+Fullmetal Alchemist: Brotherhood|family,sacrifice,morality,war,truth|adventurous,epic,hopeful|alt-history|quest,ensemble|4
+Death Note (2006 TV series)|justice,power,morality,obsession|tense,cerebral|modern-city|rivalry|3
+Avatar: The Last Airbender|war,redemption,friendship,coming-of-age,heroism|adventurous,playful,epic|mythic|quest,growing-up|4
+The Dragon Prince|friendship,war,family,prejudice|adventurous,whimsical|medieval-fantasy|quest|4
+Adventure Time|friendship,coming-of-age,loneliness|whimsical,surreal,melancholy|post-apocalypse,dreamscape|episodic,growing-up|2
+Gravity Falls|family,truth,friendship,coming-of-age|playful,eerie,whimsical|small-town|mystery,episodic|2
+Castlevania (TV series)|monsters,grief,revenge,faith|brutal,melancholy|gothic,medieval-fantasy|quest|3
+The Walking Dead (TV series)|survival,collapse,found-family,morality|bleak,brutal,tense|post-apocalypse|ensemble,survival-run|3
+The Last of Us (TV series)|survival,love,grief,found-family,collapse|bleak,melancholy,tense|post-apocalypse|quest,character-study|2
+Station Eleven (miniseries)|collapse,creativity,memory,found-family|melancholy,hopeful|post-apocalypse|ensemble|2
+The Handmaid's Tale (TV series)|freedom,power,faith,survival|bleak,tense|near-future|survival-run,character-study|3
+The Man in the High Castle (TV series)|freedom,politics,identity,truth|tense,bleak|alt-history|ensemble|4
+Chernobyl (miniseries)|truth,sacrifice,corruption,technology|bleak,tense|historical|investigation|3
+Band of Brothers (miniseries)|war,friendship,sacrifice,heroism|gritty,epic,melancholy|war-zone,historical|ensemble,war-campaign|3
+Generation Kill (miniseries)|war,friendship,morality|satirical,gritty|war-zone|ensemble,war-campaign|2
+The Terror (TV series)|survival,nature,monsters,ambition,colonialism|bleak,eerie|ocean,wilderness,historical|survival-run|2
+Penny Dreadful (TV series)|monsters,faith,love,identity|eerie,romantic,melancholy|gothic,historical|ensemble|2
+The Haunting of Hill House (TV series)|grief,family,memory,madness|eerie,melancholy|gothic,domestic|character-study,ensemble|1
+American Horror Story|monsters,madness,family,obsession|eerie,brutal|gothic|episodic|2
+Buffy the Vampire Slayer|coming-of-age,friendship,monsters,sacrifice|playful,eerie|school,small-town|episodic,growing-up|2
+Supernatural (American TV series)|family,monsters,sacrifice,fate|playful,eerie|small-town|episodic,quest|3
+Good Omens (TV series)|friendship,faith,love,fate|whimsical,playful|mythic,modern-city|quest|4
+American Gods (TV series)|faith,identity,war,memory|surreal,brutal|mythic,modern-city|quest|3
+The Sandman (TV series)|power,redemption,creativity,identity|melancholy,surreal|dreamscape,mythic|quest,episodic|4
+Outlander (TV series)|love,time,war,survival|romantic,adventurous|historical|romance|3
+Bridgerton|love,class,family|romantic,playful|historical,royal-court|romance|1
+Downton Abbey|class,decline,family,love|cozy,melancholy|historical,domestic|ensemble|1
+Pride and Prejudice (1995 TV series)|love,class,prejudice,family|romantic,cozy|historical,domestic|romance|1
+Normal People (TV series)|love,class,loneliness,coming-of-age|romantic,melancholy|school,modern-city|romance|1
+Fleabag|grief,love,loneliness,family|playful,melancholy|modern-city|character-study|1
+Friends|friendship,love,found-family|cozy,playful|modern-city|ensemble,episodic|1
+The Office (American TV series)|friendship,love,loneliness|playful,satirical,cozy|modern-city|ensemble,episodic|1
+Ted Lasso|friendship,redemption,found-family,grief|hopeful,cozy,playful|modern-city|ensemble|1
+The Bear (TV series)|grief,family,ambition,creativity|tense,melancholy|modern-city|character-study,ensemble|1
+BoJack Horseman|loneliness,identity,redemption,decline|satirical,melancholy,surreal|modern-city|character-study|1
+Rick and Morty|family,exploration,madness,morality|satirical,surreal|space|episodic|3
+Atlanta (TV series)|class,prejudice,ambition,identity|surreal,satirical|modern-city|character-study,episodic|1
+The Good Place|morality,redemption,friendship,love|playful,cerebral,whimsical|mythic|ensemble|2
+The Queen's Gambit (miniseries)|obsession,ambition,loneliness,identity|hopeful,melancholy|historical|rise-and-fall,growing-up|1
+Squid Game|survival,class,greed,morality,betrayal|brutal,tense,satirical|near-future|survival-run|2
+Gilmore Girls|family,love,class,coming-of-age|cozy,playful|small-town|episodic,growing-up|1
+Sacred Games (TV series)|crime,power,faith,corruption,fate|gritty,bleak,tense|underworld,modern-city|investigation,rise-and-fall|3
+Mirzapur (TV series)|crime,power,family,revenge|brutal,gritty|underworld,small-town|rivalry,rise-and-fall|2
+Scam 1992|greed,ambition,corruption,truth|tense,satirical|modern-city,historical|rise-and-fall,investigation|3
+Paatal Lok|class,corruption,crime,prejudice|bleak,gritty|underworld,modern-city|investigation|2
+The Family Man (Indian TV series)|family,politics,justice,identity|tense,playful|modern-city|investigation|3
+Panchayat (TV series)|friendship,class,ambition|cozy,playful|small-town|episodic|1
+Delhi Crime|justice,crime,class|tense,bleak|modern-city|investigation|2
+Mahabharat (1988 TV series)|war,fate,family,power,faith|epic|mythic,royal-court|war-campaign,ensemble|4
+Kota Factory|ambition,friendship,coming-of-age|melancholy,playful|school|growing-up|1
+Made in Heaven (TV series)|class,love,identity,greed|satirical,melancholy|modern-city|ensemble,episodic|1
+Demon Slayer: Kimetsu no Yaiba (TV series)|family,monsters,grief,heroism|adventurous,brutal|historical,mythic|quest|3
+Samurai Champloo|friendship,freedom,exploration|playful,adventurous|historical|quest,episodic|1
+Steins;Gate (TV series)|time,friendship,sacrifice,fate|tense,cerebral|modern-city|puzzle,mystery|3
+Code Geass|power,revenge,politics,freedom,morality|epic,tense|alt-history,school|rivalry,war-campaign|4
+Crash Landing on You|love,politics,class,fate|romantic,playful|small-town|romance|2
+Kingdom (South Korean TV series)|monsters,power,politics,survival|tense,brutal,eerie|historical,royal-court|survival-run|3

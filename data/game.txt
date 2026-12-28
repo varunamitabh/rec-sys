@@ -1,0 +1,135 @@
+Red Dead Redemption 2|found-family,decline,betrayal,redemption,freedom|epic,melancholy,gritty|frontier,historical|ensemble,rise-and-fall|3
+Red Dead Redemption|redemption,decline,family,betrayal|gritty,melancholy|frontier,historical|lone-journey|2
+Grand Theft Auto V|crime,greed,betrayal,family|satirical,gritty|modern-city,underworld|heist,sandbox|2
+Grand Theft Auto IV|crime,loneliness,revenge,betrayal|gritty,bleak,satirical|modern-city,underworld|rise-and-fall,sandbox|2
+Grand Theft Auto: San Andreas|crime,family,betrayal,class|gritty,satirical|modern-city,underworld|rise-and-fall,sandbox|2
+Mafia (video game)|crime,betrayal,family,morality|melancholy,gritty|underworld,historical|rise-and-fall|2
+Yakuza 0|crime,friendship,greed,redemption|playful,gritty|underworld,modern-city|rivalry|2
+Sleeping Dogs (video game)|crime,identity,betrayal|gritty,brutal|modern-city,underworld|rise-and-fall|2
+L.A. Noire|corruption,justice,truth,war|gritty|historical,modern-city|investigation|2
+Max Payne (video game)|revenge,grief,corruption|bleak,gritty|modern-city,underworld|lone-journey|1
+Payday 2|crime,greed|playful,tense|modern-city,underworld|heist|1
+The Witcher 3: Wild Hunt|found-family,monsters,war,morality,politics|gritty,epic,melancholy|medieval-fantasy|quest,sandbox|4
+The Elder Scrolls V: Skyrim|fate,exploration,war,monsters|epic,adventurous|medieval-fantasy|sandbox,quest|4
+The Elder Scrolls III: Morrowind|fate,faith,colonialism,exploration|surreal,adventurous|medieval-fantasy|sandbox,quest|3
+Baldur's Gate 3|found-family,power,identity,freedom|epic,playful,adventurous|medieval-fantasy|ensemble,quest|4
+Baldur's Gate II: Shadows of Amn|power,identity,found-family,revenge|adventurous,epic|medieval-fantasy|quest|3
+Planescape: Torment|identity,redemption,memory,morality|cerebral,melancholy,surreal|mythic,dreamscape|character-study,quest|3
+Dragon Age: Origins|war,sacrifice,betrayal,politics,monsters|epic,gritty|medieval-fantasy,royal-court|quest,ensemble|4
+Dragon Age: Inquisition|power,faith,politics,war|epic|medieval-fantasy|ensemble,quest|4
+Divinity: Original Sin II|power,freedom,faith,prejudice|playful,epic|medieval-fantasy|quest,ensemble|4
+Pillars of Eternity|faith,memory,truth|cerebral,melancholy|medieval-fantasy|quest|3
+Pentiment (video game)|faith,truth,class,creativity|cerebral,melancholy|historical,small-town|investigation|1
+Dark Souls|decline,fate,loneliness,exploration|bleak,melancholy,eerie|medieval-fantasy,gothic|lone-journey|4
+Elden Ring|power,decline,fate,exploration|epic,bleak,surreal|medieval-fantasy,mythic|lone-journey,sandbox|4
+Bloodborne|monsters,madness,truth,obsession|eerie,brutal|gothic|lone-journey|3
+Sekiro: Shadows Die Twice|revenge,decline,family,fate|brutal,melancholy|historical,mythic|lone-journey|2
+Demon's Souls|greed,power,decline|bleak,eerie|medieval-fantasy|lone-journey|3
+Kingdom Come: Deliverance|revenge,class,war,coming-of-age|gritty|historical|growing-up,quest|2
+Crusader Kings III|power,family,politics,ambition,betrayal|epic,playful|historical,royal-court|management,sandbox|4
+Crusader Kings II|power,family,politics,ambition,betrayal|epic,playful|historical,royal-court|management,sandbox|4
+Mount & Blade II: Bannerlord|war,ambition,power|epic,gritty|historical|sandbox,war-campaign|3
+Total War: Shogun 2|war,power,politics|epic|historical,war-zone|war-campaign,management|4
+Total War: Warhammer II|war,power,monsters|epic,brutal|medieval-fantasy,war-zone|war-campaign,management|4
+Civilization VI|ambition,exploration,politics,technology|epic,playful|historical|management,sandbox|4
+Age of Empires II|war,power,ambition|epic|historical,war-zone|war-campaign,management|3
+Fire Emblem: Three Houses|war,friendship,betrayal,politics|epic,melancholy|medieval-fantasy,school|war-campaign,growing-up|4
+Triangle Strategy|politics,war,morality,power|tense,cerebral|medieval-fantasy,royal-court|war-campaign|4
+Final Fantasy Tactics|class,betrayal,politics,war|melancholy,cerebral|medieval-fantasy,royal-court|war-campaign|4
+Final Fantasy XVI|freedom,revenge,power,family|epic,brutal|medieval-fantasy,royal-court|quest|4
+Final Fantasy VII|identity,nature,memory,greed|melancholy,adventurous|cyberpunk,mythic|quest,ensemble|4
+Final Fantasy VI|collapse,power,found-family,identity|epic,melancholy|medieval-fantasy|ensemble|4
+Final Fantasy X|faith,sacrifice,love,fate|melancholy,romantic|mythic,ocean|quest|4
+Chrono Trigger|time,friendship,fate,heroism|adventurous,hopeful|mythic|quest|4
+Persona 5|freedom,justice,friendship,corruption|playful,adventurous|school,modern-city|heist,growing-up|2
+Persona 4|friendship,truth,identity,coming-of-age|cozy,eerie|school,small-town|mystery,growing-up|1
+Nier: Automata|artificial-life,identity,loneliness,war|melancholy,surreal,cerebral|post-apocalypse|character-study|4
+Xenoblade Chronicles (video game)|fate,freedom,revenge,friendship|epic,adventurous|mythic|quest|4
+The Legend of Zelda: Breath of the Wild|exploration,memory,nature,heroism|adventurous,melancholy|medieval-fantasy,wilderness|sandbox,lone-journey|3
+The Legend of Zelda: Ocarina of Time|heroism,time,coming-of-age,friendship|adventurous,whimsical|medieval-fantasy|quest,growing-up|3
+The Legend of Zelda: Majora's Mask|time,grief,fate,loneliness|eerie,surreal,melancholy|medieval-fantasy,dreamscape|puzzle,episodic|2
+Shadow of the Colossus|love,sacrifice,loneliness,morality|melancholy,epic|mythic,wilderness|lone-journey|1
+Ico|friendship,freedom,love|melancholy,eerie|mythic,gothic|puzzle|1
+The Last Guardian|friendship,freedom|melancholy,hopeful|mythic|puzzle,quest|1
+Journey (2012 video game)|loneliness,friendship,exploration|hopeful,melancholy|mythic,wilderness|lone-journey|1
+God of War (2018 video game)|family,grief,redemption,fate|epic,brutal,melancholy|mythic|quest,character-study|2
+God of War Ragnarök|family,fate,war,redemption|epic,brutal|mythic|quest,war-campaign|4
+God of War II|revenge,power,fate|brutal,epic|mythic|rivalry|4
+Hades (video game)|family,freedom,love|playful,adventurous|mythic,underworld|puzzle,ensemble|2
+Assassin's Creed II|revenge,family,truth,corruption|adventurous|historical|growing-up,sandbox|3
+Assassin's Creed IV: Black Flag|freedom,greed,friendship,ambition|adventurous|ocean,historical|sandbox,rise-and-fall|3
+Assassin's Creed Valhalla|war,family,fate,ambition|epic,brutal|historical,mythic|war-campaign,sandbox|3
+Ghost of Tsushima|war,morality,sacrifice,family|epic,melancholy|historical,war-zone|war-campaign,lone-journey|2
+Hellblade: Senua's Sacrifice|madness,grief,love|eerie,surreal|mythic|lone-journey|1
+A Plague Tale: Innocence|family,survival,coming-of-age|bleak,tense|historical|survival-run|1
+Return of the Obra Dinn|truth,fate,greed|eerie,cerebral|ocean,historical|mystery,puzzle|1
+Sid Meier's Pirates! (2004 video game)|freedom,family,greed|adventurous,playful|ocean,historical|sandbox|2
+Uncharted 2: Among Thieves|exploration,betrayal,greed|adventurous,playful|wilderness,modern-city|quest|2
+Uncharted 4: A Thief's End|family,obsession,betrayal|adventurous,melancholy|wilderness,ocean|quest|2
+Tomb Raider (2013 video game)|survival,friendship,coming-of-age|brutal,adventurous|wilderness|survival-run|1
+Horizon Zero Dawn|identity,technology,collapse,artificial-life|adventurous,hopeful|post-apocalypse,wilderness|quest,mystery|4
+Cyberpunk 2077|identity,technology,class,greed|gritty,melancholy|cyberpunk|rise-and-fall,sandbox|3
+Deus Ex (video game)|truth,power,technology,freedom|cerebral,tense|cyberpunk|investigation|4
+Deus Ex: Human Revolution|technology,identity,truth,corruption|cerebral,gritty|cyberpunk|investigation|3
+System Shock 2|artificial-life,survival,betrayal|eerie,tense|space,cyberpunk|survival-run|2
+Detroit: Become Human|artificial-life,freedom,prejudice,identity|tense,hopeful|near-future|ensemble|3
+The Talos Principle|artificial-life,faith,identity,truth|cerebral,melancholy|post-apocalypse,dreamscape|puzzle|2
+Soma (video game)|identity,artificial-life,memory,collapse|eerie,bleak,cerebral|ocean,post-apocalypse|survival-run|2
+Portal 2|artificial-life,betrayal,freedom|playful,satirical|near-future|puzzle,rivalry|1
+Half-Life 2|freedom,war,survival|tense,bleak|near-future,war-zone|lone-journey|4
+BioShock|power,freedom,greed,collapse|eerie,cerebral|ocean,alt-history|mystery|2
+BioShock Infinite|faith,redemption,prejudice,family|surreal,adventurous|alt-history|quest,mystery|3
+Dishonored|revenge,corruption,power,class|gritty,eerie|alt-history,royal-court|rivalry|2
+Thief II|corruption,greed,technology|tense,eerie|medieval-fantasy,modern-city|heist|2
+Prey (2017 video game)|identity,memory,monsters,morality|eerie,cerebral|space|survival-run,mystery|2
+Control (video game)|truth,family,power|surreal,eerie|modern-city,dreamscape|mystery|2
+Alan Wake 2|creativity,madness,truth|eerie,surreal|small-town,dreamscape|investigation|2
+Silent Hill 2|grief,madness,redemption,love|eerie,bleak,surreal|small-town,gothic|character-study|1
+Resident Evil 4|monsters,survival,faith|tense,playful|gothic,small-town|survival-run|1
+Resident Evil 2 (2019 video game)|monsters,survival,corruption|tense,eerie|modern-city|survival-run|1
+Dead Space (2008 video game)|monsters,survival,faith,madness|eerie,brutal|space|survival-run|2
+Alien: Isolation|monsters,survival,family|eerie,tense|space|survival-run|1
+Castlevania: Symphony of the Night|monsters,family,exploration|eerie,adventurous|gothic|lone-journey|2
+Hollow Knight|decline,exploration,sacrifice,loneliness|melancholy,eerie|mythic,underworld|lone-journey|2
+Mass Effect 2|found-family,sacrifice,exploration,morality|epic,tense|space|ensemble,quest|4
+Mass Effect (video game)|exploration,politics,heroism,truth|epic,adventurous|space|quest|4
+Star Wars: Knights of the Old Republic (video game)|identity,redemption,power,war|epic,adventurous|space|quest|4
+The Outer Worlds|greed,class,freedom|satirical,playful|space|quest|3
+Outer Wilds|exploration,time,truth,friendship|cerebral,hopeful,melancholy|space|mystery,puzzle|3
+No Man's Sky|exploration,loneliness,survival|hopeful,surreal|space|sandbox|4
+Stellaris (video game)|exploration,politics,power,war|epic|space|management,sandbox|4
+FTL: Faster Than Light|survival,war|tense|space|survival-run,management|2
+Kerbal Space Program|exploration,technology|playful|space|sandbox,puzzle|3
+Halo: Combat Evolved|war,monsters,heroism,artificial-life|epic,adventurous|space,war-zone|war-campaign|4
+Titanfall 2|friendship,war,sacrifice,artificial-life|adventurous|space,war-zone|war-campaign|2
+Metal Gear Solid 3: Snake Eater|war,betrayal,sacrifice,politics|tense,melancholy|war-zone,wilderness|rivalry|3
+Death Stranding|loneliness,family,collapse|surreal,melancholy|post-apocalypse,wilderness|lone-journey|3
+The Last of Us|survival,love,grief,found-family,morality|bleak,melancholy,brutal|post-apocalypse|quest|2
+The Last of Us Part II|revenge,grief,obsession,love|bleak,brutal|post-apocalypse|rivalry|2
+Fallout: New Vegas|power,politics,revenge,collapse|satirical,gritty|post-apocalypse,frontier|sandbox,ensemble|3
+Fallout 3|family,collapse,survival|satirical,bleak|post-apocalypse|sandbox,quest|3
+Metro Exodus|survival,collapse,found-family|bleak,hopeful|post-apocalypse|quest|2
+S.T.A.L.K.E.R.: Shadow of Chernobyl|survival,truth,greed|bleak,eerie|post-apocalypse,wilderness|sandbox,mystery|2
+The Walking Dead (video game)|survival,found-family,morality,collapse|bleak|post-apocalypse|survival-run|1
+This War of Mine|survival,war,morality|bleak|war-zone,modern-city|management,survival-run|1
+Frostpunk|survival,morality,collapse,power|bleak,tense|post-apocalypse,alt-history|management|2
+Papers, Please|morality,politics,family,corruption|bleak,satirical|alt-history|puzzle,management|2
+Disco Elysium|identity,politics,memory,decline|cerebral,melancholy,satirical|alt-history,modern-city|investigation,character-study|2
+Spec Ops: The Line|war,madness,morality|bleak,brutal|war-zone|quest|1
+Valiant Hearts: The Great War|war,love,friendship,sacrifice|melancholy|war-zone,historical|ensemble,puzzle|2
+What Remains of Edith Finch|family,grief,fate,memory|melancholy,surreal|domestic|mystery,episodic|1
+Firewatch|loneliness,truth,love|melancholy|wilderness|mystery,character-study|1
+Life Is Strange|friendship,time,coming-of-age,love|melancholy,hopeful|school,small-town|mystery,growing-up|1
+Night in the Woods|coming-of-age,friendship,class,decline|melancholy,playful|small-town|character-study,mystery|1
+Undertale|friendship,morality,freedom|playful,whimsical|mythic|quest|1
+Stardew Valley|nature,friendship,love|cozy|small-town|management,sandbox|1
+Animal Crossing: New Horizons|friendship,nature,creativity|cozy,whimsical|small-town,ocean|sandbox,management|1
+Celeste (video game)|identity,madness,ambition|hopeful|wilderness|puzzle,character-study|1
+Batman: Arkham City|justice,madness,revenge|gritty,tense|superhero,modern-city|rivalry|2
+Spider-Man (2018 video game)|heroism,sacrifice,friendship|adventurous,hopeful|superhero,modern-city|rivalry|2
+Psychonauts 2|madness,memory,family|whimsical,surreal|dreamscape|quest|1
+Raji: An Ancient Epic|family,faith,monsters|adventurous|mythic|quest|2
+Venba (video game)|family,identity,memory|cozy,melancholy|domestic|puzzle,episodic|1
+Black Myth: Wukong|freedom,fate,monsters|epic,adventurous|mythic|quest,rivalry|3
+Ōkami|nature,heroism,faith|whimsical,adventurous|mythic|quest|3
+Genshin Impact|exploration,family,power|adventurous,playful|medieval-fantasy,mythic|sandbox,quest|4

@@ -1,0 +1,2902 @@
+{
+ "tv:Game of Thrones": {
+  "profile": {
+   "movie": [
+    "movie:Baahubali: The Beginning",
+    "movie:Ran (film)"
+   ],
+   "book": [
+    "book:Gardens of the Moon",
+    "book:Shōgun (novel)"
+   ],
+   "game": [
+    "game:Crusader Kings III",
+    "game:Dragon Age: Inquisition"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Pulp Fiction",
+    "movie:The Shining (film)"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:Dune (novel)"
+   ],
+   "game": [
+    "game:Final Fantasy Tactics",
+    "game:The Elder Scrolls III: Morrowind"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Spirited Away",
+    "movie:Gladiator (2000 film)"
+   ],
+   "book": [
+    "book:The Lord of the Rings",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Gladiator (2000 film)",
+    "movie:Kingdom of Heaven (film)"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:Wolf Hall"
+   ],
+   "game": [
+    "game:Crusader Kings III",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  }
+ },
+ "tv:Breaking Bad": {
+  "profile": {
+   "movie": [
+    "movie:Scarface (1983 film)",
+    "movie:Goodfellas"
+   ],
+   "book": [
+    "book:The Godfather (novel)",
+    "book:Sacred Games (novel)"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Grand Theft Auto: San Andreas"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Pulp Fiction",
+    "movie:Lost in Translation (film)"
+   ],
+   "book": [
+    "book:The Left Hand of Darkness",
+    "book:To Kill a Mockingbird"
+   ],
+   "game": [
+    "game:Red Dead Redemption",
+    "game:Max Payne (video game)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:The Godfather"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:The Name of the Rose"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:No Country for Old Men",
+    "movie:Scarface (1983 film)"
+   ],
+   "book": [
+    "book:Crime and Punishment",
+    "book:The Talented Mr. Ripley"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:Disco Elysium"
+   ]
+  }
+ },
+ "tv:Succession (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Parasite (2019 film)",
+    "movie:Maqbool"
+   ],
+   "book": [
+    "book:I, Claudius",
+    "book:A Game of Thrones"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:Demon's Souls"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Logan (film)",
+    "movie:The Social Network"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:Gone Girl (novel)"
+   ],
+   "game": [
+    "game:Alan Wake 2",
+    "game:Detroit: Become Human"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:Pulp Fiction"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Catch-22"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:Citizen Kane"
+   ],
+   "book": [
+    "book:I, Claudius",
+    "book:The Great Gatsby"
+   ],
+   "game": [
+    "game:Crusader Kings III",
+    "game:Grand Theft Auto V"
+   ]
+  }
+ },
+ "tv:Stranger Things": {
+  "profile": {
+   "movie": [
+    "movie:How to Train Your Dragon (2010 film)",
+    "movie:Sholay"
+   ],
+   "book": [
+    "book:It (novel)",
+    "book:Harry Potter and the Philosopher's Stone"
+   ],
+   "game": [
+    "game:Life Is Strange",
+    "game:Persona 4"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Your Name",
+    "movie:Seven (1995 film)"
+   ],
+   "book": [
+    "book:Akira (manga)",
+    "book:It (novel)"
+   ],
+   "game": [
+    "game:Psychonauts 2",
+    "game:A Plague Tale: Innocence"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:Spirited Away"
+   ],
+   "book": [
+    "book:The Little Prince",
+    "book:One Piece"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:S.T.A.L.K.E.R.: Shadow of Chernobyl"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Aliens (film)",
+    "movie:Spider-Man: Into the Spider-Verse"
+   ],
+   "book": [
+    "book:It (novel)",
+    "book:The Stand"
+   ],
+   "game": [
+    "game:Life Is Strange",
+    "game:Control (video game)"
+   ]
+  }
+ },
+ "tv:Black Mirror": {
+  "profile": {
+   "movie": [
+    "movie:RoboCop",
+    "movie:Minority Report (film)"
+   ],
+   "book": [
+    "book:Brave New World",
+    "book:I, Robot"
+   ],
+   "game": [
+    "game:Deus Ex: Human Revolution",
+    "game:Papers, Please"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:Pulp Fiction"
+   ],
+   "book": [
+    "book:Brave New World",
+    "book:The Left Hand of Darkness"
+   ],
+   "game": [
+    "game:The Last of Us",
+    "game:Life Is Strange"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:The Matrix"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:Animal Farm"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Ex Machina (film)",
+    "movie:Her (2013 film)"
+   ],
+   "book": [
+    "book:Brave New World",
+    "book:Klara and the Sun"
+   ],
+   "game": [
+    "game:Soma (video game)",
+    "game:Detroit: Become Human"
+   ]
+  }
+ },
+ "tv:The Expanse (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Interstellar (film)",
+    "movie:Aliens (film)"
+   ],
+   "book": [
+    "book:War and Peace",
+    "book:Foundation (Isaac Asimov novel)"
+   ],
+   "game": [
+    "game:Mass Effect 2",
+    "game:Stellaris (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Interstellar (film)",
+    "movie:Aliens (film)"
+   ],
+   "book": [
+    "book:The Three-Body Problem (novel)",
+    "book:Project Hail Mary"
+   ],
+   "game": [
+    "game:Dead Space (2008 video game)",
+    "game:Halo: Combat Evolved"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:Interstellar (film)"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Hyperion (Simmons novel)"
+   ],
+   "game": [
+    "game:Mass Effect (video game)",
+    "game:Star Wars: Knights of the Old Republic (video game)"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Interstellar (film)",
+    "movie:Dune (2021 film)"
+   ],
+   "book": [
+    "book:Hyperion (Simmons novel)",
+    "book:Foundation (Isaac Asimov novel)"
+   ],
+   "game": [
+    "game:Mass Effect 2",
+    "game:Mass Effect (video game)"
+   ]
+  }
+ },
+ "tv:Peaky Blinders (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Scarface (1983 film)",
+    "movie:The Godfather"
+   ],
+   "book": [
+    "book:The Godfather (novel)",
+    "book:Sacred Games (novel)"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Grand Theft Auto: San Andreas"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Goodfellas",
+    "movie:The Shining (film)"
+   ],
+   "book": [
+    "book:The God of Small Things",
+    "book:The First Law"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Sleeping Dogs (video game)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "book": [
+    "book:The Name of the Rose",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Age of Empires II",
+    "game:Assassin's Creed II"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:Goodfellas"
+   ],
+   "book": [
+    "book:The Godfather (novel)",
+    "book:The Lies of Locke Lamora"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Red Dead Redemption 2"
+   ]
+  }
+ },
+ "tv:Dark (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Arrival (film)",
+    "movie:Hereditary (film)"
+   ],
+   "book": [
+    "book:One Hundred Years of Solitude",
+    "book:Solaris (novel)"
+   ],
+   "game": [
+    "game:The Legend of Zelda: Majora's Mask",
+    "game:Outer Wilds"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Super Deluxe (film)",
+    "movie:Unforgiven"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:One Hundred Years of Solitude"
+   ],
+   "game": [
+    "game:Civilization VI",
+    "game:S.T.A.L.K.E.R.: Shadow of Chernobyl"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:The Matrix"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Interstellar (film)",
+    "movie:Arrival (film)"
+   ],
+   "book": [
+    "book:Slaughterhouse-Five",
+    "book:Kafka on the Shore"
+   ],
+   "game": [
+    "game:Outer Wilds",
+    "game:Life Is Strange"
+   ]
+  }
+ },
+ "tv:Sacred Games (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Black Friday (2007 film)",
+    "movie:Nayakan"
+   ],
+   "book": [
+    "book:The Big Sleep",
+    "book:The Godfather (novel)"
+   ],
+   "game": [
+    "game:Sleeping Dogs (video game)",
+    "game:Grand Theft Auto IV"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Maqbool",
+    "movie:Gangs of Wasseypur"
+   ],
+   "book": [
+    "book:The White Tiger (Adiga novel)",
+    "book:Train to Pakistan"
+   ],
+   "game": [
+    "game:Thief II",
+    "game:Raji: An Ancient Epic"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:Pulp Fiction"
+   ],
+   "book": [
+    "book:The Name of the Rose",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Gangs of Wasseypur",
+    "movie:Black Friday (2007 film)"
+   ],
+   "book": [
+    "book:The White Tiger (Adiga novel)",
+    "book:The Godfather (novel)"
+   ],
+   "game": [
+    "game:Sleeping Dogs (video game)",
+    "game:Grand Theft Auto IV"
+   ]
+  }
+ },
+ "tv:Panchayat (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:My Neighbor Totoro",
+    "movie:Knives Out"
+   ],
+   "book": [
+    "book:Master and Commander",
+    "book:Jonathan Strange & Mr Norrell"
+   ],
+   "game": [
+    "game:Stardew Valley",
+    "game:Night in the Woods"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Swades",
+    "movie:3 Idiots"
+   ],
+   "book": [
+    "book:The Immortals of Meluha",
+    "book:Vagabond (manga)"
+   ],
+   "game": [
+    "game:The Elder Scrolls III: Morrowind",
+    "game:The Last Guardian"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:Pulp Fiction"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Catch-22"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Swades",
+    "movie:Lagaan"
+   ],
+   "book": [
+    "book:The Guide",
+    "book:A Suitable Boy"
+   ],
+   "game": [
+    "game:Stardew Valley",
+    "game:Night in the Woods"
+   ]
+  }
+ },
+ "tv:Attack on Titan (TV series)": {
+  "profile": {
+   "movie": [
+    "movie:Braveheart",
+    "movie:Pan's Labyrinth"
+   ],
+   "book": [
+    "book:Iliad",
+    "book:The Poppy War"
+   ],
+   "game": [
+    "game:Total War: Warhammer II",
+    "game:Halo: Combat Evolved"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Saving Private Ryan",
+    "movie:Fight Club"
+   ],
+   "book": [
+    "book:Circe (novel)",
+    "book:The First Law"
+   ],
+   "game": [
+    "game:God of War II",
+    "game:Xenoblade Chronicles (video game)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "book": [
+    "book:The Lord of the Rings",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:Elden Ring",
+    "game:Dragon Age: Inquisition"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Princess Mononoke",
+    "movie:Mad Max: Fury Road"
+   ],
+   "book": [
+    "book:The Poppy War",
+    "book:World War Z"
+   ],
+   "game": [
+    "game:Nier: Automata",
+    "game:Shadow of the Colossus"
+   ]
+  }
+ },
+ "tv:Fleabag": {
+  "profile": {
+   "movie": [
+    "movie:Lost in Translation (film)",
+    "movie:The Lunchbox"
+   ],
+   "book": [
+    "book:Tomorrow, and Tomorrow, and Tomorrow (novel)",
+    "book:The God of Small Things"
+   ],
+   "game": [
+    "game:Firewatch",
+    "game:Silent Hill 2"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:There Will Be Blood"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:Wolf Hall"
+   ],
+   "game": [
+    "game:Resident Evil 2 (2019 video game)",
+    "game:Disco Elysium"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:Pulp Fiction"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Catch-22"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Lady Bird (film)",
+    "movie:Lost in Translation (film)"
+   ],
+   "book": [
+    "book:Normal People",
+    "book:The Catcher in the Rye"
+   ],
+   "game": [
+    "game:Night in the Woods",
+    "game:Celeste (video game)"
+   ]
+  }
+ },
+ "movie:Dune (2021 film)": {
+  "profile": {
+   "tv": [
+    "tv:Babylon 5",
+    "tv:Shōgun (2024 TV series)"
+   ],
+   "book": [
+    "book:Mahabharata",
+    "book:Foundation (Isaac Asimov novel)"
+   ],
+   "game": [
+    "game:Final Fantasy Tactics",
+    "game:Crusader Kings III"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Babylon 5",
+    "tv:Doctor Who"
+   ],
+   "book": [
+    "book:The Left Hand of Darkness",
+    "book:The First Law"
+   ],
+   "game": [
+    "game:Fire Emblem: Three Houses",
+    "game:Assassin's Creed Valhalla"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Doctor Who"
+   ],
+   "book": [
+    "book:Naruto",
+    "book:One Piece"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:Horizon Zero Dawn"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Foundation (TV series)",
+    "tv:Game of Thrones"
+   ],
+   "book": [
+    "book:Hyperion (Simmons novel)",
+    "book:Foundation (Isaac Asimov novel)"
+   ],
+   "game": [
+    "game:Stellaris (video game)",
+    "game:Mass Effect (video game)"
+   ]
+  }
+ },
+ "movie:Gladiator (2000 film)": {
+  "profile": {
+   "tv": [
+    "tv:Spartacus (TV series)",
+    "tv:Godless (TV series)"
+   ],
+   "book": [
+    "book:The Count of Monte Cristo",
+    "book:Vinland Saga (manga)"
+   ],
+   "game": [
+    "game:God of War II",
+    "game:Final Fantasy XVI"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Spartacus (TV series)",
+    "tv:Rome (TV series)"
+   ],
+   "book": [
+    "book:The Pillars of the Earth",
+    "book:The First Law"
+   ],
+   "game": [
+    "game:Kingdom Come: Deliverance",
+    "game:Assassin's Creed Valhalla"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:Odyssey",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:Batman: Arkham City",
+    "game:Kingdom Come: Deliverance"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Rome (TV series)",
+    "tv:Spartacus (TV series)"
+   ],
+   "book": [
+    "book:I, Claudius",
+    "book:The Count of Monte Cristo"
+   ],
+   "game": [
+    "game:Ghost of Tsushima",
+    "game:God of War (2018 video game)"
+   ]
+  }
+ },
+ "movie:Blade Runner 2049": {
+  "profile": {
+   "tv": [
+    "tv:Ghost in the Shell: Stand Alone Complex",
+    "tv:Westworld (TV series)"
+   ],
+   "book": [
+    "book:Neuromancer",
+    "book:Klara and the Sun"
+   ],
+   "game": [
+    "game:Nier: Automata",
+    "game:The Talos Principle"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:You (TV series)",
+    "tv:The Walking Dead (TV series)"
+   ],
+   "book": [
+    "book:Les Misérables",
+    "book:Nineteen Eighty-Four"
+   ],
+   "game": [
+    "game:Resident Evil 4",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:One Piece"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:Horizon Zero Dawn"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Westworld (TV series)",
+    "tv:Altered Carbon (TV series)"
+   ],
+   "book": [
+    "book:Neuromancer",
+    "book:Klara and the Sun"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:Nier: Automata"
+   ]
+  }
+ },
+ "movie:Interstellar (film)": {
+  "profile": {
+   "tv": [
+    "tv:Star Trek: The Next Generation",
+    "tv:Doctor Who"
+   ],
+   "book": [
+    "book:Hyperion (Simmons novel)",
+    "book:Rendezvous with Rama"
+   ],
+   "game": [
+    "game:Outer Wilds",
+    "game:Mass Effect (video game)"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:The Expanse (TV series)",
+    "tv:Babylon 5"
+   ],
+   "book": [
+    "book:The Martian (Weir novel)",
+    "book:Leviathan Wakes"
+   ],
+   "game": [
+    "game:The Outer Worlds",
+    "game:Metro Exodus"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:One Piece"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:The Expanse (TV series)",
+    "tv:Dark (TV series)"
+   ],
+   "book": [
+    "book:Project Hail Mary",
+    "book:Rendezvous with Rama"
+   ],
+   "game": [
+    "game:Outer Wilds",
+    "game:Mass Effect 2"
+   ]
+  }
+ },
+ "movie:The Godfather": {
+  "profile": {
+   "tv": [
+    "tv:Boardwalk Empire",
+    "tv:Gomorrah (TV series)"
+   ],
+   "book": [
+    "book:Sacred Games (novel)",
+    "book:I, Claudius"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Grand Theft Auto: San Andreas"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Deadwood (TV series)",
+    "tv:The Sopranos"
+   ],
+   "book": [
+    "book:Les Misérables",
+    "book:The Pillars of the Earth"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Max Payne (video game)"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Squid Game",
+    "tv:Breaking Bad"
+   ],
+   "book": [
+    "book:The Name of the Rose",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Age of Empires II",
+    "game:Assassin's Creed II"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:The Sopranos",
+    "tv:Boardwalk Empire"
+   ],
+   "book": [
+    "book:I, Claudius",
+    "book:Sacred Games (novel)"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Yakuza 0"
+   ]
+  }
+ },
+ "movie:Spirited Away": {
+  "profile": {
+   "tv": [
+    "tv:Adventure Time",
+    "tv:Kota Factory"
+   ],
+   "book": [
+    "book:A Wizard of Earthsea",
+    "book:Harry Potter and the Philosopher's Stone"
+   ],
+   "game": [
+    "game:Psychonauts 2",
+    "game:The Legend of Zelda: Ocarina of Time"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Samurai Champloo",
+    "tv:You (TV series)"
+   ],
+   "book": [
+    "book:A Wizard of Earthsea",
+    "book:One Hundred Years of Solitude"
+   ],
+   "game": [
+    "game:Ōkami",
+    "game:Hellblade: Senua's Sacrifice"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Stranger Things"
+   ],
+   "book": [
+    "book:The Little Prince",
+    "book:One Piece"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Avatar: The Last Airbender",
+    "tv:Adventure Time"
+   ],
+   "book": [
+    "book:Neverwhere (novel)",
+    "book:The Little Prince"
+   ],
+   "game": [
+    "game:Ōkami",
+    "game:The Legend of Zelda: Majora's Mask"
+   ]
+  }
+ },
+ "movie:Parasite (2019 film)": {
+  "profile": {
+   "tv": [
+    "tv:Made in Heaven (TV series)",
+    "tv:Succession (TV series)"
+   ],
+   "book": [
+    "book:The White Tiger (Adiga novel)",
+    "book:The God of Small Things"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Outer Worlds"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Crash Landing on You",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:Crime and Punishment",
+    "book:Nineteen Eighty-Four"
+   ],
+   "game": [
+    "game:Persona 5",
+    "game:Red Dead Redemption"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Squid Game",
+    "tv:Breaking Bad"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Catch-22"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Squid Game",
+    "tv:Succession (TV series)"
+   ],
+   "book": [
+    "book:The White Tiger (Adiga novel)",
+    "book:The Talented Mr. Ripley"
+   ],
+   "game": [
+    "game:Papers, Please",
+    "game:Disco Elysium"
+   ]
+  }
+ },
+ "movie:Sholay": {
+  "profile": {
+   "tv": [
+    "tv:Godless (TV series)",
+    "tv:Lupin (French TV series)"
+   ],
+   "book": [
+    "book:The Three Musketeers",
+    "book:The Count of Monte Cristo"
+   ],
+   "game": [
+    "game:Spider-Man (2018 video game)",
+    "game:Titanfall 2"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Paatal Lok",
+    "tv:You (TV series)"
+   ],
+   "book": [
+    "book:Train to Pakistan",
+    "book:Les Misérables"
+   ],
+   "game": [
+    "game:Red Dead Redemption",
+    "game:Sleeping Dogs (video game)"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "book": [
+    "book:Don Quixote",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:Batman: Arkham City",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Justified (TV series)",
+    "tv:Firefly (TV series)"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:True Grit (novel)"
+   ],
+   "game": [
+    "game:Red Dead Redemption 2",
+    "game:Red Dead Redemption"
+   ]
+  }
+ },
+ "movie:3 Idiots": {
+  "profile": {
+   "tv": [
+    "tv:Kota Factory",
+    "tv:Samurai Champloo"
+   ],
+   "book": [
+    "book:A Silent Voice (manga)",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:Persona 5",
+    "game:The Last Guardian"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Kota Factory",
+    "tv:Panchayat (TV series)"
+   ],
+   "book": [
+    "book:The Guide",
+    "book:A Silent Voice (manga)"
+   ],
+   "game": [
+    "game:Psychonauts 2",
+    "game:Resident Evil 2 (2019 video game)"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Friends",
+    "tv:Breaking Bad"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:A Silent Voice (manga)"
+   ],
+   "game": [
+    "game:Undertale",
+    "game:Grand Theft Auto V"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Kota Factory",
+    "tv:Ted Lasso"
+   ],
+   "book": [
+    "book:The Catcher in the Rye",
+    "book:Harry Potter and the Philosopher's Stone"
+   ],
+   "game": [
+    "game:Persona 4",
+    "game:Persona 5"
+   ]
+  }
+ },
+ "movie:Gangs of Wasseypur": {
+  "profile": {
+   "tv": [
+    "tv:Mirzapur (TV series)",
+    "tv:Gomorrah (TV series)"
+   ],
+   "book": [
+    "book:Sacred Games (novel)",
+    "book:The Godfather (novel)"
+   ],
+   "game": [
+    "game:Grand Theft Auto IV",
+    "game:Sleeping Dogs (video game)"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Justified (TV series)",
+    "tv:Sacred Games (TV series)"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:One Hundred Years of Solitude"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Grand Theft Auto: San Andreas"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Mirzapur (TV series)",
+    "tv:Sacred Games (TV series)"
+   ],
+   "book": [
+    "book:Sacred Games (novel)",
+    "book:The Godfather (novel)"
+   ],
+   "game": [
+    "game:Mafia (video game)",
+    "game:Grand Theft Auto: San Andreas"
+   ]
+  }
+ },
+ "movie:Mad Max: Fury Road": {
+  "profile": {
+   "tv": [
+    "tv:The Walking Dead (TV series)",
+    "tv:Silo (TV series)"
+   ],
+   "book": [
+    "book:Battle Royale (novel)",
+    "book:The Hunger Games (novel)"
+   ],
+   "game": [
+    "game:Tomb Raider (2013 video game)",
+    "game:The Walking Dead (video game)"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:You (TV series)",
+    "tv:Stranger Things"
+   ],
+   "book": [
+    "book:Ramayana",
+    "book:House of Leaves"
+   ],
+   "game": [
+    "game:Metro Exodus",
+    "game:Max Payne (video game)"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Doctor Who"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:Naruto"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:The Walking Dead (TV series)",
+    "tv:Attack on Titan (TV series)"
+   ],
+   "book": [
+    "book:The Road",
+    "book:The Hunger Games (novel)"
+   ],
+   "game": [
+    "game:Fallout: New Vegas",
+    "game:Horizon Zero Dawn"
+   ]
+  }
+ },
+ "movie:The Dark Knight": {
+  "profile": {
+   "tv": [
+    "tv:Daredevil (TV series)",
+    "tv:Death Note (2006 TV series)"
+   ],
+   "book": [
+    "book:Monster (manga)",
+    "book:And Then There Were None"
+   ],
+   "game": [
+    "game:Spider-Man (2018 video game)",
+    "game:Metal Gear Solid 3: Snake Eater"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Babylon 5",
+    "tv:Person of Interest (TV series)"
+   ],
+   "book": [
+    "book:Akira (manga)",
+    "book:To Kill a Mockingbird"
+   ],
+   "game": [
+    "game:Persona 5",
+    "game:Red Dead Redemption"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Squid Game"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:The Name of the Rose"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:Genshin Impact"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Daredevil (TV series)",
+    "tv:Mr. Robot"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:Monster (manga)"
+   ],
+   "game": [
+    "game:Spider-Man (2018 video game)",
+    "game:Dishonored"
+   ]
+  }
+ },
+ "movie:Your Name": {
+  "profile": {
+   "tv": [
+    "tv:Crash Landing on You",
+    "tv:Outlander (TV series)"
+   ],
+   "book": [
+    "book:The Song of Achilles",
+    "book:Norwegian Wood (novel)"
+   ],
+   "game": [
+    "game:Life Is Strange",
+    "game:Chrono Trigger"
+   ]
+  },
+  "text": {
+   "tv": [
+    "tv:Neon Genesis Evangelion",
+    "tv:Buffy the Vampire Slayer"
+   ],
+   "book": [
+    "book:A Silent Voice (manga)",
+    "book:One Hundred Years of Solitude"
+   ],
+   "game": [
+    "game:Persona 5",
+    "game:Shadow of the Colossus"
+   ]
+  },
+  "genre": {
+   "tv": [
+    "tv:Stranger Things",
+    "tv:Outlander (TV series)"
+   ],
+   "book": [
+    "book:Nausicaä of the Valley of the Wind (manga)",
+    "book:The Little Prince"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "tv": [
+    "tv:Steins;Gate (TV series)",
+    "tv:Dark (TV series)"
+   ],
+   "book": [
+    "book:Norwegian Wood (novel)",
+    "book:A Silent Voice (manga)"
+   ],
+   "game": [
+    "game:Life Is Strange",
+    "game:Final Fantasy X"
+   ]
+  }
+ },
+ "book:The Lord of the Rings": {
+  "profile": {
+   "movie": [
+    "movie:Star Wars (film)",
+    "movie:Seven Samurai"
+   ],
+   "tv": [
+    "tv:Band of Brothers (miniseries)",
+    "tv:The Dragon Prince"
+   ],
+   "game": [
+    "game:The Legend of Zelda: Ocarina of Time",
+    "game:Dragon Age: Inquisition"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Shining (film)",
+    "movie:The Matrix"
+   ],
+   "tv": [
+    "tv:The Dragon Prince",
+    "tv:Doctor Who"
+   ],
+   "game": [
+    "game:Baldur's Gate II: Shadows of Amn",
+    "game:Fire Emblem: Three Houses"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:Pirates of the Caribbean: The Curse of the Black Pearl"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Star Wars (film)",
+    "movie:Princess Mononoke"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  }
+ },
+ "book:Harry Potter and the Philosopher's Stone": {
+  "profile": {
+   "movie": [
+    "movie:Spirited Away",
+    "movie:Lady Bird (film)"
+   ],
+   "tv": [
+    "tv:Adventure Time",
+    "tv:Stranger Things"
+   ],
+   "game": [
+    "game:Persona 4",
+    "game:The Legend of Zelda: Ocarina of Time"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Shining (film)",
+    "movie:The Matrix"
+   ],
+   "tv": [
+    "tv:You (TV series)",
+    "tv:Doctor Who"
+   ],
+   "game": [
+    "game:Baldur's Gate II: Shadows of Amn",
+    "game:Persona 4"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:How to Train Your Dragon (2010 film)",
+    "movie:Spirited Away"
+   ],
+   "tv": [
+    "tv:Stranger Things",
+    "tv:Buffy the Vampire Slayer"
+   ],
+   "game": [
+    "game:Persona 5",
+    "game:Psychonauts 2"
+   ]
+  }
+ },
+ "book:Nineteen Eighty-Four": {
+  "profile": {
+   "movie": [
+    "movie:Ex Machina (film)",
+    "movie:Children of Men"
+   ],
+   "tv": [
+    "tv:The Handmaid's Tale (TV series)",
+    "tv:The Man in the High Castle (TV series)"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Deus Ex (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:V for Vendetta (film)",
+    "movie:Parasite (2019 film)"
+   ],
+   "tv": [
+    "tv:You (TV series)",
+    "tv:Downton Abbey"
+   ],
+   "game": [
+    "game:BioShock Infinite",
+    "game:Persona 5"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Black Mirror",
+    "tv:Severance (TV series)"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:V for Vendetta (film)",
+    "movie:Children of Men"
+   ],
+   "tv": [
+    "tv:The Handmaid's Tale (TV series)",
+    "tv:Severance (TV series)"
+   ],
+   "game": [
+    "game:Papers, Please",
+    "game:Half-Life 2"
+   ]
+  }
+ },
+ "book:Pride and Prejudice": {
+  "profile": {
+   "movie": [
+    "movie:Dilwale Dulhania Le Jayenge",
+    "movie:The Notebook"
+   ],
+   "tv": [
+    "tv:Bridgerton",
+    "tv:Crash Landing on You"
+   ],
+   "game": [
+    "game:Hades (video game)",
+    "game:Venba (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Lost in Translation (film)",
+    "movie:Parasite (2019 film)"
+   ],
+   "tv": [
+    "tv:Downton Abbey",
+    "tv:The Tudors"
+   ],
+   "game": [
+    "game:BioShock Infinite",
+    "game:Red Dead Redemption"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Apocalypse Now",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Neon Genesis Evangelion",
+    "tv:Black Mirror"
+   ],
+   "game": [
+    "game:Silent Hill 2",
+    "game:Dead Space (2008 video game)"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Before Sunrise",
+    "movie:Dilwale Dulhania Le Jayenge"
+   ],
+   "tv": [
+    "tv:Bridgerton",
+    "tv:Downton Abbey"
+   ],
+   "game": [
+    "game:Stardew Valley",
+    "game:Fire Emblem: Three Houses"
+   ]
+  }
+ },
+ "book:The Road": {
+  "profile": {
+   "movie": [
+    "movie:28 Days Later",
+    "movie:Grave of the Fireflies"
+   ],
+   "tv": [
+    "tv:The Last of Us (TV series)",
+    "tv:The Walking Dead (TV series)"
+   ],
+   "game": [
+    "game:Fallout 3",
+    "game:The Walking Dead (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Mad Max 2",
+    "movie:Pather Panchali"
+   ],
+   "tv": [
+    "tv:Deadwood (TV series)",
+    "tv:The Walking Dead (TV series)"
+   ],
+   "game": [
+    "game:The Walking Dead (video game)",
+    "game:Metro Exodus"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Black Mirror",
+    "tv:The Handmaid's Tale (TV series)"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:S.T.A.L.K.E.R.: Shadow of Chernobyl"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Children of Men",
+    "movie:Mad Max 2"
+   ],
+   "tv": [
+    "tv:The Last of Us (TV series)",
+    "tv:The Walking Dead (TV series)"
+   ],
+   "game": [
+    "game:The Last of Us",
+    "game:This War of Mine"
+   ]
+  }
+ },
+ "book:Neuromancer": {
+  "profile": {
+   "movie": [
+    "movie:Ghost in the Shell (1995 film)",
+    "movie:Blade Runner 2049"
+   ],
+   "tv": [
+    "tv:Ghost in the Shell: Stand Alone Complex",
+    "tv:Altered Carbon (TV series)"
+   ],
+   "game": [
+    "game:Deus Ex: Human Revolution",
+    "game:Cyberpunk 2077"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:Ghost in the Shell (1995 film)"
+   ],
+   "tv": [
+    "tv:Person of Interest (TV series)",
+    "tv:Lost (TV series)"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:System Shock 2"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Black Mirror",
+    "tv:Severance (TV series)"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:Half-Life 2"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:Ghost in the Shell (1995 film)"
+   ],
+   "tv": [
+    "tv:Altered Carbon (TV series)",
+    "tv:Mr. Robot"
+   ],
+   "game": [
+    "game:Cyberpunk 2077",
+    "game:Deus Ex (video game)"
+   ]
+  }
+ },
+ "book:The Count of Monte Cristo": {
+  "profile": {
+   "movie": [
+    "movie:Gladiator (2000 film)",
+    "movie:Sholay"
+   ],
+   "tv": [
+    "tv:Lupin (French TV series)",
+    "tv:Spartacus (TV series)"
+   ],
+   "game": [
+    "game:Assassin's Creed II",
+    "game:Kingdom Come: Deliverance"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:V for Vendetta (film)",
+    "movie:Crouching Tiger, Hidden Dragon"
+   ],
+   "tv": [
+    "tv:Downton Abbey",
+    "tv:The Tudors"
+   ],
+   "game": [
+    "game:Assassin's Creed Valhalla",
+    "game:Persona 4"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:Gladiator (2000 film)"
+   ],
+   "tv": [
+    "tv:Outlander (TV series)",
+    "tv:Bridgerton"
+   ],
+   "game": [
+    "game:Age of Empires II",
+    "game:Assassin's Creed II"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Oldboy (2003 film)",
+    "movie:The Shawshank Redemption"
+   ],
+   "tv": [
+    "tv:Lupin (French TV series)",
+    "tv:Spartacus (TV series)"
+   ],
+   "game": [
+    "game:Dishonored",
+    "game:Assassin's Creed II"
+   ]
+  }
+ },
+ "book:Dracula": {
+  "profile": {
+   "movie": [
+    "movie:Tumbbad",
+    "movie:The Witch (2015 film)"
+   ],
+   "tv": [
+    "tv:Penny Dreadful (TV series)",
+    "tv:American Horror Story"
+   ],
+   "game": [
+    "game:Castlevania: Symphony of the Night",
+    "game:Dead Space (2008 video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Shining (film)",
+    "movie:Howl's Moving Castle (film)"
+   ],
+   "tv": [
+    "tv:Penny Dreadful (TV series)",
+    "tv:Castlevania (TV series)"
+   ],
+   "game": [
+    "game:Castlevania: Symphony of the Night",
+    "game:Psychonauts 2"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Forrest Gump",
+    "movie:The Silence of the Lambs (film)"
+   ],
+   "tv": [
+    "tv:Buffy the Vampire Slayer",
+    "tv:Penny Dreadful (TV series)"
+   ],
+   "game": [
+    "game:Half-Life 2",
+    "game:Resident Evil 4"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Witch (2015 film)",
+    "movie:Alien (film)"
+   ],
+   "tv": [
+    "tv:Castlevania (TV series)",
+    "tv:Penny Dreadful (TV series)"
+   ],
+   "game": [
+    "game:Bloodborne",
+    "game:Castlevania: Symphony of the Night"
+   ]
+  }
+ },
+ "book:Mahabharata": {
+  "profile": {
+   "movie": [
+    "movie:Dune (2021 film)",
+    "movie:Baahubali: The Beginning"
+   ],
+   "tv": [
+    "tv:Babylon 5",
+    "tv:Foundation (TV series)"
+   ],
+   "game": [
+    "game:God of War Ragnarök",
+    "game:Assassin's Creed Valhalla"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Princess Mononoke",
+    "movie:Mughal-e-Azam"
+   ],
+   "tv": [
+    "tv:The Tudors",
+    "tv:Downton Abbey"
+   ],
+   "game": [
+    "game:Chrono Trigger",
+    "game:Ōkami"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:The Godfather"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Baahubali: The Beginning",
+    "movie:Ran (film)"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Vikings (TV series)"
+   ],
+   "game": [
+    "game:Raji: An Ancient Epic",
+    "game:God of War Ragnarök"
+   ]
+  }
+ },
+ "book:Berserk (manga)": {
+  "profile": {
+   "movie": [
+    "movie:The Northman",
+    "movie:Excalibur (film)"
+   ],
+   "tv": [
+    "tv:Castlevania (TV series)",
+    "tv:Game of Thrones"
+   ],
+   "game": [
+    "game:God of War II",
+    "game:Final Fantasy XVI"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Princess Mononoke",
+    "movie:The Empire Strikes Back"
+   ],
+   "tv": [
+    "tv:The Dragon Prince",
+    "tv:Neon Genesis Evangelion"
+   ],
+   "game": [
+    "game:Fire Emblem: Three Houses",
+    "game:Divinity: Original Sin II"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "game": [
+    "game:The Elder Scrolls V: Skyrim",
+    "game:The Witcher 3: Wild Hunt"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Northman",
+    "movie:Excalibur (film)"
+   ],
+   "tv": [
+    "tv:Castlevania (TV series)",
+    "tv:Attack on Titan (TV series)"
+   ],
+   "game": [
+    "game:Dark Souls",
+    "game:Elden Ring"
+   ]
+  }
+ },
+ "book:And Then There Were None": {
+  "profile": {
+   "movie": [
+    "movie:A Separation",
+    "movie:Seven (1995 film)"
+   ],
+   "tv": [
+    "tv:Death Note (2006 TV series)",
+    "tv:Daredevil (TV series)"
+   ],
+   "game": [
+    "game:Return of the Obra Dinn",
+    "game:Control (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Shining (film)",
+    "movie:Parasite (2019 film)"
+   ],
+   "tv": [
+    "tv:Downton Abbey",
+    "tv:Deadwood (TV series)"
+   ],
+   "game": [
+    "game:Persona 4",
+    "game:Silent Hill 2"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Godfather",
+    "movie:Pulp Fiction"
+   ],
+   "tv": [
+    "tv:Breaking Bad",
+    "tv:Money Heist"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Knives Out",
+    "movie:The Thing (1982 film)"
+   ],
+   "tv": [
+    "tv:Broadchurch",
+    "tv:Only Murders in the Building"
+   ],
+   "game": [
+    "game:Return of the Obra Dinn",
+    "game:Pentiment (video game)"
+   ]
+  }
+ },
+ "book:The White Tiger (Adiga novel)": {
+  "profile": {
+   "movie": [
+    "movie:Gully Boy",
+    "movie:Fight Club"
+   ],
+   "tv": [
+    "tv:Scam 1992",
+    "tv:House of Cards (American TV series)"
+   ],
+   "game": [
+    "game:Grand Theft Auto: San Andreas",
+    "game:Max Payne (video game)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Swades",
+    "movie:Seven (1995 film)"
+   ],
+   "tv": [
+    "tv:Paatal Lok",
+    "tv:You (TV series)"
+   ],
+   "game": [
+    "game:Red Dead Redemption",
+    "game:Mafia (video game)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "game": [
+    "game:Grand Theft Auto V",
+    "game:The Elder Scrolls V: Skyrim"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Parasite (2019 film)",
+    "movie:Gully Boy"
+   ],
+   "tv": [
+    "tv:Paatal Lok",
+    "tv:Scam 1992"
+   ],
+   "game": [
+    "game:Grand Theft Auto IV",
+    "game:Disco Elysium"
+   ]
+  }
+ },
+ "game:Red Dead Redemption 2": {
+  "profile": {
+   "movie": [
+    "movie:The Last Samurai",
+    "movie:Unforgiven"
+   ],
+   "tv": [
+    "tv:Sons of Anarchy",
+    "tv:The Mandalorian"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:The Silmarillion"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Hell or High Water (film)",
+    "movie:Heat (1995 film)"
+   ],
+   "tv": [
+    "tv:Deadwood (TV series)",
+    "tv:Peaky Blinders (TV series)"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:The First Law"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "book": [
+    "book:Iliad",
+    "book:Mahabharata"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Unforgiven",
+    "movie:Butch Cassidy and the Sundance Kid"
+   ],
+   "tv": [
+    "tv:Deadwood (TV series)",
+    "tv:Sons of Anarchy"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:Blood Meridian"
+   ]
+  }
+ },
+ "game:Grand Theft Auto V": {
+  "profile": {
+   "movie": [
+    "movie:Goodfellas",
+    "movie:Scarface (1983 film)"
+   ],
+   "tv": [
+    "tv:Gomorrah (TV series)",
+    "tv:Breaking Bad"
+   ],
+   "book": [
+    "book:The Godfather (novel)",
+    "book:Sacred Games (novel)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Heat (1995 film)",
+    "movie:The Godfather"
+   ],
+   "tv": [
+    "tv:Sons of Anarchy",
+    "tv:Justified (TV series)"
+   ],
+   "book": [
+    "book:Les Misérables",
+    "book:The First Law"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "book": [
+    "book:Iliad",
+    "book:Mahabharata"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Heat (1995 film)",
+    "movie:Pulp Fiction"
+   ],
+   "tv": [
+    "tv:Breaking Bad",
+    "tv:The Sopranos"
+   ],
+   "book": [
+    "book:Snow Crash",
+    "book:The Lies of Locke Lamora"
+   ]
+  }
+ },
+ "game:The Witcher 3: Wild Hunt": {
+  "profile": {
+   "movie": [
+    "movie:The Lord of the Rings: The Fellowship of the Ring",
+    "movie:The Empire Strikes Back"
+   ],
+   "tv": [
+    "tv:The Expanse (TV series)",
+    "tv:Castlevania (TV series)"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:The Black Company"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Howl's Moving Castle (film)",
+    "movie:The Witch (2015 film)"
+   ],
+   "tv": [
+    "tv:The Dragon Prince",
+    "tv:Twin Peaks"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:Northern Lights (Pullman novel)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "book": [
+    "book:Naruto",
+    "book:One Piece"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:The Lord of the Rings: The Fellowship of the Ring",
+    "movie:The Green Knight (film)"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:The Last Kingdom (TV series)"
+   ],
+   "book": [
+    "book:The Name of the Wind",
+    "book:The First Law"
+   ]
+  }
+ },
+ "game:Elden Ring": {
+  "profile": {
+   "movie": [
+    "movie:Excalibur (film)",
+    "movie:The Northman"
+   ],
+   "tv": [
+    "tv:Foundation (TV series)",
+    "tv:The Lord of the Rings: The Rings of Power"
+   ],
+   "book": [
+    "book:The Silmarillion",
+    "book:Elric of Melniboné"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Lord of the Rings: The Fellowship of the Ring",
+    "movie:Total Recall (1990 film)"
+   ],
+   "tv": [
+    "tv:Adventure Time",
+    "tv:The Dragon Prince"
+   ],
+   "book": [
+    "book:The Silmarillion",
+    "book:The Fifth Season (novel)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Terminator",
+    "movie:The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Avatar: The Last Airbender"
+   ],
+   "book": [
+    "book:Naruto",
+    "book:One Piece"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Excalibur (film)",
+    "movie:The Green Knight (film)"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Castlevania (TV series)"
+   ],
+   "book": [
+    "book:Berserk (manga)",
+    "book:The Silmarillion"
+   ]
+  }
+ },
+ "game:Mass Effect 2": {
+  "profile": {
+   "movie": [
+    "movie:Serenity (2005 film)",
+    "movie:Interstellar (film)"
+   ],
+   "tv": [
+    "tv:The Expanse (TV series)",
+    "tv:For All Mankind (TV series)"
+   ],
+   "book": [
+    "book:Leviathan Wakes",
+    "book:Hyperion (Simmons novel)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Aliens (film)",
+    "movie:Full Metal Jacket"
+   ],
+   "tv": [
+    "tv:Fringe (TV series)",
+    "tv:Babylon 5"
+   ],
+   "book": [
+    "book:Leviathan Wakes",
+    "book:Akira (manga)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Star Wars (film)",
+    "movie:Terminator 2: Judgment Day"
+   ],
+   "tv": [
+    "tv:The Mandalorian",
+    "tv:Babylon 5"
+   ],
+   "book": [
+    "book:Hyperion (Simmons novel)",
+    "book:Leviathan Wakes"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Serenity (2005 film)",
+    "movie:Star Wars (film)"
+   ],
+   "tv": [
+    "tv:The Expanse (TV series)",
+    "tv:Battlestar Galactica (2004 TV series)"
+   ],
+   "book": [
+    "book:Leviathan Wakes",
+    "book:Hyperion (Simmons novel)"
+   ]
+  }
+ },
+ "game:Disco Elysium": {
+  "profile": {
+   "movie": [
+    "movie:Blade Runner",
+    "movie:Ghost in the Shell (1995 film)"
+   ],
+   "tv": [
+    "tv:Mad Men",
+    "tv:BoJack Horseman"
+   ],
+   "book": [
+    "book:The Shadow Lines",
+    "book:The Man in the High Castle"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Seven (1995 film)",
+    "movie:The Shining (film)"
+   ],
+   "tv": [
+    "tv:The Wire",
+    "tv:Ghost in the Shell: Stand Alone Complex"
+   ],
+   "book": [
+    "book:The First Law",
+    "book:Les Misérables"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Pulp Fiction",
+    "movie:The Dark Knight"
+   ],
+   "tv": [
+    "tv:House of Cards (American TV series)",
+    "tv:Cowboy Bebop"
+   ],
+   "book": [
+    "book:Nineteen Eighty-Four",
+    "book:Brave New World"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Chinatown (1974 film)",
+    "movie:Blade Runner"
+   ],
+   "tv": [
+    "tv:True Detective",
+    "tv:Twin Peaks"
+   ],
+   "book": [
+    "book:The Big Sleep",
+    "book:Roadside Picnic"
+   ]
+  }
+ },
+ "game:Stardew Valley": {
+  "profile": {
+   "movie": [
+    "movie:My Neighbor Totoro",
+    "movie:Swades"
+   ],
+   "tv": [
+    "tv:Panchayat (TV series)",
+    "tv:Gilmore Girls"
+   ],
+   "book": [
+    "book:Lonesome Dove",
+    "book:Annihilation (VanderMeer novel)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Seven Samurai",
+    "movie:Swades"
+   ],
+   "tv": [
+    "tv:Squid Game",
+    "tv:Black Mirror"
+   ],
+   "book": [
+    "book:Tomorrow, and Tomorrow, and Tomorrow (novel)",
+    "book:Ready Player One"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Normal People (TV series)",
+    "tv:Game of Thrones"
+   ],
+   "book": [
+    "book:A Silent Voice (manga)",
+    "book:Iliad"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:My Neighbor Totoro",
+    "movie:Howl's Moving Castle (film)"
+   ],
+   "tv": [
+    "tv:Gilmore Girls",
+    "tv:Panchayat (TV series)"
+   ],
+   "book": [
+    "book:The Hobbit",
+    "book:The Little Prince"
+   ]
+  }
+ },
+ "game:Portal 2": {
+  "profile": {
+   "movie": [
+    "movie:Ex Machina (film)",
+    "movie:Her (2013 film)"
+   ],
+   "tv": [
+    "tv:Westworld (TV series)",
+    "tv:Severance (TV series)"
+   ],
+   "book": [
+    "book:I, Robot",
+    "book:Klara and the Sun"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:WALL-E",
+    "movie:The Matrix"
+   ],
+   "tv": [
+    "tv:The Good Place",
+    "tv:The Dragon Prince"
+   ],
+   "book": [
+    "book:Akira (manga)",
+    "book:Silo (series)"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Lost (TV series)"
+   ],
+   "book": [
+    "book:The Hunger Games (novel)",
+    "book:The Road"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Ex Machina (film)",
+    "movie:2001: A Space Odyssey"
+   ],
+   "tv": [
+    "tv:Severance (TV series)",
+    "tv:Rick and Morty"
+   ],
+   "book": [
+    "book:The Hitchhiker's Guide to the Galaxy (novel)",
+    "book:I, Robot"
+   ]
+  }
+ },
+ "game:God of War (2018 video game)": {
+  "profile": {
+   "movie": [
+    "movie:The Northman",
+    "movie:Princess Mononoke"
+   ],
+   "tv": [
+    "tv:Demon Slayer: Kimetsu no Yaiba (TV series)",
+    "tv:1883 (TV series)"
+   ],
+   "book": [
+    "book:Beowulf",
+    "book:The God of Small Things"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Spirited Away",
+    "movie:The Northman"
+   ],
+   "tv": [
+    "tv:The Dragon Prince",
+    "tv:The Sandman (TV series)"
+   ],
+   "book": [
+    "book:Odyssey",
+    "book:American Gods"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Forrest Gump"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Friends"
+   ],
+   "book": [
+    "book:Iliad",
+    "book:Mahabharata"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Logan (film)",
+    "movie:The Northman"
+   ],
+   "tv": [
+    "tv:Vikings (TV series)",
+    "tv:The Mandalorian"
+   ],
+   "book": [
+    "book:Beowulf",
+    "book:The Road"
+   ]
+  }
+ },
+ "game:The Last of Us": {
+  "profile": {
+   "movie": [
+    "movie:The Road (2009 film)",
+    "movie:28 Days Later"
+   ],
+   "tv": [
+    "tv:The Walking Dead (TV series)",
+    "tv:1883 (TV series)"
+   ],
+   "book": [
+    "book:The Road",
+    "book:Metro 2033 (novel)"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:Oldboy (2003 film)"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Scam 1992"
+   ],
+   "book": [
+    "book:Nausicaä of the Valley of the Wind (manga)",
+    "book:Ready Player One"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Gravity (2013 film)",
+    "movie:The Thing (1982 film)"
+   ],
+   "tv": [
+    "tv:Squid Game",
+    "tv:The X-Files"
+   ],
+   "book": [
+    "book:Frankenstein",
+    "book:Dracula"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Children of Men",
+    "movie:Logan (film)"
+   ],
+   "tv": [
+    "tv:The Walking Dead (TV series)",
+    "tv:Station Eleven (miniseries)"
+   ],
+   "book": [
+    "book:The Road",
+    "book:Station Eleven"
+   ]
+  }
+ },
+ "game:BioShock": {
+  "profile": {
+   "movie": [
+    "movie:Pirates of the Caribbean: The Curse of the Black Pearl",
+    "movie:Ex Machina (film)"
+   ],
+   "tv": [
+    "tv:Silo (TV series)",
+    "tv:Devs (TV series)"
+   ],
+   "book": [
+    "book:Solaris (novel)",
+    "book:A Wizard of Earthsea"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Titanic (1997 film)",
+    "movie:Saving Private Ryan"
+   ],
+   "tv": [
+    "tv:Lost (TV series)",
+    "tv:You (TV series)"
+   ],
+   "book": [
+    "book:Akira (manga)",
+    "book:Les Misérables"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Terminator 2: Judgment Day",
+    "movie:Alien (film)"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Lost (TV series)"
+   ],
+   "book": [
+    "book:The Little Prince",
+    "book:Nineteen Eighty-Four"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Citizen Kane",
+    "movie:Snowpiercer"
+   ],
+   "tv": [
+    "tv:Westworld (TV series)",
+    "tv:The Man in the High Castle (TV series)"
+   ],
+   "book": [
+    "book:Brave New World",
+    "book:Lord of the Flies"
+   ]
+  }
+ },
+ "game:Cyberpunk 2077": {
+  "profile": {
+   "movie": [
+    "movie:Ghost in the Shell (1995 film)",
+    "movie:Akira (1988 film)"
+   ],
+   "tv": [
+    "tv:Altered Carbon (TV series)",
+    "tv:Ghost in the Shell: Stand Alone Complex"
+   ],
+   "book": [
+    "book:Altered Carbon",
+    "book:Snow Crash"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:Ran (film)",
+    "movie:RoboCop"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Sons of Anarchy"
+   ],
+   "book": [
+    "book:Akira (manga)",
+    "book:Neuromancer"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:The Matrix",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Neon Genesis Evangelion"
+   ],
+   "book": [
+    "book:One Piece",
+    "book:Do Androids Dream of Electric Sheep?"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Blade Runner",
+    "movie:Ghost in the Shell (1995 film)"
+   ],
+   "tv": [
+    "tv:Altered Carbon (TV series)",
+    "tv:Mr. Robot"
+   ],
+   "book": [
+    "book:Neuromancer",
+    "book:Snow Crash"
+   ]
+  }
+ },
+ "game:Life Is Strange": {
+  "profile": {
+   "movie": [
+    "movie:Dead Poets Society",
+    "movie:Your Name"
+   ],
+   "tv": [
+    "tv:Kota Factory",
+    "tv:Stranger Things"
+   ],
+   "book": [
+    "book:A Silent Voice (manga)",
+    "book:Harry Potter and the Philosopher's Stone"
+   ]
+  },
+  "text": {
+   "movie": [
+    "movie:The Shining (film)",
+    "movie:The Matrix"
+   ],
+   "tv": [
+    "tv:Doctor Who",
+    "tv:Samurai Champloo"
+   ],
+   "book": [
+    "book:Tomorrow, and Tomorrow, and Tomorrow (novel)",
+    "book:The Handmaid's Tale"
+   ]
+  },
+  "genre": {
+   "movie": [
+    "movie:Gladiator (2000 film)",
+    "movie:The Terminator"
+   ],
+   "tv": [
+    "tv:Game of Thrones",
+    "tv:Doctor Who"
+   ],
+   "book": [
+    "book:Odyssey",
+    "book:The Lord of the Rings"
+   ]
+  },
+  "chatbot": {
+   "movie": [
+    "movie:Lady Bird (film)",
+    "movie:Your Name"
+   ],
+   "tv": [
+    "tv:Stranger Things",
+    "tv:Twin Peaks"
+   ],
+   "book": [
+    "book:Norwegian Wood (novel)",
+    "book:The Catcher in the Rye"
+   ]
+  }
+ }
+}

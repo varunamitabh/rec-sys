@@ -1,0 +1,156 @@
+A Game of Thrones|power,betrayal,family,politics,war|epic,brutal,tense|medieval-fantasy,royal-court|ensemble|4
+The Lord of the Rings|heroism,friendship,power,sacrifice,decline|epic,adventurous,melancholy|medieval-fantasy|quest,ensemble|4
+The Hobbit|exploration,friendship,greed,heroism|adventurous,whimsical,cozy|medieval-fantasy|quest|2
+The Silmarillion|fate,power,betrayal,decline|epic,melancholy|mythic,medieval-fantasy|rise-and-fall|4
+The Name of the Wind|ambition,obsession,loneliness,love|melancholy,adventurous|medieval-fantasy,school|growing-up,character-study|2
+The Way of Kings|redemption,war,class,heroism|epic,hopeful|medieval-fantasy|ensemble,war-campaign|4
+Mistborn: The Final Empire|freedom,class,found-family,power|adventurous,tense|medieval-fantasy|heist|3
+The Lies of Locke Lamora|crime,friendship,revenge,class|playful,brutal|medieval-fantasy,underworld|heist|2
+The Eye of the World|fate,heroism,friendship,coming-of-age|epic,adventurous|medieval-fantasy|quest|4
+Assassin's Apprentice|loneliness,identity,politics,family|melancholy|medieval-fantasy,royal-court|growing-up|2
+The First Law|power,war,morality,betrayal|gritty,satirical,brutal|medieval-fantasy|ensemble|4
+Gardens of the Moon|war,power,politics|epic,brutal|medieval-fantasy|ensemble,war-campaign|4
+The Black Company|war,morality,friendship|gritty,bleak|medieval-fantasy,war-zone|war-campaign|3
+Elric of Melniboné|decline,power,fate,betrayal|melancholy,surreal|medieval-fantasy,royal-court|rise-and-fall|3
+A Wizard of Earthsea|coming-of-age,power,identity|melancholy,cerebral|medieval-fantasy,ocean|growing-up,quest|2
+The Last Unicorn|loneliness,identity,love|whimsical,melancholy|medieval-fantasy,mythic|quest|1
+The Once and Future King|power,love,betrayal,justice|melancholy,whimsical|medieval-fantasy,mythic|rise-and-fall|3
+The Mists of Avalon|faith,power,decline,family|melancholy,epic|medieval-fantasy,mythic|ensemble|3
+The Last Wish (book)|monsters,morality,fate,prejudice|gritty,playful|medieval-fantasy|episodic,quest|2
+Blood of Elves|war,found-family,politics,fate|gritty,tense|medieval-fantasy|quest|3
+The Poppy War|war,power,class,prejudice|brutal,bleak|medieval-fantasy,school|war-campaign,growing-up|4
+The Fifth Season (novel)|collapse,prejudice,grief,survival|bleak,epic|post-apocalypse,medieval-fantasy|quest|4
+The Priory of the Orange Tree|faith,monsters,love,politics|epic,romantic|medieval-fantasy,royal-court|ensemble|4
+Jonathan Strange & Mr Norrell|ambition,obsession,friendship|playful,eerie|historical,alt-history|rivalry|3
+Circe (novel)|identity,loneliness,power,freedom|melancholy|mythic|character-study|2
+The Song of Achilles|love,war,fate,sacrifice|romantic,melancholy|mythic,war-zone|romance|2
+Iliad|war,heroism,fate,revenge|epic,brutal|mythic,war-zone|war-campaign,rivalry|3
+Odyssey|survival,family,fate,exploration|epic,adventurous|mythic,ocean|quest,lone-journey|3
+Beowulf|heroism,monsters,fate,decline|epic,melancholy|mythic|quest|2
+American Gods|faith,identity,memory,war|surreal,melancholy|mythic,small-town|quest|3
+Neverwhere (novel)|identity,class,exploration|whimsical,eerie|modern-city,mythic|quest|2
+Good Omens|friendship,faith,fate|playful,satirical|mythic,small-town|ensemble|4
+The Colour of Magic|exploration,survival|playful,satirical,whimsical|medieval-fantasy|quest|2
+Harry Potter and the Philosopher's Stone|friendship,coming-of-age,found-family,heroism|whimsical,adventurous,cozy|school|growing-up,mystery|2
+Northern Lights (Pullman novel)|freedom,truth,coming-of-age,faith|adventurous,melancholy|alt-history|quest,growing-up|3
+The Lion, the Witch and the Wardrobe|faith,family,sacrifice,betrayal|whimsical,adventurous|medieval-fantasy|quest|3
+The Lightning Thief|identity,friendship,family,heroism|playful,adventurous|mythic,modern-city|quest,growing-up|3
+The Pillars of the Earth|ambition,faith,power,class|epic,gritty|historical|ensemble,management|2
+The Saxon Stories|identity,war,faith,revenge|gritty,adventurous|historical|war-campaign,growing-up|3
+Wolf Hall|politics,power,ambition,class|cerebral,tense|historical,royal-court|character-study,rise-and-fall|3
+I, Claudius|power,family,betrayal,politics|satirical,bleak|historical,royal-court|rise-and-fall|3
+Shōgun (novel)|power,politics,identity,colonialism|epic,tense|historical,royal-court|ensemble|4
+The Name of the Rose|truth,faith,obsession|cerebral,eerie|historical,gothic|investigation,mystery|1
+War and Peace|war,love,fate,class|epic,cerebral|historical,war-zone|ensemble|4
+Les Misérables|justice,redemption,class,love|epic,melancholy|historical,modern-city|ensemble|3
+The Count of Monte Cristo|revenge,justice,betrayal,identity|adventurous,epic|historical|rise-and-fall|2
+The Three Musketeers|friendship,heroism,politics|adventurous,playful|historical,royal-court|ensemble|2
+Master and Commander|friendship,war,ambition|adventurous|ocean,historical|episodic|2
+Treasure Island|greed,coming-of-age,betrayal|adventurous|ocean,historical|quest|1
+Moby-Dick|obsession,nature,madness,fate|epic,cerebral|ocean,historical|quest|2
+Heart of Darkness|colonialism,madness,morality|bleak,eerie|wilderness,historical|quest|1
+Blood Meridian|war,morality,nature,colonialism|brutal,bleak,surreal|frontier,historical|lone-journey|2
+Lonesome Dove|friendship,decline,nature,love|epic,melancholy,adventurous|frontier,historical|quest,ensemble|2
+All the Pretty Horses (novel)|coming-of-age,love,decline,freedom|melancholy,romantic|frontier|growing-up,lone-journey|1
+True Grit (novel)|justice,revenge,coming-of-age|playful,gritty|frontier,historical|quest|1
+Butcher's Crossing|nature,obsession,greed,survival|bleak|frontier,wilderness|quest|1
+The Son (Meyer novel)|power,family,colonialism,greed|brutal,epic|frontier,historical|rise-and-fall|3
+No Country for Old Men (novel)|fate,crime,greed,decline|bleak,tense|frontier|rivalry|1
+The Road|survival,family,love,collapse|bleak,melancholy|post-apocalypse|lone-journey|1
+The Stand|collapse,faith,survival,morality|epic,eerie|post-apocalypse|ensemble|4
+Station Eleven|collapse,creativity,memory|melancholy,hopeful|post-apocalypse|ensemble|2
+World War Z|collapse,survival,politics,monsters|tense,gritty|post-apocalypse|episodic|4
+I Am Legend (novel)|loneliness,survival,monsters|bleak,eerie|post-apocalypse|survival-run|1
+A Canticle for Leibowitz|faith,collapse,technology,time|cerebral,satirical|post-apocalypse|episodic|4
+Metro 2033 (novel)|survival,collapse,exploration,monsters|bleak,eerie|post-apocalypse|quest|2
+Roadside Picnic|greed,exploration,class,technology|bleak,eerie|near-future,wilderness|quest|2
+Silo (series)|truth,freedom,survival|tense|post-apocalypse|mystery|2
+The Hunger Games (novel)|survival,freedom,class,sacrifice|tense,brutal|near-future|survival-run|2
+Battle Royale (novel)|survival,friendship,freedom|brutal,tense|near-future,school|survival-run|1
+Nineteen Eighty-Four|freedom,truth,power,love|bleak|near-future|character-study|3
+Brave New World|freedom,technology,class,identity|satirical,bleak|near-future|character-study|3
+Fahrenheit 451|freedom,truth,technology|bleak,hopeful|near-future|character-study|2
+The Handmaid's Tale|freedom,power,faith,memory|bleak|near-future|character-study|2
+Animal Farm|power,corruption,politics,betrayal|satirical,bleak|small-town|rise-and-fall|2
+Lord of the Flies|survival,power,morality,collapse|bleak|wilderness,ocean|survival-run|1
+Dune (novel)|power,fate,politics,colonialism,faith|epic,cerebral|space,royal-court|growing-up,rise-and-fall|4
+Foundation (Isaac Asimov novel)|decline,fate,politics,power|cerebral,epic|space|episodic|4
+Hyperion (Simmons novel)|faith,time,artificial-life,love|epic,cerebral,eerie|space|ensemble,quest|4
+Ender's Game|war,coming-of-age,morality,loneliness|tense,cerebral|space,school|growing-up|4
+Starship Troopers|war,politics,coming-of-age|gritty|space,war-zone|war-campaign|3
+The Forever War|war,time,loneliness,love|bleak,satirical|space,war-zone|war-campaign|4
+Leviathan Wakes|politics,truth,war,found-family|tense,adventurous|space|investigation,ensemble|4
+The Left Hand of Darkness|identity,politics,friendship,exploration|cerebral,melancholy|space,wilderness|quest|3
+Rendezvous with Rama|exploration,technology|cerebral|space|quest,puzzle|3
+The Three-Body Problem (novel)|truth,collapse,technology,politics|cerebral,bleak|space,historical|mystery|4
+Project Hail Mary|friendship,exploration,survival,sacrifice|hopeful,playful|space|puzzle,survival-run|4
+The Martian (Weir novel)|survival,exploration,loneliness|playful,hopeful|space|survival-run,puzzle|1
+Solaris (novel)|grief,memory,exploration,love|cerebral,eerie,melancholy|space|mystery|2
+The Hitchhiker's Guide to the Galaxy (novel)|exploration,friendship,collapse|playful,satirical|space|quest|4
+Neuromancer|technology,artificial-life,crime,identity|gritty,cerebral|cyberpunk|heist|3
+Snow Crash|technology,class,identity|satirical,adventurous|cyberpunk|investigation|3
+Altered Carbon|identity,class,technology|gritty,brutal|cyberpunk|investigation|2
+Do Androids Dream of Electric Sheep?|artificial-life,identity,loneliness,faith|bleak,cerebral|cyberpunk,post-apocalypse|investigation|2
+I, Robot|artificial-life,morality,technology|cerebral|near-future|episodic,puzzle|3
+Klara and the Sun|artificial-life,love,loneliness,faith|melancholy|near-future|character-study|1
+Never Let Me Go (novel)|love,friendship,fate,memory|melancholy|school,alt-history|character-study|1
+Ready Player One|obsession,friendship,greed|playful,adventurous|near-future|quest,puzzle|3
+The Man in the High Castle|identity,politics,truth|cerebral,bleak|alt-history|ensemble|3
+Slaughterhouse-Five|war,time,fate,memory|satirical,melancholy|historical,space|character-study|2
+Catch-22|war,madness,survival|satirical|war-zone,historical|ensemble|2
+All Quiet on the Western Front|war,friendship,loneliness|bleak,brutal|war-zone,historical|ensemble|2
+The Things They Carried|war,memory,truth,grief|melancholy|war-zone,historical|episodic|1
+The Godfather (novel)|crime,power,family,betrayal|tense|underworld,historical|rise-and-fall|2
+American Psycho|madness,greed,identity|satirical,brutal|modern-city|character-study|1
+Crime and Punishment|crime,morality,redemption,madness|bleak,cerebral|historical,modern-city|character-study|1
+The Big Sleep|corruption,crime,truth|gritty|modern-city,underworld|investigation|1
+And Then There Were None|justice,morality,truth|tense,eerie|ocean,domestic|mystery|1
+The Hound of the Baskervilles|truth,greed,family|eerie|gothic,historical|investigation|1
+The Girl with the Dragon Tattoo|truth,corruption,revenge,family|tense,bleak|small-town,modern-city|investigation|2
+Gone Girl (novel)|betrayal,identity,love|tense,satirical|small-town,domestic|mystery|1
+The Secret History|friendship,morality,class,obsession|cerebral,melancholy|school|character-study|1
+The Talented Mr. Ripley|identity,class,obsession,crime|tense|historical|character-study|1
+Dracula|monsters,faith,love|eerie|gothic,historical|ensemble|2
+Frankenstein|artificial-life,loneliness,ambition,revenge|melancholy,eerie|gothic,historical|rivalry|1
+The Shining (novel)|madness,family,loneliness|eerie|gothic,wilderness|character-study|1
+It (novel)|friendship,monsters,memory,coming-of-age|eerie|small-town|ensemble|2
+House of Leaves|madness,obsession,love|surreal,eerie|domestic,dreamscape|puzzle|1
+Annihilation (VanderMeer novel)|nature,identity,truth|eerie,surreal|wilderness|mystery|2
+At the Mountains of Madness|exploration,madness,monsters|eerie|wilderness|quest|3
+Pride and Prejudice|love,class,prejudice,family|romantic,playful|historical,domestic|romance|1
+Jane Eyre|love,identity,class,morality|romantic,eerie|gothic,historical|romance,growing-up|1
+Wuthering Heights|love,revenge,class,obsession|melancholy,romantic|gothic,historical|romance|1
+The Great Gatsby|love,class,obsession,decline|melancholy|historical,modern-city|rise-and-fall|1
+The Catcher in the Rye|loneliness,coming-of-age,identity|melancholy,satirical|modern-city,school|character-study|1
+To Kill a Mockingbird|justice,prejudice,coming-of-age,family|hopeful,melancholy|small-town,historical|growing-up|1
+One Hundred Years of Solitude|family,loneliness,time,fate|surreal,melancholy|small-town|rise-and-fall|3
+Norwegian Wood (novel)|love,grief,loneliness,coming-of-age|melancholy,romantic|school,modern-city|romance|1
+Kafka on the Shore|fate,identity,loneliness|surreal|dreamscape,modern-city|quest|1
+Normal People|love,class,loneliness|melancholy,romantic|school|romance|1
+Tomorrow, and Tomorrow, and Tomorrow (novel)|friendship,creativity,grief,love|melancholy,hopeful|modern-city|character-study|1
+Mahabharata|war,fate,family,power,morality|epic,cerebral|mythic,royal-court|war-campaign,ensemble|4
+Ramayana|heroism,family,fate,sacrifice|epic,adventurous|mythic,royal-court|quest|4
+The God of Small Things|family,class,love,grief|melancholy|small-town,domestic|character-study|1
+Midnight's Children|identity,politics,fate,memory|surreal,satirical,epic|historical,modern-city|growing-up,rise-and-fall|3
+The White Tiger (Adiga novel)|class,ambition,corruption,freedom|satirical,bleak|modern-city|rise-and-fall|1
+A Suitable Boy|love,family,class,politics|cozy,romantic|historical,domestic|ensemble,romance|2
+Train to Pakistan|prejudice,sacrifice,faith,politics|bleak|historical,small-town|ensemble|2
+The Guide|identity,redemption,love,greed|satirical,melancholy|small-town|rise-and-fall|1
+Sacred Games (novel)|crime,power,faith,corruption|gritty,epic|underworld,modern-city|investigation,rise-and-fall|3
+The Immortals of Meluha|fate,war,heroism,love|adventurous,epic|mythic|quest,war-campaign|4
+The Shadow Lines|memory,politics,love,identity|melancholy,cerebral|historical,modern-city|character-study|2
+Devdas|love,class,decline|melancholy,romantic|historical|romance|1
+Berserk (manga)|revenge,betrayal,fate,monsters,ambition|brutal,bleak,epic|medieval-fantasy|lone-journey,rise-and-fall|4
+Vagabond (manga)|ambition,identity,nature,loneliness|melancholy,epic|historical|lone-journey,rivalry|1
+Vinland Saga (manga)|revenge,war,redemption,morality|epic,melancholy,brutal|historical|quest,growing-up|3
+Monster (manga)|morality,truth,identity,madness|tense,eerie,cerebral|modern-city,historical|investigation,rivalry|2
+One Piece|freedom,friendship,found-family,exploration|adventurous,playful,epic|ocean|quest,episodic|4
+Naruto|loneliness,friendship,ambition,war|adventurous,hopeful|mythic,school|growing-up,rivalry|4
+Akira (manga)|power,technology,collapse,friendship|brutal,epic|cyberpunk,post-apocalypse|rise-and-fall|4
+Nausicaä of the Valley of the Wind (manga)|nature,war,sacrifice,collapse|epic,melancholy|post-apocalypse|quest,war-campaign|4
+Chainsaw Man|monsters,loneliness,found-family,class|brutal,surreal,playful|modern-city|growing-up|3
+A Silent Voice (manga)|redemption,friendship,loneliness,prejudice|melancholy,hopeful|school|growing-up|1
+Lone Wolf and Cub|revenge,family,betrayal|brutal,melancholy|historical|lone-journey,episodic|2
+Uzumaki|madness,obsession,monsters|eerie,surreal|small-town|episodic|1
+Don Quixote|madness,friendship,heroism,decline|satirical,adventurous|historical|quest,episodic|1
+The Little Prince|loneliness,friendship,love|whimsical,melancholy|space,wilderness|episodic,quest|1

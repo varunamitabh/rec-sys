@@ -1,0 +1,6 @@
+data/cache/
+__pycache__/
+.pytest_cache/
+.worktrees/
+.DS_Store
+ratings*.json

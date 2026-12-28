@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blind rating test</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22201c;--dim:#6b665d;--line:#ddd8cd;--on:#1f5f54;--onink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#ece8df;--dim:#a39d91;--line:#3a3731;--on:#7cc4b5;--onink:#10201d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 110px}h1{font-size:1.75rem;line-height:1.2;margin:.2em 0;text-wrap:balance}
+h2{font-size:1rem;margin:28px 0 8px;color:var(--dim)}p{margin:.5em 0}.dim{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.row a{color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-color:var(--line)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:40px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line)}
+footer div{max-width:760px;margin:auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+</style></head><body><main id="m"></main>
+<footer><div><button id="back">Back</button><span class="grow dim" id="count" aria-live="polite"></span><button id="save">Save ratings</button><button id="next">Next</button></div></footer>
+<script>
+const S=/*SCREENS*/[], KEY='blind-ratings-v1', NAMES={movie:'Movies',tv:'TV and anime',book:'Books and manga',game:'Games'}, ONE={movie:'movie',tv:'show',book:'book',game:'game'};
+const OPTS=[['Great',2],['OK',1],['Bad',0],["Don't know",null]];
+let R={}, i=0; try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');R=s.R||{};i=Math.min(s.i||0,S.length-1)}catch(e){}
+const $=id=>document.getElementById(id), store=()=>{try{localStorage.setItem(KEY,JSON.stringify({R,i}))}catch(e){}};
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e};
+const finished=s=>s.groups.every(g=>g.items.every(x=>x.id in (R[s.id]||{})));
+function status(){const s=S[i];$('count').textContent=`Title ${i+1} of ${S.length} · ${S.filter(finished).length} finished`;$('back').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=finished(s)?'Next':'Skip'}
+function draw(){const s=S[i],m=$('m');m.replaceChildren(el('p',{class:'dim'},`You logged this ${ONE[s.medium]}`),el('h1',{},s.title),
+ el('p',{},'How good is each title below as a recommendation for someone who loved it? Judge the match, not how much you like the title.'),
+ el('p',{class:'dim'},"Don't know this one? Skip it. You can stop any time; 15 finished titles is a useful amount."));
+ for(const g of s.groups){m.append(el('h2',{},NAMES[g.medium]));for(const x of g.items){
+  const o=el('div',{class:'opts',role:'group','aria-label':'Rating for '+x.title});
+  for(const [t,v] of OPTS){const b=el('button',{type:'button','aria-pressed':String(x.id in (R[s.id]||{})&&R[s.id][x.id]===v)},t);
+   b.onclick=()=>{(R[s.id]??={})[x.id]=v;for(const c of o.children)c.setAttribute('aria-pressed',String(c===b));store();status()};o.append(b)}
+  m.append(el('div',{class:'row'},el('a',{href:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.page.replaceAll(' ','_')),target:'_blank',rel:'noopener'},x.title),o))}}status()}
+const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));store();draw();scrollTo(0,0)};
+$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('save').onclick=()=>{const a=el('a',{download:'ratings.json',href:URL.createObjectURL(new Blob([JSON.stringify(R,null,1)],{type:'application/json'}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script></body></html>

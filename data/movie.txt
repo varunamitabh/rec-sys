@@ -1,0 +1,165 @@
+The Lord of the Rings: The Fellowship of the Ring|heroism,friendship,power,sacrifice|epic,adventurous,hopeful|medieval-fantasy|quest,ensemble|4
+Dune (2021 film)|power,fate,betrayal,colonialism,politics|epic,cerebral,melancholy|space,royal-court|growing-up,war-campaign|4
+Gladiator (2000 film)|revenge,justice,power,sacrifice|epic,brutal,melancholy|historical,royal-court|rivalry,rise-and-fall|3
+Braveheart|freedom,war,sacrifice,betrayal|epic,brutal,romantic|historical|war-campaign|3
+The Godfather|crime,family,power,betrayal,corruption|tense,melancholy,epic|underworld,historical|rise-and-fall|2
+The Godfather Part II|crime,family,power,betrayal,loneliness|melancholy,bleak,epic|underworld,historical|rise-and-fall|3
+Goodfellas|crime,greed,betrayal,ambition|gritty,playful,brutal|underworld,modern-city|rise-and-fall|2
+Scarface (1983 film)|crime,ambition,greed,power|brutal,gritty|underworld,modern-city|rise-and-fall|2
+Heat (1995 film)|crime,obsession,loneliness,justice|tense,melancholy|modern-city,underworld|heist,rivalry|2
+The Departed|betrayal,identity,crime,corruption|tense,brutal|modern-city,underworld|rivalry|2
+Pulp Fiction|crime,redemption,fate|playful,brutal,satirical|underworld,modern-city|ensemble|1
+No Country for Old Men|fate,greed,crime,decline|bleak,tense,brutal|frontier|rivalry,survival-run|2
+Fargo (1996 film)|greed,crime,morality|satirical,brutal|small-town|investigation|1
+There Will Be Blood|greed,ambition,faith,family,loneliness|bleak,brutal|frontier,historical|rise-and-fall,character-study|2
+Unforgiven|redemption,revenge,justice,decline|melancholy,bleak,gritty|frontier,historical|character-study|2
+The Good, the Bad and the Ugly|greed,betrayal,survival,war|epic,adventurous,gritty|frontier,historical|quest,rivalry|2
+Once Upon a Time in the West|revenge,greed,decline|epic,melancholy|frontier,historical|rivalry|2
+Butch Cassidy and the Sundance Kid|friendship,crime,decline,freedom|playful,melancholy|frontier,historical|survival-run|1
+The Assassination of Jesse James by the Coward Robert Ford|obsession,betrayal,decline,identity|melancholy,bleak|frontier,historical|character-study|1
+Django Unchained|freedom,revenge,prejudice,love|brutal,satirical|frontier,historical|quest|2
+True Grit (2010 film)|justice,revenge,coming-of-age|gritty,melancholy|frontier,historical|quest|1
+Dances with Wolves|identity,colonialism,nature,war|epic,melancholy|frontier,historical|lone-journey|2
+The Revenant (2015 film)|survival,revenge,nature,grief|brutal,bleak|frontier,wilderness|survival-run|1
+Hell or High Water (film)|crime,family,class,justice|gritty,melancholy|frontier,small-town|heist|1
+Excalibur (film)|power,fate,betrayal,love|epic,surreal|medieval-fantasy,mythic|rise-and-fall|3
+The Northman|revenge,fate,family|brutal,epic,surreal|historical,mythic|lone-journey|2
+Kingdom of Heaven (film)|faith,war,redemption,politics|epic,melancholy|historical|war-campaign|4
+The Last Samurai|decline,redemption,war,identity|epic,melancholy|historical,war-zone|war-campaign|3
+Seven Samurai|sacrifice,class,heroism,war|epic,melancholy|historical|ensemble|2
+Ran (film)|power,family,betrayal,madness|epic,bleak|historical,royal-court|rise-and-fall|3
+Crouching Tiger, Hidden Dragon|love,freedom,sacrifice|romantic,melancholy,adventurous|historical,mythic|quest,romance|2
+The Green Knight (film)|fate,identity,nature|surreal,melancholy|medieval-fantasy,mythic|quest|1
+Pan's Labyrinth|war,freedom,monsters,coming-of-age|melancholy,brutal,surreal|historical,mythic|growing-up|2
+The Princess Bride (film)|love,revenge,friendship|playful,whimsical,adventurous|medieval-fantasy|quest,romance|2
+Blade Runner|artificial-life,identity,memory,loneliness|melancholy,cerebral,bleak|cyberpunk|investigation|2
+Blade Runner 2049|artificial-life,identity,loneliness,memory|melancholy,cerebral|cyberpunk|investigation|3
+The Matrix|freedom,truth,identity,artificial-life|tense,cerebral,adventurous|cyberpunk|quest|4
+Ghost in the Shell (1995 film)|identity,artificial-life,technology,memory|cerebral,melancholy|cyberpunk|investigation|3
+Akira (1988 film)|power,technology,friendship,collapse|brutal,surreal|cyberpunk,post-apocalypse|rise-and-fall|3
+Minority Report (film)|fate,justice,technology,grief|tense,cerebral|near-future|investigation,survival-run|2
+Total Recall (1990 film)|identity,memory,colonialism,freedom|brutal,adventurous,surreal|space,near-future|mystery|3
+RoboCop|identity,corruption,technology,greed|brutal,satirical|near-future,modern-city|rivalry|2
+The Terminator|artificial-life,survival,fate,love|tense,brutal|near-future,modern-city|survival-run|3
+Terminator 2: Judgment Day|artificial-life,fate,family,sacrifice|tense,adventurous|near-future|survival-run|4
+Ex Machina (film)|artificial-life,power,freedom,obsession|tense,eerie,cerebral|near-future|character-study|1
+Her (2013 film)|love,loneliness,artificial-life,technology|melancholy,romantic|near-future|romance,character-study|1
+Eternal Sunshine of the Spotless Mind|love,memory,grief|melancholy,surreal,romantic|dreamscape,modern-city|romance|1
+Inception|memory,grief,obsession,truth|tense,cerebral|dreamscape|heist,puzzle|2
+Memento (film)|memory,revenge,truth,identity|tense,cerebral|modern-city|mystery,puzzle|1
+Interstellar (film)|exploration,family,time,survival,love|epic,cerebral,hopeful|space|quest|4
+2001: A Space Odyssey|exploration,artificial-life,technology,time|cerebral,eerie,surreal|space|quest|4
+Arrival (film)|time,grief,truth,fate|cerebral,melancholy|near-future|mystery|3
+Contact (1997 American film)|exploration,faith,truth,loneliness|hopeful,cerebral|space|quest|4
+Gravity (2013 film)|survival,grief,loneliness|tense,hopeful|space|survival-run|1
+The Martian (film)|survival,exploration,loneliness|hopeful,playful,tense|space|survival-run,puzzle|2
+Moon (2009 film)|identity,loneliness,greed,artificial-life|melancholy,cerebral|space|mystery|1
+Alien (film)|monsters,survival,greed|eerie,tense,bleak|space|survival-run|1
+Aliens (film)|monsters,war,survival,family|tense,brutal|space|survival-run,ensemble|2
+Star Wars (film)|heroism,freedom,war,coming-of-age|adventurous,epic,hopeful|space|quest|4
+The Empire Strikes Back|family,war,betrayal,coming-of-age|epic,adventurous,melancholy|space|quest|4
+Serenity (2005 film)|freedom,found-family,truth,sacrifice|adventurous,playful|space,frontier|ensemble|3
+District 9|prejudice,identity,greed,class|gritty,satirical,brutal|near-future,modern-city|survival-run|2
+Children of Men|collapse,survival,sacrifice,freedom|bleak,tense,hopeful|near-future,war-zone|quest|3
+Mad Max: Fury Road|survival,freedom,redemption,power|brutal,adventurous|post-apocalypse|survival-run|2
+Mad Max 2|survival,redemption,collapse|brutal,gritty|post-apocalypse|survival-run|2
+The Road (2009 film)|survival,family,collapse,love|bleak,melancholy|post-apocalypse|lone-journey|1
+28 Days Later|survival,collapse,morality,monsters|bleak,tense|post-apocalypse|survival-run|2
+Snowpiercer|class,freedom,survival,collapse|brutal,satirical|post-apocalypse|ensemble|3
+WALL-E|love,loneliness,technology,nature|whimsical,hopeful|post-apocalypse,space|romance,quest|3
+Princess Mononoke|nature,war,prejudice,love|epic,melancholy|mythic,historical|quest|3
+Spirited Away|coming-of-age,identity,greed,friendship|whimsical,surreal|mythic,dreamscape|growing-up,quest|1
+Howl's Moving Castle (film)|love,war,identity|whimsical,romantic|medieval-fantasy|romance|2
+My Neighbor Totoro|family,nature,friendship|cozy,whimsical|small-town|growing-up|1
+How to Train Your Dragon (2010 film)|friendship,family,prejudice,coming-of-age|adventurous,hopeful|medieval-fantasy|growing-up|2
+Spider-Man: Into the Spider-Verse|identity,coming-of-age,family,heroism|playful,hopeful|superhero,modern-city|growing-up,ensemble|3
+The Dark Knight|justice,morality,madness,sacrifice|tense,epic,bleak|superhero,modern-city|rivalry|3
+Logan (film)|redemption,found-family,decline,sacrifice|bleak,brutal,melancholy|superhero,frontier|quest|1
+Joker (2019 film)|madness,class,loneliness,identity|bleak,tense|modern-city|character-study|1
+Black Panther (film)|power,identity,family,colonialism|epic,adventurous|superhero,royal-court|rivalry|3
+V for Vendetta (film)|freedom,revenge,politics,identity|tense,epic|near-future|rivalry|3
+Fight Club|identity,madness,freedom,class|satirical,brutal|modern-city|character-study|2
+Taxi Driver|loneliness,madness,justice|bleak,gritty|modern-city|character-study|1
+Parasite (2019 film)|class,family,greed|satirical,tense|modern-city,domestic|heist|1
+Oldboy (2003 film)|revenge,memory,truth|brutal,surreal|modern-city|mystery|1
+Seven (1995 film)|justice,morality,madness|bleak,eerie|modern-city|investigation|1
+Zodiac (film)|obsession,truth,crime|tense,cerebral|modern-city,historical|investigation|2
+The Silence of the Lambs (film)|madness,ambition,monsters|tense,eerie|modern-city|investigation|1
+Chinatown (1974 film)|corruption,truth,greed,power|bleak,cerebral|historical,modern-city|investigation|2
+L.A. Confidential (film)|corruption,justice,ambition|gritty,tense|historical,modern-city|investigation|2
+Knives Out|class,greed,family,justice|playful,cozy|domestic|mystery|1
+Ocean's Eleven|friendship,greed,love|playful|modern-city|heist|1
+Shutter Island (film)|madness,grief,memory,truth|eerie,tense|gothic,historical|mystery|1
+The Shining (film)|madness,family,loneliness|eerie|gothic,wilderness|character-study|1
+The Thing (1982 film)|monsters,survival,identity,betrayal|eerie,bleak,tense|wilderness|survival-run|1
+Get Out|prejudice,identity,survival|eerie,satirical|domestic|mystery|1
+Hereditary (film)|grief,family,fate,madness|eerie,bleak|domestic,gothic|mystery|1
+The Witch (2015 film)|faith,family,madness|eerie,bleak|historical,wilderness|character-study|1
+Annihilation (film)|identity,grief,nature,exploration|eerie,surreal,cerebral|wilderness|quest|2
+Bram Stoker's Dracula (1992 film)|monsters,love,faith|eerie,romantic|gothic,historical|romance|2
+Jurassic Park (film)|nature,technology,survival,greed|adventurous,tense|wilderness|survival-run|1
+Raiders of the Lost Ark|exploration,heroism,greed,faith|adventurous,playful|historical,wilderness|quest|3
+Pirates of the Caribbean: The Curse of the Black Pearl|freedom,greed,love|adventurous,playful|ocean,historical|quest|2
+Master and Commander: The Far Side of the World|war,friendship,ambition,exploration|adventurous,epic|ocean,historical|rivalry|2
+Apocalypse Now|war,madness,morality,colonialism|surreal,bleak|war-zone,wilderness|quest|3
+Saving Private Ryan|war,sacrifice,heroism|brutal,gritty,melancholy|war-zone,historical|quest,ensemble|2
+1917 (2019 film)|war,survival,sacrifice,friendship|tense,gritty|war-zone,historical|survival-run|1
+Full Metal Jacket|war,identity,morality|satirical,brutal|war-zone,historical|ensemble|2
+Come and See|war,coming-of-age,survival|brutal,bleak,surreal|war-zone,historical|survival-run|2
+Schindler's List|war,morality,redemption,survival|bleak,hopeful|historical,war-zone|character-study|3
+The Bridge on the River Kwai|war,obsession,ambition|epic,tense|war-zone,wilderness|rivalry|2
+Lawrence of Arabia (film)|war,identity,colonialism,ambition|epic,cerebral|historical,war-zone|rise-and-fall|4
+Citizen Kane|power,loneliness,ambition,memory|cerebral,melancholy|historical,modern-city|rise-and-fall,mystery|2
+Casablanca (film)|love,sacrifice,war|romantic,melancholy|historical|romance|2
+Titanic (1997 film)|love,class,survival|romantic,epic|ocean,historical|romance|2
+The Notebook|love,memory,class|romantic|historical,small-town|romance|1
+Pride & Prejudice (2005 film)|love,class,prejudice|romantic|historical,domestic|romance|1
+Before Sunrise|love,loneliness,time|romantic,cerebral|modern-city|romance|1
+In the Mood for Love|love,loneliness,memory|melancholy,romantic|historical,modern-city|romance|1
+Lost in Translation (film)|loneliness,friendship,love|melancholy|modern-city|character-study|1
+Lady Bird (film)|coming-of-age,family,class|playful,hopeful|school|growing-up|1
+Dead Poets Society|coming-of-age,creativity,freedom|hopeful,melancholy|school|growing-up|1
+Whiplash (2014 film)|obsession,ambition,creativity|tense|school|rivalry|1
+The Social Network|ambition,betrayal,loneliness,greed|cerebral,tense|modern-city,school|rise-and-fall|2
+The Shawshank Redemption|freedom,friendship,justice,corruption|hopeful|historical|character-study|1
+Forrest Gump|love,fate,friendship|hopeful,whimsical|historical|character-study|2
+The Grand Budapest Hotel|friendship,decline,memory|whimsical,playful,melancholy|historical|heist|1
+Groundhog Day (film)|time,redemption,love|playful,hopeful|small-town|puzzle|1
+Everything Everywhere All at Once|family,identity,love,madness|surreal,playful,hopeful|modern-city|quest|3
+Sholay|friendship,revenge,sacrifice,justice,heroism|epic,adventurous,playful|frontier,small-town|rivalry,ensemble|2
+Lagaan|colonialism,class,heroism,love|hopeful,epic|historical,small-town|rivalry,ensemble|2
+Mughal-e-Azam|love,power,family,class|epic,romantic,melancholy|historical,royal-court|romance,rivalry|3
+Dilwale Dulhania Le Jayenge|love,family,freedom|romantic,playful|domestic,modern-city|romance|1
+3 Idiots|friendship,freedom,ambition,creativity|playful,hopeful|school|growing-up,quest|1
+Gangs of Wasseypur|crime,revenge,family,power|brutal,gritty,satirical|underworld,small-town|rise-and-fall,rivalry|3
+Satya (1998 film)|crime,friendship,love,betrayal|gritty,bleak|underworld,modern-city|rise-and-fall|2
+Dil Chahta Hai|friendship,love,coming-of-age|playful,hopeful|modern-city|growing-up,ensemble|1
+Swades|identity,class,nature,family|hopeful,melancholy|small-town|character-study|2
+Rang De Basanti|freedom,friendship,corruption,sacrifice|playful,melancholy|modern-city,historical|ensemble,growing-up|2
+Baahubali: The Beginning|power,family,betrayal,heroism|epic,adventurous|mythic,royal-court|rivalry,war-campaign|4
+RRR (film)|friendship,colonialism,freedom,heroism|epic,adventurous,brutal|historical|rivalry,quest|3
+Andhadhun|greed,crime,morality,truth|playful,satirical,tense|modern-city|mystery|1
+Drishyam (2013 film)|family,crime,truth,morality|tense|small-town,domestic|investigation,puzzle|1
+Tumbbad|greed,family,monsters,decline|eerie,bleak|gothic,historical|rise-and-fall|2
+Pather Panchali|family,class,coming-of-age,nature|melancholy,hopeful|small-town,historical|growing-up|1
+Maqbool|power,betrayal,crime,madness|bleak,tense|underworld,modern-city|rise-and-fall|2
+Haider (film)|revenge,family,madness,politics|melancholy,bleak|war-zone,small-town|character-study|2
+Omkara (2006 film)|betrayal,love,obsession,politics|gritty,bleak|small-town,underworld|rise-and-fall|1
+Black Friday (2007 film)|crime,justice,politics,faith|gritty,bleak,cerebral|modern-city|investigation|3
+Zindagi Na Milegi Dobara|friendship,freedom,love,time|hopeful,playful|modern-city|quest,ensemble|1
+Queen (2013 film)|identity,freedom,friendship|hopeful,playful|modern-city|lone-journey,growing-up|1
+Dangal (2016 film)|family,ambition,prejudice|hopeful|small-town|rise-and-fall,growing-up|1
+Bajirao Mastani|love,war,faith,family|epic,romantic,melancholy|historical,royal-court|romance|3
+K.G.F: Chapter 1|power,crime,ambition,class|epic,brutal|underworld,historical|rise-and-fall|3
+Super Deluxe (film)|morality,identity,faith,love|satirical,surreal|modern-city|ensemble|1
+Kahaani|truth,revenge,grief|tense|modern-city|investigation,mystery|1
+Nayakan|crime,power,family,justice|melancholy,gritty|underworld,modern-city|rise-and-fall|2
+The Lunchbox|loneliness,love,time|melancholy,cozy|modern-city|romance|1
+Gully Boy|ambition,class,creativity|hopeful,gritty|modern-city|rise-and-fall|1
+Your Name|love,time,fate,memory|romantic,melancholy,hopeful|small-town,modern-city|romance,mystery|1
+Grave of the Fireflies|war,family,survival,grief|bleak,melancholy|war-zone,historical|survival-run|1
+Amélie|loneliness,love,creativity|whimsical,playful,romantic|modern-city|romance|1
+City of God (2002 film)|crime,class,survival,coming-of-age|brutal,gritty|underworld,modern-city|rise-and-fall,ensemble|2
+A Separation|truth,family,class,morality|tense,melancholy|domestic,modern-city|mystery|1
+Train to Busan|survival,family,class,monsters|tense,brutal|post-apocalypse|survival-run|2
+Rashomon|truth,morality,memory|cerebral,bleak|historical,wilderness|mystery|1

@@ -1,0 +1,52 @@
+# "Just ask a chatbot" rival. Written by Claude from the titles alone, before any other system had been run.
+# starting title | movie | tv | book | game   (own medium left blank; same-franchise picks avoided)
+tv:Game of Thrones|Gladiator (2000 film);Kingdom of Heaven (film)||The First Law;Wolf Hall|Crusader Kings III;The Witcher 3: Wild Hunt
+tv:Breaking Bad|No Country for Old Men;Scarface (1983 film)||Crime and Punishment;The Talented Mr. Ripley|Grand Theft Auto V;Disco Elysium
+tv:Succession (TV series)|The Godfather;Citizen Kane||I, Claudius;The Great Gatsby|Crusader Kings III;Grand Theft Auto V
+tv:Stranger Things|Aliens (film);Spider-Man: Into the Spider-Verse||It (novel);The Stand|Life Is Strange;Control (video game)
+tv:Black Mirror|Ex Machina (film);Her (2013 film)||Brave New World;Klara and the Sun|Soma (video game);Detroit: Become Human
+tv:The Expanse (TV series)|Interstellar (film);Dune (2021 film)||Hyperion (Simmons novel);Foundation (Isaac Asimov novel)|Mass Effect 2;Mass Effect (video game)
+tv:Peaky Blinders (TV series)|The Godfather;Goodfellas||The Godfather (novel);The Lies of Locke Lamora|Mafia (video game);Red Dead Redemption 2
+tv:Dark (TV series)|Interstellar (film);Arrival (film)||Slaughterhouse-Five;Kafka on the Shore|Outer Wilds;Life Is Strange
+tv:Sacred Games (TV series)|Gangs of Wasseypur;Black Friday (2007 film)||The White Tiger (Adiga novel);The Godfather (novel)|Sleeping Dogs (video game);Grand Theft Auto IV
+tv:Panchayat (TV series)|Swades;Lagaan||The Guide;A Suitable Boy|Stardew Valley;Night in the Woods
+tv:Attack on Titan (TV series)|Princess Mononoke;Mad Max: Fury Road||The Poppy War;World War Z|Nier: Automata;Shadow of the Colossus
+tv:Fleabag|Lady Bird (film);Lost in Translation (film)||Normal People;The Catcher in the Rye|Night in the Woods;Celeste (video game)
+movie:Dune (2021 film)||Foundation (TV series);Game of Thrones|Hyperion (Simmons novel);Foundation (Isaac Asimov novel)|Stellaris (video game);Mass Effect (video game)
+movie:Gladiator (2000 film)||Rome (TV series);Spartacus (TV series)|I, Claudius;The Count of Monte Cristo|Ghost of Tsushima;God of War (2018 video game)
+movie:Blade Runner 2049||Westworld (TV series);Altered Carbon (TV series)|Neuromancer;Klara and the Sun|Cyberpunk 2077;Nier: Automata
+movie:Interstellar (film)||The Expanse (TV series);Dark (TV series)|Project Hail Mary;Rendezvous with Rama|Outer Wilds;Mass Effect 2
+movie:The Godfather||The Sopranos;Boardwalk Empire|I, Claudius;Sacred Games (novel)|Mafia (video game);Yakuza 0
+movie:Spirited Away||Avatar: The Last Airbender;Adventure Time|Neverwhere (novel);The Little Prince|Ōkami;The Legend of Zelda: Majora's Mask
+movie:Parasite (2019 film)||Squid Game;Succession (TV series)|The White Tiger (Adiga novel);The Talented Mr. Ripley|Papers, Please;Disco Elysium
+movie:Sholay||Justified (TV series);Firefly (TV series)|Lonesome Dove;True Grit (novel)|Red Dead Redemption 2;Red Dead Redemption
+movie:3 Idiots||Kota Factory;Ted Lasso|The Catcher in the Rye;Harry Potter and the Philosopher's Stone|Persona 4;Persona 5
+movie:Gangs of Wasseypur||Mirzapur (TV series);Sacred Games (TV series)|Sacred Games (novel);The Godfather (novel)|Mafia (video game);Grand Theft Auto: San Andreas
+movie:Mad Max: Fury Road||The Walking Dead (TV series);Attack on Titan (TV series)|The Road;The Hunger Games (novel)|Fallout: New Vegas;Horizon Zero Dawn
+movie:The Dark Knight||Daredevil (TV series);Mr. Robot|Nineteen Eighty-Four;Monster (manga)|Spider-Man (2018 video game);Dishonored
+movie:Your Name||Steins§Gate (TV series);Dark (TV series)|Norwegian Wood (novel);A Silent Voice (manga)|Life Is Strange;Final Fantasy X
+book:The Lord of the Rings|Star Wars (film);Princess Mononoke|Game of Thrones;Avatar: The Last Airbender||The Elder Scrolls V: Skyrim;The Witcher 3: Wild Hunt
+book:Harry Potter and the Philosopher's Stone|How to Train Your Dragon (2010 film);Spirited Away|Stranger Things;Buffy the Vampire Slayer||Persona 5;Psychonauts 2
+book:Nineteen Eighty-Four|V for Vendetta (film);Children of Men|The Handmaid's Tale (TV series);Severance (TV series)||Papers, Please;Half-Life 2
+book:Pride and Prejudice|Before Sunrise;Dilwale Dulhania Le Jayenge|Bridgerton;Downton Abbey||Stardew Valley;Fire Emblem: Three Houses
+book:The Road|Children of Men;Mad Max 2|The Last of Us (TV series);The Walking Dead (TV series)||The Last of Us;This War of Mine
+book:Neuromancer|The Matrix;Ghost in the Shell (1995 film)|Altered Carbon (TV series);Mr. Robot||Cyberpunk 2077;Deus Ex (video game)
+book:The Count of Monte Cristo|Oldboy (2003 film);The Shawshank Redemption|Lupin (French TV series);Spartacus (TV series)||Dishonored;Assassin's Creed II
+book:Dracula|The Witch (2015 film);Alien (film)|Castlevania (TV series);Penny Dreadful (TV series)||Bloodborne;Castlevania: Symphony of the Night
+book:Mahabharata|Baahubali: The Beginning;Ran (film)|Game of Thrones;Vikings (TV series)||Raji: An Ancient Epic;God of War Ragnarök
+book:Berserk (manga)|The Northman;Excalibur (film)|Castlevania (TV series);Attack on Titan (TV series)||Dark Souls;Elden Ring
+book:And Then There Were None|Knives Out;The Thing (1982 film)|Broadchurch;Only Murders in the Building||Return of the Obra Dinn;Pentiment (video game)
+book:The White Tiger (Adiga novel)|Parasite (2019 film);Gully Boy|Paatal Lok;Scam 1992||Grand Theft Auto IV;Disco Elysium
+game:Red Dead Redemption 2|Unforgiven;Butch Cassidy and the Sundance Kid|Deadwood (TV series);Sons of Anarchy|Lonesome Dove;Blood Meridian|
+game:Grand Theft Auto V|Heat (1995 film);Pulp Fiction|Breaking Bad;The Sopranos|Snow Crash;The Lies of Locke Lamora|
+game:The Witcher 3: Wild Hunt|The Lord of the Rings: The Fellowship of the Ring;The Green Knight (film)|Game of Thrones;The Last Kingdom (TV series)|The Name of the Wind;The First Law|
+game:Elden Ring|Excalibur (film);The Green Knight (film)|Game of Thrones;Castlevania (TV series)|Berserk (manga);The Silmarillion|
+game:Mass Effect 2|Serenity (2005 film);Star Wars (film)|The Expanse (TV series);Battlestar Galactica (2004 TV series)|Leviathan Wakes;Hyperion (Simmons novel)|
+game:Disco Elysium|Chinatown (1974 film);Blade Runner|True Detective;Twin Peaks|The Big Sleep;Roadside Picnic|
+game:Stardew Valley|My Neighbor Totoro;Howl's Moving Castle (film)|Gilmore Girls;Panchayat (TV series)|The Hobbit;The Little Prince|
+game:Portal 2|Ex Machina (film);2001: A Space Odyssey|Severance (TV series);Rick and Morty|The Hitchhiker's Guide to the Galaxy (novel);I, Robot|
+game:God of War (2018 video game)|Logan (film);The Northman|Vikings (TV series);The Mandalorian|Beowulf;The Road|
+game:The Last of Us|Children of Men;Logan (film)|The Walking Dead (TV series);Station Eleven (miniseries)|The Road;Station Eleven|
+game:BioShock|Citizen Kane;Snowpiercer|Westworld (TV series);The Man in the High Castle (TV series)|Brave New World;Lord of the Flies|
+game:Cyberpunk 2077|Blade Runner;Ghost in the Shell (1995 film)|Altered Carbon (TV series);Mr. Robot|Neuromancer;Snow Crash|
+game:Life Is Strange|Lady Bird (film);Your Name|Stranger Things;Twin Peaks|Norwegian Wood (novel);The Catcher in the Rye|
