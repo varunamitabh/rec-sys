@@ -37,13 +37,13 @@ Raw facts and raw text both fall short:
 | Story shape | ensemble, war-campaign | 12% |
 | Scale, 1 (intimate) to 4 (epic) | 4 | 8% |
 
-A small bonus applies when two titles share a creator, or one inspired the other. Each medium is ranked separately, so books compete with books. Different versions of the same story are removed, because an adaptation is not a discovery.
+A small bonus, at most 0.10, applies when two titles share a maker (writer, author, creator, studio, or director except for TV) or performers, or one inspired the other (D-15). Each medium is ranked separately, so books compete with books. Different versions of the same story are removed, because an adaptation is not a discovery.
 
 ## 4. Phase 0: the quality test
 
 **Question:** does theme matching give better picks than simpler methods?
 
-**How it works.** For each of 50 starting titles, every method gives two picks in each of the other three media. The picks are pooled, shuffled and rated by the user as Great (2), OK (1), Bad (0) or Don't know, without seeing which method chose what.
+**How it works.** For each of 50 starting titles, every method gives two picks in each of the other three media. The picks are pooled, shuffled and rated by the user as Great (3), Good (2), Similar (1), Bad (0) or Don't know (D-14), without seeing which method chose what.
 
 | Method | What it does | Role |
 |---|---|---|
@@ -69,7 +69,7 @@ Read from top to bottom; the first case that applies decides.
 - The `chatbot` comparison is printed as information only. Its picks were fixed in advance, so they alone don't go through the one-per-franchise rule; 3 of its 150 slots hold two titles of one franchise.
 - **The first verdict is final** (D-13). Rating more afterwards and scoring again is allowed, but it doesn't replace the verdict.
 
-**Why 30.** A simulation (RESULTS R4) says how often the rule finds a real advantage: at 15 titles, 26% of the time for a 0.3-point advantage; at 35, about 60%; at 48, about 80%. More titles are better. 30 is the least worth reading.
+**Why 30.** A simulation made for the earlier 0 to 2 scale (RESULTS R4; to be redone for 0 to 3 in step 1.2) says how often the rule finds a real advantage: at 15 titles, 26% of the time for a 0.3-point advantage; at 35, about 60%; at 48, about 80%. More titles are better. 30 is the least worth reading.
 
 ### What the test cannot show
 
@@ -96,7 +96,7 @@ Read from top to bottom; the first case that applies decides.
 | Source | Used for | Licence |
 |---|---|---|
 | Wikipedia | Plot and theme text, article names | CC BY-SA 4.0, credit needed |
-| Wikidata | Identity, type, genre, creator, franchise, popularity | CC0 |
+| Wikidata | Identity, type, genre, makers, cast, names, franchise, popularity | CC0 |
 | Open Library | Books, later phases | Open dumps |
 | TVmaze | TV, later phases | CC BY-SA, credit needed |
 | nomic-embed-text | Local text model | Apache 2.0 |

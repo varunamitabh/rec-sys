@@ -37,8 +37,10 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Why:* today it shows scores from the first title, gives a verdict from 10, counts half-finished titles, and doesn't mention "Don't know".
   - *Approach:* a title is usable when every pick on it has an answer and every method has at least one known pick. Under 30 usable: print how many are done, half-done, left out and unusable, and no scores. From 30: write the verdict to `data/verdict.json` with the date and the ratings file's fingerprint, unless one is already there. **The first verdict is final** (D-13): later runs show it first and label their own numbers "not the verdict". Print the mean per method with its interval, `profile` minus each rival with its interval, "Don't know" share per method, the left-out titles by name, and one verdict line for one of the four cases. The `chatbot` row is marked as information. Also print the `embedding` comparison without the titles that were already rated when it was added (from the ratings file; "none recorded" if absent), and only its count when fewer than 30 titles are left. An interval counts as above zero only beyond rounding error. Keep the simulation behind the minimum as `feasibility/power_simulation.py` (the original is in `dev/power_simulation.py`; move it and add what it assumes).
   - *Files:* `src/score.py`, tests, IMPLEMENTATION, RESULTS.
+  - *Scale:* 0 to 3 (D-14, step 1.8). In an old file Great (2) becomes 3, Bad and Don't know carry over, and OK (1) counts as not answered, because it is asked again. The number of such answers is printed.
   - *Ratings file:* accepts both formats: the old one, `{start: {pick: value}}`, and the new one from 1.3, `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`.
-  - *Edge cases:* 29 and 30 usable titles; an interval that ends exactly at zero (not a pass); all differences equal; ratings for picks no longer on the page (ignored, counted); an unknown title id or a value outside 0, 1, 2 and null (stops, naming it).
+  - *Edge cases:* 29 and 30 usable titles; an interval that ends exactly at zero (not a pass); all differences equal; ratings for picks no longer on the page (ignored, counted); an unknown title id, or a value the file's own scale doesn't have (0 to 2 in an old file, 0 to 3 in a new one, or null), stops and is named.
+  - *Also, from the review of 1.7 (tests only):* the skip of deprecated statements stays limited to writers and cast; a missing name in `why()` stops with an error and never shows a Q-number or drops the person; the command line separates several makers; `tests/test_catalogue.py` no longer calls the sitelinks reply UNVERIFIED.
   - *Results:* `!! CHANGES RESULTS`: the scoring rule. No score exists yet.
 
 - [ ] **1.3 The page keeps earlier answers when it is rebuilt.**
@@ -73,17 +75,18 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Files:* `src/recommend.py`, `data/same_story.json`, tests, IMPLEMENTATION, RESULTS.
   - *Results:* `!! CHANGES RESULTS`.
 
-- [ ] **1.7 People as a signal: cast, directors, writers.** (requested by the user 2026-12-27, D-15; approach, size and cap **approved** 2026-12-27)
+- [R] **1.7 People as a signal: cast, directors, writers.** PASS on the first review and real check passed 2026-12-28, `f4e91c9` on the task branch. (requested by the user 2026-12-27, D-15; approach, size and cap **approved** 2026-12-27)
   - *Goal:* two titles that share people can score higher, and the reason names them.
   - *Must come before 1.6.* After the freeze, a change to `profile` needs new starting titles (I3).
   - *What exists today:* a shared director, author or studio already adds 0.08. Actors aren't used.
-  - *Data:* Wikidata, CC0, already in the local cache: cast for 154 of 165 films and 121 of 139 shows, voice actors for 41 of 135 games. Books only have authors. So actors mostly help between films and shows. Names for the reasons still have to be fetched (orchestrator, one batched run).
+  - *Data:* Wikidata, CC0, already in the local cache: cast for 154 of 165 films and 121 of 139 shows, voice actors for 42 of 135 games. Books only have authors. So actors mostly help between films and shows. Names for the reasons still have to be fetched (orchestrator, one batched run).
   - *Approach:* one small bonus inside `profile`, capped so it can lift a thematic match but never replace one. Set before looking at any pick, from counts of links only (RESULTS gets them in this step):
     - **Makers:** 0.08, once, when the two share a maker or one directly inspired the other. Makers are today's creators (authors, creators, studios, directors except for TV) plus screenwriters (P58).
-    - **Cast:** 0.02 for each shared performer, at most 0.04. A title's cast is the first 10 different people in its cast list (P161) followed by its voice cast (P725). The rest is ignored: with whole lists one title links to 83 others, and 1,829 pairs share someone.
+    - **Cast:** 0.02 for each shared performer, at most 0.04. A title's cast is the first 10 different people in its cast list (P161) followed by its voice cast (P725). The rest is ignored: with whole lists one title links to 83 others, and about 1,830 pairs share someone.
     - **Together:** at most 0.10.
     - Only the same kind of credit counts: someone who acted in one title and directed the other adds nothing. Someone who is a shared maker isn't counted again as cast.
-    - The reason names the shared people and says whether they made it or perform in it. Names come from Wikidata labels, English first, then its "mul" (all languages) label. A person without either is a problem that stops the run, not a bare Q-number in a reason.
+    - The reason names the shared people and says whether they made it or perform in it. Names come from Wikidata labels, English first, then its "mul" (all languages) label, then the title of the English Wikipedia article Wikidata links to, without a final bracket such as "(actor)". The third was added after the first real run, which stopped at one actor with about 50 labels and no English one. A person with none of the three is a problem that stops the run, not a bare Q-number in a reason.
+  - *Wrong entries:* writer and cast statements that Wikidata itself marks as deprecated are skipped.
   - *Limit:* Wikidata's cast lists carry almost no billing numbers, so "first 10" is the order in which they are listed there. That usually follows billing, but this is unverified.
   - *Edge cases:* long TV cast lists with guest actors link almost everything; prolific voice actors do the same for games and anime; a person who both acts and directs.
   - *Files:* `src/catalogue.py`, `src/recommend.py`, tests, IMPLEMENTATION, RESULTS. *Results:* `!! CHANGES RESULTS`.
