@@ -36,7 +36,7 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
 | `genre` | | | 9% |
 
 - **Means:** they differ enough to compare. `profile` and `chatbot` share a third of their picks, which fits their common origin (D-07).
-- **Variety:** different titles picked, out of 300: `profile` 219, `chatbot` 218, `text` 170, `genre` 85.
+- **Variety:** different titles picked, out of 300: `profile` 218, `chatbot` 218, `text` 169, `genre` 85 (recounted by the audit; first logged as 219 and 170, from a run just before the last filter fix).
 - **Doesn't show:** which is better.
 
 ## R4 — 2026-12-27 — How many titles must be rated?
@@ -52,6 +52,27 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
 | 48 | 0% | 80% | 99% | 100% |
 
 - **Means:** false passes are rare. Below about 30 titles, "inconclusive" is the likely answer even if theme matching is better. Led to the minimum in D-08.
+
+## R5 — 2026-12-27 — Audit of the prototype (T0/0.2)
+
+- **Run:** `reviewer` over commit `43da6c9` and the first docs (`40c0715`). Verdict **FAIL**.
+- **Sound:** the page gives no clue about methods; the pick files rebuild exactly; all chatbot picks exist; the counts in R2 and overlaps in R3 are right.
+- **Wrong:**
+  - the story text of about 100 titles is mostly not story (106 rows by the orchestrator's recount, 80 by the reviewer's stricter one);
+  - four titles point to a series or character page, two of them starting titles;
+  - the filter joined unrelated films through a "100 greatest films" list, and missed *The Lord of the Rings* film and *The Hobbit*;
+  - TV episode directors counted as shared creators;
+  - `catalogue.py` reported success despite problems;
+  - **15 of 18 deliberately broken versions passed the tests**, so the tests were weak.
+- **Means:** nothing measured so far is a result about quality. R3 describes the old picks and is replaced after PLAN 1.6.
+- **What followed:** D-12, D-13, PLAN 1.4 to 1.6.
+
+## R6 — 2026-12-27 — First ratings received (counts only, not scored)
+
+- **Input:** the user's file, kept as `ratings-2026-12-27.json` in the repo folder. It is git-ignored and must not be edited. Made with the old page, before D-12 and D-14.
+- **Counts:** 14 starting titles, 273 answers: 37 Great, 76 OK, 52 Bad, 108 Don't know (40%). Don't know by medium: books 60%, games 57%, TV 25%, films 13%.
+- **Under today's rule,** 11 of the 14 would be usable: one isn't finished, one is left out by D-09, and one has a method with no known pick. At that rate, 30 usable titles means rating about 38 of the 50.
+- **No method was scored,** and none may be until the rule's conditions are met (I1, I3). The session of 2026-12-27 has seen these answers. They must not influence any fix.
 
 ---
 

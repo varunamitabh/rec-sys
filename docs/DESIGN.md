@@ -65,7 +65,8 @@ Read from top to bottom; the first case that applies decides.
 - The difference is taken per starting title, and the interval comes from resampling titles.
 - All three must pass, so no further correction for multiple comparisons is needed.
 - "Don't know" is left out of the averages, and its share is shown for each method, because a method could look good by making obscure picks nobody can judge.
-- The `chatbot` comparison is printed as information only.
+- The `chatbot` comparison is printed as information only. Its picks were fixed in advance, so they alone don't go through the one-per-franchise rule; 3 of its 150 slots hold two titles of one franchise.
+- **The first verdict is final** (D-13). Rating more afterwards and scoring again is allowed, but it doesn't replace the verdict.
 
 **Why 30.** A simulation (RESULTS R4) says how often the rule finds a real advantage: at 15 titles, 26% of the time for a 0.3-point advantage; at 35, about 60%; at 48, about 80%. More titles are better. 30 is the least worth reading.
 
@@ -82,12 +83,12 @@ Read from top to bottom; the first case that applies decides.
 |---|---|
 | Knowing which method made a pick | Pooled, shuffled, no method names on the page; nobody tells the user (I1) |
 | Changing the engine after seeing output or scores | Weights and picks frozen before rating (I3) |
-| Looking at the score, then rating more until it passes | No scores under 30 titles; the verdict is taken once |
+| Looking at the score, then rating more until it passes | No scores under 30 titles; the first verdict is saved and is final |
 | Moving the finish line | The pass rule is fixed above, before any score was seen |
 | Giving our method an easier job | Same catalogue, same filter, same number of picks for every method (I5) |
 | Dropping awkward cases quietly | "Don't know" shares, unfinished titles and left-out titles are always printed (I6) |
 | Reasons that sound good but aren't true | A reason may use only tags and links both titles have (I7) |
-| Winning because rivals are weak | A modern text model is included |
+| Winning because rivals are weak | A modern text model is included, and the rivals get clean story text (D-12) |
 
 ## 6. Data sources
 
