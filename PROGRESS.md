@@ -16,7 +16,7 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
    git worktree add ".worktrees/t1-blind-test" xm-t1-blind-test
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
-   The branch was cut before the latest docs, so merge `main` into it first (docs only).
+   The branch was cut before the latest docs, so merge `main` into it first. Checked: only `docs/IMPLEMENTATION.md` and `docs/RESULTS.md` conflict, both text. Keep the branch's description of the text model in IMPLEMENTATION, and keep both sides' entries in RESULTS. Have the 1.4 builder resolve them.
 3. **Build step 1.4** (clean story text, four right pages). It is approved and needs no answers. Its pages are already in the cache, so the builder can work offline.
 4. Then 1.5 → 1.7 → 1.2 with 1.3 (including 1.8) → 1.6 → audit of the branch → the user's yes to merge → the user rates.
 
