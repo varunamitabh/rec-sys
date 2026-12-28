@@ -32,7 +32,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Results:* `!! CHANGES RESULTS`: a fifth method.
   - *Real check (orchestrator):* run `embed.py` against the installed model; 595 vectors; the other four methods' picks are unchanged.
 
-- [ ] **1.2 The scorer applies the pass rule, and only the pass rule.**
+- [x] **1.2 The scorer applies the pass rule, and only the pass rule.** PASS 2026-12-28, `4d12985` on the task branch, on a focused review after two full ones that failed on the simulation and on tests.
   - *Goal:* `src/score.py` implements DESIGN §4 exactly, with D-08, D-09 and D-11.
   - *Why:* today it shows scores from the first title, gives a verdict from 10, counts half-finished titles, and doesn't mention "Don't know".
   - *Approach:* a title is usable when every pick on it has an answer and every method has at least one known pick. Under 30 usable: print how many are done, half-done, left out and unusable, and no scores. From 30: write the verdict to `data/verdict.json` with the date and the ratings file's fingerprint, unless one is already there. **The first verdict is final** (D-13): later runs show it first and label their own numbers "not the verdict". Print the mean per method with its interval, `profile` minus each rival with its interval, "Don't know" share per method, the left-out titles by name, and one verdict line for one of the four cases. The `chatbot` row is marked as information. Also print the `embedding` comparison without the titles that were already rated when it was added (from the ratings file; "none recorded" if absent), and only its count when fewer than 30 titles are left. An interval counts as above zero only beyond rounding error. Keep the simulation behind the minimum as `feasibility/power_simulation.py` (the original is in `dev/power_simulation.py`; move it and add what it assumes).
@@ -43,7 +43,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Also, from the review of 1.7 (tests only):* the skip of deprecated statements stays limited to writers and cast; a missing name in `why()` stops with an error and never shows a Q-number or drops the person; the command line separates several makers; `tests/test_catalogue.py` no longer calls the sitelinks reply UNVERIFIED.
   - *Results:* `!! CHANGES RESULTS`: the scoring rule. No score exists yet.
 
-- [ ] **1.3a A short description for every title.** (split from 1.3 on 2026-12-28 so that it can be built beside 1.2; the source is approved, D-17)
+- [x] **1.3a A short description for every title.** PASS 2026-12-28, `8d2aa6e` on `xm-t1-descriptions`, merged into the task branch; a focused review after two full ones. (split from 1.3 on 2026-12-28 so that it can be built beside 1.2; the source is approved, D-17)
   - *Goal:* `data/descriptions.json` maps each of the 595 ids to its description: the first sentence of the Wikipedia introduction, plus the first later sentence of the introduction about the premise, if there is one.
   - *Approach:* a new `src/describe.py` reads the pages already in `data/cache/`, through the catalogue's own page names, so `data/pages.json` applies. One rule for every title, judged by the text alone and never by who picked what. Nothing is fetched. A title without a usable first sentence is a problem: it is named, the script exits non-zero and the old file stays. It prints how many titles have a premise sentence and how many have only the first.
   - *Edge cases:* sentences about reception, awards, sales or the making that contain a premise word (not a premise); abbreviations, initials, titles ending in "!" or "?" and decimals (not a sentence end); pronunciation and foreign names in brackets; words lost with a template; a very short introduction; non-Latin letters.
@@ -54,6 +54,10 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Goal:* the user reloads the new page and every earlier answer is there.
   - *Why:* they have already rated some titles (I2).
   - *Approach:* the new page saves under a new key, `blind-ratings-v2`. On every load it copies in any answer in `blind-ratings-v1` that the new key lacks, and never writes to the old key. The first time, it records the titles that had any old answer as `rated_before_text_model`. It opens at the first title without a complete set of answers, and there is a way to jump to the next unfinished one. The order of starting titles no longer depends on how many picks each has, so a later rebuild doesn't reshuffle it. Text on the page says 30 is the minimum, and more is better. If storage is blocked, the page says so instead of losing answers silently. Saving exports the format in 1.2.
+  - *Conversion (D-14):* a copied Great (2) becomes 3; Bad and Don't know carry over; an old OK (1) is never copied, because 1 now means Similar.
+  - *Export:* exactly the fields `version`, `ratings` and `rated_before_text_model`; the scorer stops on any other.
+  - *Descriptions:* the page is built from `data/descriptions.json`, and a title without one stops the build. The page credits Wikipedia (CC BY-SA 4.0) and says the text is shortened.
+  - *From the review of 1.3a:* its text for IMPLEMENTATION must say that the cut before another work allows only up to four plain words before "sequel", "adaptation" and the like. *From the review of 1.2:* the test of the unknown field also covers a file that has a valid `rated_before_text_model`.
   - *Files:* `src/build_test.py`, `src/rate_template.html`, tests, IMPLEMENTATION, RESULTS.
   - *Edge cases:* first visit; only old answers; old and new; two tabs; old answers to picks no longer shown (kept, exported, not shown); corrupt storage (kept aside, not overwritten).
   - *Results:* `!! CHANGES RATINGS FORMAT`.
@@ -105,7 +109,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Follows from it:* redo the simulation behind the 30-title minimum for a 0–3 scale, and update DESIGN §4 (D-08) with the user's yes. The form of the pass rule stays.
 
 - [ ] **1.6 Rebuild once, and freeze.** (orchestrator, Tier R)
-  - (`embed.py` is also run at the end of 1.4, so the suite stays green.) Run `catalogue.py` and `embed.py` for real, then `build_test.py`, in the worktree. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
+  - (`embed.py` is also run at the end of 1.4, so the suite stays green.) Run `catalogue.py`, `describe.py` and `embed.py` for real, then `build_test.py`, in the worktree. `descriptions.json` must be the one `describe.py` makes: no test compares its text with the pages. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
 
 **Gate T1:** every step has a PASS, both real checks pass, and a reviewer has audited the whole branch. Then the user says yes to the merge, which is what changes their `rate.html`. Before reloading it, they press **Save ratings** once, as a backup.
 
