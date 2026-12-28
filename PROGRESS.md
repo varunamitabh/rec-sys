@@ -6,9 +6,9 @@
 - **Loop:** orchestrator (Opus 5.6) → `feature-builder` (Sonnet 5.6) → `reviewer` (Sonnet 5.6) PASS → commit.
 - **Git:** public repo `https://github.com/varunamitabh/rec-sys.git` (`origin`), with `main` and `xm-t1-blind-test`. Further pushes need the user's yes. Work happens on task branches; merging into `main` needs the user's yes.
 
-## Resume here (state on 2026-12-27, third session)
+## Resume here (state on 2026-12-28, third session)
 
-Step **1.7** is being built in `.worktrees/t1-blind-test`; check `git status` there and `dev/t1-blind-test/BUILD_LOG.md`. Its rules are fixed in PLAN 1.7.
+Step 1.7 is finished. Step **1.2** (the scorer) is being built in `.worktrees/t1-blind-test`; check `git status` there and `dev/t1-blind-test/BUILD_LOG.md`.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
@@ -16,8 +16,8 @@ Step **1.7** is being built in `.worktrees/t1-blind-test`; check `git status` th
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
 2. **Merge `main` into the task branch** for the latest docs.
-3. Finish 1.7: build → `src/catalogue.py` for real (it fetches people's names) → review → commit.
-4. Then 1.2 with 1.3 (including 1.8) → 1.6 → audit of the branch → the user's yes to merge → the user rates.
+3. Finish 1.2: build → review → commit. Then show the user the redone simulation: the 30-title minimum for the 0 to 3 scale (DESIGN §4, D-08) needs their yes before 1.6.
+4. Then 1.3 → 1.6 → audit of the branch → the user's yes to merge → the user rates.
 
 ## Where T1 stands
 
@@ -27,8 +27,8 @@ Step **1.7** is being built in `.worktrees/t1-blind-test`; check `git status` th
 | 1.1 | Text model as an explicit fifth method | **Done**, `ff142be` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
 | 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
-| 1.7 | People as a signal | Approved with its size (D-15); being built |
-| 1.2 | Scorer follows the pass rule | Approved, not started |
+| 1.7 | People as a signal | **Done**, `f4e91c9` on `xm-t1-blind-test`, PASS on the first review, real check passed |
+| 1.2 | Scorer follows the pass rule | Approved, being built |
 | 1.3 | Page keeps earlier answers | Approved, not started |
 | 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
 | 1.6 | Rebuild once, and freeze | After all of the above |
@@ -83,3 +83,4 @@ Nothing is open for T1. For Phase 2, not now: how people sign in, where their da
 | 2026-12-27 | History cleaned and first push to GitHub | this commit |
 | 2026-12-27 | T1/1.5 built and reviewed (three FAILs for missing tests, then PASS); same-story pairs 390 → 126 | `24e9fda` (branch) |
 | 2026-12-27 | User described the end product (a platform with profiles), and settled the people bonus and descriptions | this commit |
+| 2026-12-28 | T1/1.7 built and reviewed (PASS). The user was told that names can also come from an English Wikipedia title, added after the first real run stopped at one unnamed actor | `f4e91c9` (branch) |
