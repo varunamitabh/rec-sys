@@ -82,3 +82,56 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
 - `!! CHANGES RESULTS` (2026-12-27, T1/1.4): `data/catalogue.json` rebuilt from the cache with `/opt/anaconda3/bin/python src/catalogue.py` (step T1/1.4, on base commit `5bf276b`): 595 titles, the same ids and titles as before. 4 titles now point to the single work; 575 stored story texts differ, 257 of them in their words and 318 only in whitespace (new section rule as refined the same day, and a reference tag that had been swallowing text on 13 pages); 35 rows fall back to the start of the article (24 before); episode directors are no longer creators, which changes 85 TV rows. Picks made from the old catalogue, including R1 to R3, are not comparable with picks made from this one. How many picks change has not been looked at (PLAN 1.6). `data/embeddings.npz` was remade from this catalogue: `/opt/anaconda3/bin/python src/embed.py`, run by the orchestrator on 2026-12-27, exit 0, (595, 768) saved, 172 tests passed, and six sampled titles re-embedded one at a time each best matched their own row. That checks the file against the catalogue, not the quality of any pick. The two story counts come from `/opt/anaconda3/bin/python -c "import json, subprocess; old = {r['id']: r['story'] for r in json.loads(subprocess.check_output(['git', 'show', '5bf276b:data/catalogue.json']))}; new = {r['id']: r['story'] for r in json.load(open('data/catalogue.json'))}; print(sum(old[i].split() != new[i].split() for i in new), sum(old[i] != new[i] and old[i].split() == new[i].split() for i in new))"`.
 - `!! CHANGES RESULTS` (2026-12-27, T1/1.5, on base commit `3668eae`): the "same story" filter changed, so picks made with the old filter, including R3, are not comparable with picks made now. Over the 595 titles it joined 390 pairs and now joins 126: 263 pairs that shared only a list of films are gone, 4 that only started with the same words are gone, and 3 are new from `data/same_story.json`. Command: `/opt/anaconda3/bin/python dev/t1-blind-test/list_pairs.py` (titles and Wikidata facts only; no method is run). How many picks change has not been looked at (PLAN 1.6). `data/catalogue.json` and `data/embeddings.npz` are unchanged, and weights are unchanged.
 - `!! CHANGES RESULTS` (2026-12-27, T1/1.7, on base commit `8b4914e`): `profile` now counts shared people: screenwriters count as makers, and shared performers add up to 0.04, with 0.10 the most in total (D-15; before, only a shared creator or a direct inspiration, 0.08). Picks of `profile` made before the rebuild, including R3, are not comparable with picks made after it. The other methods, the weights and the "same story" filter are unchanged, and how many picks change has not been looked at (PLAN 1.6). `data/catalogue.json` is rebuilt by `/opt/anaconda3/bin/python src/catalogue.py`, on 2026-12-28, with this step's code on base commit `8b4914e`; exit 0, 0 problems. The first real run, on 2026-12-27, stopped at one person with no usable label and wrote nothing, which led to the third source of names. Over the pairs that are not the same story, from facts only (`/opt/anaconda3/bin/python dev/t1-blind-test/count_people.py`): pairs 176589; share a maker 269; inspired with no shared maker 5; share a performer 628; at the performer cap of 0.04 38; at the total cap of 0.10 38 (8 over it before capping); any bonus 864. Titles with a cast list: 349 of 595. Names fetched: 570, of which 21 from the "mul" label and 1 from an English Wikipedia title.
+
+## R7 — 2026-12-28 — How many titles must be rated, on the 0 to 3 scale?
+
+!! CHANGES RESULTS: the scoring rule and scale (PLAN 1.2). Scores are now on 0 to 3; an old file's "OK" answers count as not answered; only titles with every pick answered count; no score is shown under 30. No score had been computed, so no earlier number is replaced. R4's table is for the 0 to 2 scale, and this one replaces it as the basis for the minimum.
+
+- **Run:** `/opt/anaconda3/bin/python feasibility/power_simulation.py`, on 2026-12-28, on the change after `1cd36e2`; 4,000 made-up tests per cell, seed 0, 5,000 resamples per test. It calls the scorer's own `judge()`. About 2 minutes with 4 processes on a machine that was also doing other work.
+- **Assumes:** rounded and clipped 0 to 3 ratings; six picks per method and title, in two cases: every pick known, and each pick "Don't know" with a 40% chance, independently of its quality, method and medium. A title's score for a method is the mean of its known picks, as in the scorer, and a method with none has its six drawn again, so every simulated title is usable. Also: three equally good rivals; methods' picks independent; title difficulty 0.35 and a rival's level 0.7, both scaled by 1.5; the two old noise guesses (0.7 per rating, 0.3 method by title) once scaled by 1.5 and once unscaled. These are guesses, not measurements. The one number from real answers is the 40%, which is R6's count of "Don't know" (108 of 273) and not a score.
+- **An "advantage"** is the difference in the average rating, after rounding and clipping. It means the same with and without "Don't know", because which picks are unknown doesn't depend on their rating. R4 gave the shift before rounding, which makes a smaller difference in the ratings, so its columns aren't comparable with these.
+- **Result:** how often the pass rule (beat all three) is met. "No advantage" is how often it passes by luck when the three rivals are equally good; "Means" has a worse case.
+
+Noise scaled by 1.5: 1.05 per rating, 0.45 method by title; a rival averages 1.15. 0% "Don't know". 4000 made-up tests per cell, seed 0.
+
+| Usable titles | No advantage | 0.3 better | 0.45 better | 0.6 better | 0.75 better |
+|---|---|---|---|---|---|
+| 15 | 0.2% | 16.3% | 46.6% | 78.3% | 95.3% |
+| 25 | 0.3% | 31.0% | 73.7% | 96.4% | 99.8% |
+| 30 | 0.2% | 38.8% | 83.8% | 98.9% | 100.0% |
+| 35 | 0.1% | 47.3% | 90.2% | 99.6% | 100.0% |
+| 48 | 0.3% | 65.8% | 97.6% | 99.9% | 100.0% |
+
+Noise unscaled: 0.7 per rating, 0.3 method by title; a rival averages 1.10. 0% "Don't know". 4000 made-up tests per cell, seed 0.
+
+| Usable titles | No advantage | 0.3 better | 0.45 better | 0.6 better | 0.75 better |
+|---|---|---|---|---|---|
+| 15 | 0.3% | 32.4% | 73.4% | 95.5% | 99.8% |
+| 25 | 0.2% | 56.0% | 94.7% | 99.9% | 100.0% |
+| 30 | 0.3% | 66.5% | 97.9% | 100.0% | 100.0% |
+| 35 | 0.2% | 75.9% | 98.8% | 100.0% | 100.0% |
+| 48 | 0.2% | 90.5% | 100.0% | 100.0% | 100.0% |
+
+Noise scaled by 1.5: 1.05 per rating, 0.45 method by title; a rival averages 1.15. 40% "Don't know". 4000 made-up tests per cell, seed 0.
+
+| Usable titles | No advantage | 0.3 better | 0.45 better | 0.6 better | 0.75 better |
+|---|---|---|---|---|---|
+| 15 | 0.4% | 10.8% | 29.3% | 57.3% | 81.5% |
+| 25 | 0.1% | 19.2% | 52.1% | 83.7% | 97.2% |
+| 30 | 0.2% | 24.6% | 63.2% | 91.2% | 98.9% |
+| 35 | 0.2% | 29.9% | 70.7% | 95.4% | 99.8% |
+| 48 | 0.2% | 43.7% | 87.6% | 99.1% | 100.0% |
+
+Noise unscaled: 0.7 per rating, 0.3 method by title; a rival averages 1.10. 40% "Don't know". 4000 made-up tests per cell, seed 0.
+
+| Usable titles | No advantage | 0.3 better | 0.45 better | 0.6 better | 0.75 better |
+|---|---|---|---|---|---|
+| 15 | 0.3% | 19.0% | 52.1% | 82.6% | 96.2% |
+| 25 | 0.2% | 37.1% | 80.3% | 97.6% | 99.8% |
+| 30 | 0.2% | 45.9% | 88.6% | 99.2% | 100.0% |
+| 35 | 0.1% | 53.1% | 93.2% | 99.8% | 100.0% |
+| 48 | 0.1% | 72.1% | 98.6% | 100.0% | 100.0% |
+
+- **Means, under these assumptions:** when `profile` is no better than three equally good rivals, a false pass is rare (at most 0.4% in any cell). It is likelier when `profile` only ties with one rival and is well ahead of the other two, by 0.45 to 1.0 of a rating point, because the pass then hangs on the one tie: at 30 usable titles with 40% "Don't know" it passes 3.0% to 3.4% of the time, about 1 time in 30 (with a lead of only 0.3, 2.4% to 3.1%). With 40% "Don't know", about the share in the answers so far, and 30 usable titles, an advantage of 0.45 of a rating point is found 63.2% to 88.6% of the time and one of 0.3 only 24.6% to 45.9%, so at 0.3 "inconclusive" is more likely than a pass even though theme matching is better. With every pick known the figures would be 83.8% to 97.9% and 38.8% to 66.5%. At 48 usable titles with 40% "Don't know" they are 87.6% to 98.6% and 43.7% to 72.1%. How the figures for a tie were got, on 2026-12-28, on the change after `1cd36e2`: a throwaway script copied `differences()` and changed only `levels`, to `level_for(a)` for `profile` and `embedding` and `level_for(0)` (a rival's level) for `text` and `genre`, with a = 0.3, 0.45, 0.6, 0.75 and 1.0; `known_picks()`, `title_scores()` and `score.judge()` were the project's own; both noise guesses, 20,000 made-up tests per cell in batches of 500, each cell's generator seeded as in `rate()`. With all three rivals at their usual level the copy gives the table's 63.2% and 88.6% exactly (4,000 tests, a = 0.45).
+- **Doesn't show:** what the user's noise or share of "Don't know" will be; the descriptions to come (D-17) may change the share. It also doesn't model that books and games have far higher shares than films (R6: books 60%, games 57%, TV 25%, films 13%), that methods may differ in their share, that "Don't know" may be related to quality, or that methods share some picks. It counts usable titles, which takes rating more than that many.
+- **Not changed:** the minimum of 30 (DESIGN §4, D-08). The user decides after seeing this.

@@ -598,3 +598,86 @@ Verified:
 - Mutants of the new lines: 31 of 31 caught.
 - Offline, on a scratch clone with the real cache (the 12 name replies included) and `urlopen` replaced: the only request was `sitelinks` for Q3521977, answered with the title the orchestrator reported; 0 problems; a second run made no request; 570 names; ids, titles, stories and all but `writer`, `cast`, `names` unchanged; all 417 tests passed on that file; `count_people.py` gave the same numbers as before.
 - UNVERIFIED until the rerun: the real reply to a sitelinks-only request.
+
+## T1/1.2 — The scorer applies the pass rule (base 1cd36e2)
+
+### Micro-plan
+
+- `src/score.py`, rewritten: the frozen rule as constants; `interval()`, `side()`, `judge()` (cases 2 to 4, over any batch, so the simulation uses the same code); `read_ratings()` (both formats, the `version` field decides); `by_state()` (usable, half-done, unusable, not started, left out, ignored); `read_verdict()` and `create()` (a temporary file, then a hard link, which never replaces a file); `main(args, data)`, so that tests give their own data folder. `per_title`, `compare`, `report`, `MIN_TITLES` go; their three tests in `tests/test_engine.py` go with them.
+- `feasibility/power_simulation.py`: moved from `dev/`, calls `score.judge`.
+- Tests only, from the 1.7 review: `tests/test_people.py`, `tests/test_catalogue.py`.
+- Invariants: I1 (under 30, counts only: the test compares the whole output), I2 (ratings only read), I3 (rule pinned), I5 (the answer key must have all five methods), I6, I9. Patterns: P4, P7, P8, P9, P11, P12.
+- §5: no ratings; all "Don't know"; half-finished; vanished picks; every difference equal; order of titles; old format.
+- §7: `!! CHANGES RESULTS`: the scoring rule and scale. No score exists yet.
+- Worked example: 30 usable titles, `profile`'s picks all rated 2, each rival's 1: every difference is +1, every interval +1 to +1, case 2. With 29, no number.
+- Read as written: "every method" in "every method has at least one known pick" includes `chatbot`. Not specified, and without effect on the verdict: the "Don't know" share is over all finished titles (usable and unusable), since unusable ones are where unjudged picks would hide.
+
+### Done
+
+- Files: `src/score.py` (rewritten), `feasibility/power_simulation.py` (moved from `dev/` with plain `mv`, not staged), `tests/test_score.py` and `tests/test_power.py` (new), `tests/test_engine.py` (the three old scorer tests removed), `tests/test_people.py`, `tests/test_catalogue.py` (the fake's docstring), `docs/IMPLEMENTATION.md`, `docs/RESULTS.md` (R7 and `!! CHANGES RESULTS`). README's scoring line is still right and is unchanged.
+- **Seen failing first:** all 151 first tests failed with no new code; with the old scorer behind the new entry point (scratch copy) on behaviour, e.g. `assert 'Starting tit...ar difference' == 'No scores: u...ked again): 2'` and `DID NOT RAISE <class 'SystemExit'>`. The simulation's tests failed only on missing names (the old script had no functions); the mutants show them failing on behaviour. The tests for the 1.7 review describe existing behaviour and are shown by mutants.
+- `pytest -q tests` -> 594 passed (17 s). Lint §11.6 on the changed Python: all checks passed. `python feasibility/power_simulation.py` -> 47 s, 4 processes.
+- Once, in scratch: 10 rounds of 4 scorer processes at once on a made-up 30-title folder: one saved verdict each time, all four printed it, no temporary file left.
+- **Mutants** (scratch copies, 4 at a time): 184, all caught in the end: scorer 136, simulation 38, the 1.7 items 10. Four scorer mutants survived first and each got a test: a D-09 title left out only when complete; the interval's ends printed the wrong way round; the headings counting unusable titles; the earlier-titles comparison using `text` (the test had given `text` and `embedding` the same ratings).
+- Equivalent, not run: cases 2 and 3 in the other order (they cannot both hold); no `flush` before `fsync` (durability only). The simulation's `__main__` block is checked only by the real run.
+
+### For the orchestrator and later steps
+
+- **`data/verdict.json` should not be git-ignored:** committing it keeps the first verdict when a worktree is removed and shows any later edit. It holds a date, a hash, a count, the case and the verdict line, no pick and no rating. `.gitignore` is unchanged.
+- **Never try `score.py` on a made-up file with 30 or more usable titles in a real checkout:** that saves the verdict for good. 1.3's browser check has to score in a scratch copy (or stay under 30).
+- The new format's optional field is `rated_before_text_model`; unknown extra top-level fields are ignored.
+- DESIGN §4 "Why 30" still quotes R4; R7 has the new table. The minimum is unchanged, for the user to decide.
+- **Not checked by anyone:** the real ratings file and the real answer key were not opened. The old format is the template's export, `{start: {pick: value}}`, and catalogue ids are the same as in the first commit. Today's answer key in the main checkout has no `embedding`, so the new scorer stops on it until 1.6 rebuilds it.
+
+## T1/1.2, after the first review (FAIL; base 1cd36e2, the first build still uncommitted)
+
+### Micro-plan
+
+- `feasibility/power_simulation.py` (the blocker): `UNKNOWN = (0, 0.4)`; `known_picks()` hides each pick with that chance and redraws the six of a method and title until one is left (every simulated title is usable); `title_scores()` is the scorer's mean, `np.mean(judged(...))`: the known picks of all three media together. At 0 nothing extra is drawn, so R7's published figures stay. `rate()`, `table()` and the docstring follow. R7 gets the new tables.
+- `src/score.py`: (4) a `verdict.json` that exists and can't be opened stops with a message naming it (today: a traceback); (5) the "asked again" count takes only OKs on picks shown on titles that count, and OKs on left-out titles get their own line (vanished picks are already in "ignored"); (6) the `chatbot` "Don't know" row is marked.
+- Tests only: (2) side word of the comparison without earlier titles; (3) `P31` keeps deprecated statements. (7) `data/*.tmp` in `.gitignore`, not `verdict.json`.
+- Invariants: I1 (no method beside a pick), I3 (rule, seeds and 0% tables unchanged), I6 (5), I9. Patterns: P9 (the blocker), P7 (share shown), P11 (docstring, R7, IMPLEMENTATION), P2 (weak tests).
+- §5: all six of a method unknown (redrawn in the simulation; unusable in the scorer); unreadable and half-written verdict; old-format OKs in every place they can be; seeds.
+- §7: the scorer's output gains a line and a mark; no scoring number changes. R7 gains tables. No ratings format change.
+- Worked example: a method's six picks rated 3, ?, ?, 1, ?, 0 score 4/3, not 4/6. At 40% the chance all six are unknown is 0.4^6 = 0.0041, so the share unknown among kept titles is 1 - 3.6 / 0.995904 / 6 = 39.75%. At 90%: one known pick in 6 x 0.1 x 0.9^5 / (1 - 0.9^6) = 75.6% of titles.
+
+### Done
+
+- Files: `feasibility/power_simulation.py` (40% "Don't know" beside 0%), `src/score.py` (items 4, 5, 6), `.gitignore` (`data/*.tmp`), `tests/test_power.py`, `tests/test_score.py`, `tests/test_people.py`, `docs/RESULTS.md` (R7), `docs/IMPLEMENTATION.md`, this log.
+- **Seen failing first:** asked-again count, chatbot mark, git-ignore: `10 failed, 239 passed` with the new tests and the old code; the unreadable verdict raised `IsADirectoryError` / `PermissionError` instead of stopping with a message (invalid and incomplete JSON already stopped properly). Simulation, with the new names as stubs that ignored "Don't know": `8 failed, 13 passed`, e.g. `assert array([1.66666667]) == approx([1.333...])`, `assert 6 == 1`, `assert 0.844 < (0.844 - 0.1)`. The side-word and `P31` tests, and those added after the code, each fail against the fault they name (scratch copies, `pytest -k`).
+- `/opt/anaconda3/bin/python -m pytest -q tests` -> 622 passed (22 s). `ruff check --isolated --target-version py310 --select E9,F,B,BLE,S110` on the changed Python: all checks passed.
+- `/opt/anaconda3/bin/python feasibility/power_simulation.py` -> the tables now in R7; 1 min 53 s with 4 processes, with other work on the machine (load average 6 to 15; about 330 s of user CPU). Most of the time goes on the percentile in `score.interval()`, which was not changed for speed. The 0% rows are identical to the published ones; a second run with one BLAS thread per process gave identical output and no speed-up. At 30 titles with 40%: 0.3 points 24.6% and 45.9%, 0.45 points 63.2% and 88.6% (the reviewer's own simulation: 26% and 45%, and 63%).
+- **Mutants** (scratch copies, 4 at a time). Automatic, every statement, comparison, constant, condition and keyword of `src/score.py` (633) and `feasibility/power_simulation.py` (259), after checking that the unchanged file written the same way passes:
+  - score: 598 killed, 35 survived. Four were real gaps and now have tests (a saved case-3 verdict was never read back, so `(2, 3, 4)` could lose the 3 either way; the blank line before the comparison without earlier titles, on both paths). The other 31 change nothing that matters: the wording around the values in messages, `indent`, `encoding`, `strict=`, `flush`, `return False` to `None`, `reshape(-2, ...)`, `if first is None` (a second save is refused anyway), `<` for `<=` and a larger `ROUNDING` still far below any real mean, the text of the `AGAIN` marker, `asarray(float)` on arrays that already work.
+  - simulation: 233 killed, 3 hung the tests (also caught), 23 survived. Two were real (the blank lines around each table, now tested). The other 21: the `__main__` block (only the real run checks it), the `sys.path` line (the tests set the path too), bisection bounds and step counts, `strict=`, `<` for `<=`.
+  - By hand, 41, all killed: 19 on the handling of "Don't know" (filled in instead of redrawn, counted as 0, mean of the medium means, one draw shared by methods or tests, tied to quality, seed changed, heading), 16 on the scorer changes (including the reviewer's side-word one), `P31` skipping deprecated statements, 5 on `.gitignore`.
+- No `data/verdict.json` and no `data/*.tmp` in either checkout; `src/score.py` was run only through tests and scratch copies. No ratings file was opened. `src/recommend.py`, weights, picks, `data/*.txt` and the pass rule are unchanged.
+
+### For the orchestrator
+
+- R7 is ready for DESIGN §4 and D-08: the provisional figures there can be replaced by its 40% tables.
+- The output now has a second "OK" line for old files (those on the titles of D-09) and marks the chatbot's "Don't know" row.
+- `README.md` not touched (finding g).
+
+## T1/1.2, after the second review (base 1cd36e2, still uncommitted; a focused review)
+
+### Micro-plan
+
+- `src/score.py`: (1) the two percentiles become the constant `PERCENTILES`, used by `interval()`; (3) `read_ratings()` stops on a top-level field of a version-2 file other than `version`, `ratings`, `rated_before_text_model`; (4) `read_verdict()` takes a missing file for missing only if it is not a link. No number changes.
+- Tests in `tests/test_score.py`: the constant pinned; `interval()` checked on a replaced resampling whose percentiles are exact by hand; unknown fields; a dangling link.
+- `docs/RESULTS.md` R7 (2): "a false pass is rare" holds only for three equally good rivals. Reproduce with the project's code from a scratch script.
+- Invariants and patterns: I3 (the rule is pinned, not changed), I6 (a misspelt field or a lost verdict must not pass quietly), I9; P2 (a test too loose to fail), P11.
+- §5: a new file without the optional field; a missing verdict, a dangling link, a link to a good file; seeds.
+- §7: none of the numbers move; no ratings format change (the page of 1.3b must export only the three fields).
+- Worked example: resample i of 5,000 has mean i, so the p-th percentile is 4999 * p / 100: 124.975 at 2.5 and 4874.025 at 97.5; at 2, 3, 97 and 98 it would be 99.98, 149.97, 4849.03 and 4899.02.
+
+### Done: exactly what changed (for the focused reviewer)
+
+- `src/score.py`, four places: the constant `PERCENTILES = (2.5, 97.5)`; `interval()` passes it to `np.percentile`; three lines in `read_ratings()` stop on an unknown top-level field of a version-2 file and name it; in `read_verdict()` the two `except` clauses are one, and `FileNotFoundError` means "no verdict" only if the path is not a link.
+- `tests/test_score.py`: one assert in the pass-rule test (the constant); new `test_the_ends_of_the_interval_are_the_2_5th_and_97_5th_percentiles` with the fake generator `Counted`; new `test_a_field_the_new_format_does_not_have_stops_and_is_named` (3 cases); "a link to nothing" added to the unopenable-verdict test (2 cases).
+- `docs/IMPLEMENTATION.md`: three sentences (unknown field, `PERCENTILES`, link to nothing). `docs/RESULTS.md` R7: the "Result" line, and in "Means" the false-pass sentence, plus how its figures were got at the end of that bullet. No table and no other number changed.
+- Seen failing first: with `PERCENTILES` added but not yet used and nothing else changed, `6 failed, 170 passed`: the interval test (its second half), `DID NOT RAISE` for the three fields and the two dangling links.
+- Suite, one process per test file, 3 at once: 628 passed (catalogue 169, filter 143, embeddings 31, engine 8, people 79, power 22, score 176). Lint on `src/score.py`, `tests/test_score.py`: all checks passed.
+- Mutants of the changed lines, on `tests/test_score.py`: 35, all caught. The constant at 2.0, 3.0, 97.0, 98.0, 2.4, 2.6, 97.4, 97.6 (one end at a time) fails both the pin and the new interval test; the same literals written back into `interval()`, which leaves the constant alone, fail the new interval test only.
+- R7 reproduction (scratch script, not kept; 20,000 made-up tests per cell, 30 titles, 40%): `profile` tied with `embedding` and a = 0.3, 0.45, 0.6, 0.75, 1.0 ahead of the other two passes 2.37 / 3.30 / 3.26 / 3.03 / 3.42% (noise scaled by 1.5) and 3.10 / 3.44 / 3.35 / 3.28 / 3.04% (unscaled).
+- `src/score.py` was run only through tests and scratch copies; no ratings file of the user's was opened.

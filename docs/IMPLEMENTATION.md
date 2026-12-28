@@ -22,7 +22,8 @@ data/catalogue.json             595 verified titles: profile, text, facts, names
 rate.html                       the blind rating page      data/answer_key.json   who picked what
         │
         ▼  the user rates and presses Save
-ratings.json  ──►  src/score.py ──►  the verdict
+ratings.json  ──►  src/score.py ──►  the verdict      data/verdict.json    the first verdict, final
+                        ▲ data/answer_key.json, data/catalogue.json (the ids)
 ```
 
 ## Files
@@ -34,8 +35,9 @@ ratings.json  ──►  src/score.py ──►  the verdict
 | `src/embed.py` | Turns each title's text into numbers with a local Ollama model, checks them and writes `data/embeddings.npz` | Local only |
 | `src/build_test.py` | Writes `rate.html` and `data/answer_key.json` | No |
 | `src/rate_template.html` | The rating page, before titles are filled in | No |
-| `src/score.py` | Compares methods from a saved ratings file | No |
+| `src/score.py` | Applies the pass rule to a saved ratings file and saves the first verdict | No |
 | `tests/` | pytest, offline | No |
+| `feasibility/power_simulation.py` | How often the pass rule finds a made-up advantage, with every pick known and with 40% "Don't know" (RESULTS R7). Calls `score.judge()`; not part of the pipeline | No |
 | `feasibility/text_similarity_test.py` | The first 60-title experiment (RESULTS R1). Kept as a record, not part of the pipeline | Yes |
 
 ## Catalogue
@@ -98,9 +100,26 @@ Loose inspirations are left alone on purpose, and a shared game studio makes two
 
 ## Scoring
 
-Per starting title, a method's score is the mean rating of its picks, without "Don't know". Only titles where every method has a score count. The `profile` minus rival difference is averaged over titles, with an interval from 5,000 resamples of the titles.
+`python src/score.py ratings.json` applies the pass rule of DESIGN §4. It only reads the ratings file.
 
-This does not yet follow the pass rule in DESIGN §4. PLAN step 1.2 changes it.
+**Two ratings formats.** The `version` field decides which; the values never do.
+
+| Format | Shape | Scale |
+|---|---|---|
+| Old (the page as it is today) | `{start: {pick: value}}` | 2, 1, 0 or null. 2 becomes 3. 1 ("OK") counts as not answered, because it will be asked again. The number on picks the verdict needs is printed as asked again, and the number on the titles of D-09 on its own line; those on picks no longer on the page are among the ignored ratings |
+| New (PLAN 1.3) | `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`; the last field is optional | 3, 2, 1, 0 or null (D-14) |
+
+`null` is "Don't know" and is an answer. It stops, naming what is wrong, on: any other version; an id that isn't in `data/catalogue.json`; a value the file's own scale doesn't have (also `true`, `"2"`, `2.0` and `NaN`); a top-level field of a new file other than the three above, so that a misspelt one doesn't pass for a missing one; any other shape; and an answer key in which a starting title doesn't have exactly the five methods.
+
+**Which titles count.** The picks of a title are those in `data/answer_key.json`. A title is *usable* when every one is answered and every method, `chatbot` included, has at least one that isn't "Don't know". Others are counted as half-done, not started or unusable (every pick answered, but some method has only "Don't know"). The two titles of D-09 are left out and named. Ratings of picks that are no longer on the page are ignored and counted.
+
+**Under 30 usable titles only those counts are printed**: no score, mean, difference or share, and nothing per method.
+
+**From 30.** A method's score on a title is the mean of its known picks, so a pick two methods share counts for both. Printed: each method's mean over the usable titles; `profile` minus each rival; each method's share of "Don't know" among its picks on all finished titles (usable and unusable); and `profile` minus `embedding` without the titles in `rated_before_text_model` (only the count if fewer than 30 are left, "none recorded" without the field). `chatbot` rows are marked as information and don't enter the verdict.
+
+**Intervals** (`interval()`): the middle 95% (`PERCENTILES`) of 5,000 resamples of the titles, seed 0, titles taken in id order, so the order in a file changes nothing. `side()` calls an interval above or below zero only when its end is more than 1e-9 away, so one that touches zero, or misses it by rounding error, is neither. `judge()` gives cases 2 to 4 of the rule.
+
+**The first verdict** goes to `data/verdict.json`: date, SHA-256 of the ratings file, number of usable titles, case (2, 3 or 4) and the verdict line. It is written to a temporary file and hard-linked into place, so it appears whole or not at all and never replaces a file, also when two runs coincide. Later runs print it first and mark their own numbers "NOT THE VERDICT"; they give no verdict line of their own. A file there that isn't a whole verdict, or can't be opened (a link to nothing included), stops the run with its name and is left as it is. A run killed while saving can leave `data/*.tmp`, which git ignores. A run under 30 writes nothing. The file is not git-ignored: committing it is what keeps it.
 
 ## Run it
 
@@ -109,6 +128,8 @@ Python 3.12 at `/opt/anaconda3/bin/python`, with numpy, scikit-learn and pytest.
 ```
 python -m pytest -q tests        # offline, seconds
 python src/recommend.py severance  # picks for one title; spoils the blind test for starting titles
+python src/score.py <ratings>     # the verdict; the first one is saved for good
+python feasibility/power_simulation.py  # the tables of RESULTS R7, about two minutes
 python src/catalogue.py          # network only for what the cache lacks; exits 1 and writes nothing on a problem
 python src/embed.py              # local Ollama; needed again whenever the catalogue's titles or texts change
 ```

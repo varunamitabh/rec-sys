@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import build_test, catalogue, embed, recommend, score  # noqa: E402
+import build_test, catalogue, embed, recommend  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -75,23 +75,6 @@ def test_page_is_blind_and_covers_every_pick(built):
     for s in screens:
         shown = {x["id"] for g in s["groups"] for x in g["items"]}
         assert shown == {p for by in key[s["id"]].values() for ps in by.values() for p in ps}
-
-
-KEY = {f"t{i}": {"profile": {"m": ["a", "b"]}, "text": {"m": ["c", "b"]}} for i in range(12)}
-
-
-def test_score_ignores_dont_know_and_finds_a_clear_winner():
-    s = score.per_title({"t0": {"a": 2, "b": None, "c": 0}}, KEY)
-    assert s == {"profile": {"t0": 2.0}, "text": {"t0": 0.0}}
-    assert "+1.00" in score.report({t: {"a": 2, "b": 1, "c": 0} for t in KEY}, KEY)
-    assert "better" in score.report({t: {"a": 2, "b": 1, "c": 0} for t in KEY}, KEY)
-
-
-def test_score_does_not_overclaim():
-    assert "at least" in score.report({"t0": {"a": 2, "b": 1, "c": 0}}, KEY)
-    mixed = {t: {"a": 2 * (i % 2), "b": 1, "c": 2 * ((i + 1) % 2)} for i, t in enumerate(KEY)}
-    assert "no clear difference" in score.report(mixed, KEY)
-    assert "Nothing to score" in score.report({}, KEY)
 
 
 def test_embeddings_keep_catalogue_order_and_batches(monkeypatch):

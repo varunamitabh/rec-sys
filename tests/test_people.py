@@ -124,6 +124,7 @@ def test_a_reason_without_people_needs_no_names():
      "power, epic, court; made by: Hale; performing in both: Cole, Dunn"),
     ({"inspired_by": ["QB"]}, {}, "power, epic, court; one directly inspired the other"),
     ({}, {}, "power, epic, court"),
+    ({"creator": ["Q1", "Q2"]}, {"creator": ["Q2", "Q1"]}, "power, epic, court; made by: Gray, Hale"),
 ])
 def test_the_command_line_prints_the_people(tmp_path, monkeypatch, capsys, a, b, said):
     (tmp_path / "src").mkdir()
@@ -148,6 +149,14 @@ def test_a_reason_with_no_shared_tags_has_no_stray_separator(tmp_path, monkeypat
     monkeypatch.setattr(sys, "argv", ["recommend.py", "alder"])
     runpy.run_path(str(tmp_path / "src" / "recommend.py"), run_name="__main__")
     assert f"  {'book:Birch':58} performing in both: Hale\n" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("role", ["creator", "writer", "cast"])
+def test_a_shared_person_without_a_name_stops_a_reason(role):
+    """A catalogue out of step with its names must stop: not show "Q2", and not leave the person out (I7)."""
+    rows = [title("movie", n, names={"Q1": "Hale"}, **{role: ["Q1", "Q2"]}) for n in ("Alder", "Birch")]
+    with pytest.raises(KeyError, match="Q2"):
+        recommend.Catalogue(rows).why("movie:Alder", "movie:Birch")
 
 
 # ---- what the catalogue stores ----
@@ -197,6 +206,24 @@ def test_statements_wikidata_marks_as_wrong_give_no_writer_or_performer(made):
     _, rows = build(made)
     f = facts(rows, "movie", "Harbour")
     assert (f["writer"], f["cast"], f["creator"]) == (["Q102", "Q103"], ["Q102", "Q103"], ["Q101", "Q102", "Q103"])
+
+
+@pytest.mark.parametrize("prop, fact", [
+    ("P50", "creator"), ("P57", "creator"), ("P178", "creator"), ("P170", "creator"), ("P144", "based_on"),
+    ("P8345", "franchise"), ("P1434", "universe"), ("P941", "inspired_by"), ("P179", "series"), ("P136", "genre"),
+])
+def test_only_writers_and_performers_skip_deprecated_statements(made, prop, fact):
+    """The other facts were read with every statement before people were added, and still are."""
+    people(made, "movie", "Harbour", **{prop: [("Qfilm", "deprecated")]})  # a labelled id, which genres need
+    _, rows = build(made)
+    assert facts(rows, "movie", "Harbour")[fact] == ["Qfilm"]
+
+
+def test_a_deprecated_type_statement_is_still_read(made):
+    """Only writers and performers skip them: the type check sees every statement, as before people were added."""
+    people(made, "movie", "Harbour", P31=[("Qfilm", "deprecated"), "Qanimefilm"])
+    problems, rows = build(made)
+    assert problems == [] and rows["movie:Harbour"]["kinds"] == ["film", "anime film"]
 
 
 def test_names_are_asked_only_for_people_two_titles_share_in_the_same_kind_of_work(made):

@@ -174,8 +174,8 @@ class Made:
 
     def call(self, host, **p):
         """Stands in for the only requests the made-up cache does not answer: the names of people. Label replies are
-        shaped like those in data/cache/, "mul" included. Sitelinks are shaped like those in the cached claims|sitelinks
-        replies; that a sitelinks-only request answers with nothing but type, id and sitelinks is UNVERIFIED."""
+        shaped like those in data/cache/, "mul" included. A sitelinks-only reply is shaped like the one cached there by
+        the real run of step 1.7: per entity only type, id and sitelinks."""
         got = (host, p.pop("action", None), p.pop("ids", ""), p)
         ids = got[2].split("|")
         if got[:2] == ("www.wikidata.org", "wbgetentities") and p == {"props": "sitelinks", "sitefilter": "enwiki"}:
