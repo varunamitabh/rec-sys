@@ -39,7 +39,7 @@ Nothing is running and nothing is uncommitted. The user asked for no new work in
 Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14), and people as a small capped bonus (D-15).
 
 - **Q3b Size of the people bonus.** The approach is settled; the number and its cap need a yes before 1.7 is built (ENGINEERING §2.2).
-- **Q5 GitHub.** The user gave the repo: `https://github.com/varunamitabh/rec-sys.git` (set as `origin`, **nothing pushed yet**). On 2026-12-27 it was empty and **public**. Open: make it private, or keep it public and hide the email first? See "Before the first push".
+- **Q5 GitHub.** The user gave the repo: `https://github.com/varunamitabh/rec-sys.git` (set as `origin`, **nothing pushed yet**). On 2026-12-27 it was empty and **public**. **User's yes:** once 1.4 is committed, remove the Claude co-author lines and replace the email with a GitHub no-reply address in all commits (keep a local backup, update commit ids in the docs), then push both branches to the public repo.
 
 ## Watch out for
 
