@@ -13,7 +13,7 @@ data/catalogue.json             595 verified titles: profile, text, facts, popul
         │
         ▼  src/recommend.py     the methods; each ranks one medium for one starting title
         │      ▲ data/chatbot_picks.txt   (fixed picks, not computed)
-        │      ▲ data/embeddings.npy      (from src/embed.py, local model)
+        │      ▲ data/embeddings.npz      (from src/embed.py, local model)
         ▼  src/build_test.py    pools and shuffles the picks
 rate.html                       the blind rating page      data/answer_key.json   who picked what
         │
@@ -27,7 +27,7 @@ ratings.json  ──►  src/score.py ──►  the verdict
 |---|---|---|
 | `src/catalogue.py` | Reads the profile files, checks tags, finds each page and its Wikidata entry, checks type, length and duplicates, writes `catalogue.json` | Yes, cached in `data/cache/` |
 | `src/recommend.py` | `Catalogue` holds the score tables and `rank()`, `same_story()`, `linked()`, `why()`. `systems()` lists the methods | No |
-| `src/embed.py` | Turns each title's text into numbers with a local Ollama model | Local only |
+| `src/embed.py` | Turns each title's text into numbers with a local Ollama model, checks them and writes `data/embeddings.npz` | Local only |
 | `src/build_test.py` | Writes `rate.html` and `data/answer_key.json` | No |
 | `src/rate_template.html` | The rating page, before titles are filled in | No |
 | `src/score.py` | Compares methods from a saved ratings file | No |
@@ -51,8 +51,16 @@ ratings.json  ──►  src/score.py ──►  the verdict
 - **`profile`:** each part (themes, tones, worlds, shapes) becomes a vector. Earlier themes weigh more (1, 0.85, 0.7, 0.55, 0.4) and rare tags weigh more. Parts are compared by cosine and added up with `WEIGHTS`; `LINK_BONUS` (0.08) is added for a shared creator or a direct "inspired by".
 - **`text`:** TF-IDF on `story`, cosine.
 - **`genre`:** number of shared genre words, at most 2, then fame.
-- **`embedding`:** cosine between the vectors in `data/embeddings.npy`. Included only if that file exists.
+- **`embedding`:** cosine between the vectors in `data/embeddings.npz` (see below).
 - **`chatbot`:** read from `data/chatbot_picks.txt`. `§` in that file stands for a `;` inside a title.
+
+`systems()` always lists all five. None is left out because an input is missing: the run stops instead (I5).
+
+**The vectors file.** `src/embed.py` sends `clustering: <title>. <first 4,000 characters of story>` for each title to `nomic-embed-text` in Ollama (D-10), 16 at a time. `data/embeddings.npz` is a numpy archive read without pickle: `vectors` (32-bit floats, one row per title, in catalogue order), `ids`, and `fingerprint` (SHA-256 of the model name and every input text).
+
+- `embed.py` writes nothing, and exits non-zero, if a batch comes back with the wrong number of vectors, the lengths differ, a vector is zero or not finite, or Ollama can't be reached or returns an error.
+- `Catalogue.embedding` refuses a file that is missing or unreadable, has other ids or another order, was made from other texts or another model, or holds unusable vectors. The message says how to make it.
+- So any change to a title's name or the first 4,000 characters of its story means running `embed.py` again. `tests/test_embeddings.py` fails until the committed file matches the committed catalogue.
 
 **Shared filter, in `rank()`:** skips the starting title, other media, anything that is the same story as the start, and anything that is the same story as a pick already made.
 
@@ -76,6 +84,7 @@ Python 3.12 at `/opt/anaconda3/bin/python`, with numpy, scikit-learn and pytest.
 python -m pytest -q tests        # offline, seconds
 python src/recommend.py severance  # picks for one title; spoils the blind test for starting titles
 python src/catalogue.py          # network; only what the cache lacks
+python src/embed.py              # local Ollama; needed again whenever the catalogue's titles or texts change
 ```
 
 Don't run `src/build_test.py` in the main checkout while the user is rating (I2).

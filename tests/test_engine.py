@@ -1,11 +1,12 @@
 import json, re, sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import build_test, catalogue, recommend, score  # noqa: E402
+import build_test, catalogue, embed, recommend, score  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -14,8 +15,13 @@ def cat():
 
 
 @pytest.fixture(scope="module")
-def built(cat):
-    return build_test.build(cat)
+def built(tmp_path_factory):
+    """The whole pool, with made-up vectors standing in for data/embeddings.npz (test_embeddings.py checks that file)."""
+    cat = recommend.Catalogue.load()  # its own copy, so the made-up vectors don't stay cached on `cat`
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(recommend, "EMBEDDINGS", tmp_path_factory.mktemp("vectors") / "embeddings.npz")
+        embed.save(cat.rows, np.random.default_rng(0).standard_normal((len(cat.rows), 8), dtype=np.float32))
+        return build_test.build(cat)
 
 
 def test_profiles_use_only_the_fixed_vocabulary():
@@ -34,6 +40,7 @@ def test_every_title_is_one_real_distinct_item(cat):
 
 def test_every_system_gives_two_valid_picks(cat, built):
     for start, by_system in built[1].items():
+        assert list(by_system) == ["profile", "text", "genre", "chatbot", "embedding"]
         for name, by_medium in by_system.items():
             assert len(by_medium) == 3
             for m, picks in by_medium.items():
@@ -88,7 +95,6 @@ def test_score_does_not_overclaim():
 
 
 def test_embeddings_keep_catalogue_order_and_batches(monkeypatch):
-    import embed
     monkeypatch.setattr(embed, "ask", lambda texts: [[float(len(t))] for t in texts])
     rows = [{"title": "x" * i, "story": ""} for i in range(1, 40)]
     got = embed.embed(rows)

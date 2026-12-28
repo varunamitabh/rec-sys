@@ -1,5 +1,5 @@
 """The recommenders under test. Each returns ranked catalogue ids for one starting title and one medium."""
-import json, re
+import hashlib, json, re, zipfile
 from functools import cached_property
 from pathlib import Path
 
@@ -12,6 +12,29 @@ MEDIA = ["movie", "tv", "book", "game"]
 WEIGHTS = {"themes": 0.45, "tones": 0.20, "worlds": 0.15, "shapes": 0.12, "scale": 0.08}
 ORDER = [1.0, 0.85, 0.7, 0.55, 0.4]  # the first theme listed matters most
 LINK_BONUS = 0.08  # same creator, or one directly inspired the other
+MODEL = "nomic-embed-text"  # D-10
+EMBEDDINGS = DATA / "embeddings.npz"
+REMAKE = f"Make it with `python src/embed.py` (needs Ollama running and `ollama pull {MODEL}`)."
+
+
+def embedding_texts(rows):
+    """What the text model reads for each title (D-10)."""
+    return [f"clustering: {r['title']}. {r['story'][:4000]}" for r in rows]
+
+
+def fingerprint(rows):
+    """Changes when the model or anything it read changes, so old vectors are not used for new text."""
+    return hashlib.sha256(json.dumps([MODEL, embedding_texts(rows)]).encode()).hexdigest()
+
+
+def check_vectors(E, names):
+    """One usable vector per title, or stop: a NaN or zero vector would rank titles arbitrarily without a word."""
+    if E.ndim != 2 or len(E) != len(names):
+        raise ValueError(f"expected {len(names)} vectors of one length, got an array of shape {E.shape}")
+    size = np.linalg.norm(E, axis=1)
+    bad = [names[i] for i in np.flatnonzero(~(np.isfinite(size) & (size > 0)))]
+    if bad:
+        raise ValueError(f"{len(bad)} vectors are zero or not finite, the first for {bad[0]!r}")
 
 
 class Catalogue:
@@ -86,9 +109,18 @@ class Catalogue:
 
     @cached_property
     def embedding(self):
-        E = np.load(DATA / "embeddings.npy")
-        if len(E) != len(self.rows):
-            raise ValueError("data/embeddings.npy does not match the catalogue; rebuild it with src/embed.py")
+        try:
+            with np.load(EMBEDDINGS) as f:
+                E, ids, made_from = f["vectors"], f["ids"].tolist(), str(f["fingerprint"])
+            if ids != self.ids:
+                k = next((k for k, (a, b) in enumerate(zip(ids, self.ids, strict=False)) if a != b), min(len(ids), len(self.ids)))
+                raise ValueError(f"titles or their order differ: the file has {len(ids)} ids, the catalogue {len(self.ids)}; "
+                                 f"first difference at position {k}: {ids[k:k + 1]} against {self.ids[k:k + 1]}")
+            if made_from != fingerprint(self.rows):
+                raise ValueError("the titles' texts or the model changed since the vectors were made")
+            check_vectors(E, self.ids)
+        except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile) as e:
+            raise ValueError(f"{EMBEDDINGS} can't be used: {e}. {REMAKE}") from e
         E = E / np.linalg.norm(E, axis=1, keepdims=True)
         return E @ E.T
 
@@ -119,18 +151,16 @@ def chatbot_picks(cat):
         if line.startswith("#"):
             continue
         start, *cols = line.split("|")
-        out[start] = {m: [f"{m}:{t.replace('§', ';')}" for t in c.split(";")] for m, c in zip(MEDIA, cols) if c}
+        out[start] = {m: [f"{m}:{t.replace('§', ';')}" for t in c.split(";")] for m, c in zip(MEDIA, cols, strict=False) if c}
     return out
 
 
 def systems(cat):
-    """name -> function(start, medium) -> two ids"""
+    """name -> function(start, medium) -> two ids. Always all five: a missing input stops the run (I5)."""
     chat = chatbot_picks(cat)
-    out = {"profile": lambda s, m: cat.rank("profile", s, m), "text": lambda s, m: cat.rank("text", s, m),
-           "genre": lambda s, m: cat.rank("genre", s, m), "chatbot": lambda s, m: chat[s][m]}
-    if (DATA / "embeddings.npy").exists():
-        out["embedding"] = lambda s, m: cat.rank("embedding", s, m)
-    return out
+    return {"profile": lambda s, m: cat.rank("profile", s, m), "text": lambda s, m: cat.rank("text", s, m),
+            "genre": lambda s, m: cat.rank("genre", s, m), "chatbot": lambda s, m: chat[s][m],
+            "embedding": lambda s, m: cat.rank("embedding", s, m)}
 
 
 if __name__ == "__main__":

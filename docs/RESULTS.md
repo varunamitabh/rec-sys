@@ -52,3 +52,9 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
 | 48 | 0% | 80% | 99% | 100% |
 
 - **Means:** false passes are rare. Below about 30 titles, "inconclusive" is the likely answer even if theme matching is better. Led to the minimum in D-08.
+
+---
+
+## Changes to what the numbers mean
+
+- `!! CHANGES RESULTS` (2026-12-27, T1/1.1): the text-model method is now always one of five methods, so a newly built rating page holds its picks too. The picks of the other four are unchanged (all 600 lists compared with the baseline's answer key). R3 covers the first four only. No score existed before this change.
