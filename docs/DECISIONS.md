@@ -106,3 +106,19 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Alternatives:** a fixed number of titles (the user may not know enough of them); trust (easy to fool ourselves).
 - **Why:** scoring, rating a little more and scoring again until it passes would make a pass meaningless.
 - **Where:** `src/score.py` (PLAN 1.2), `data/verdict.json`.
+
+**D-14 — A finer rating scale** (2026-12-27, user asked for it; **wording and conversion still open**)
+
+- **Decision:** replace Great / OK / Bad with something like Great / Good / Similar / Bad, plus Don't know.
+- **Why:** in the user's words, the three ratings "don't purely justify the similarity between titles". "OK" mixed two different things: a decent recommendation, and a mere resemblance.
+- **Alternatives:** keep three levels; two separate questions per pick, similarity and recommendation (doubles the work).
+- **Affects:** what a rating means, the page, the scorer, the 14 titles already rated, and the simulation behind D-08. Done before any score was computed.
+- **Where:** PLAN 1.8 (proposal), then 1.2 and 1.3.
+
+**D-15 — Shared people count towards a match** (2026-12-27, user asked for it; **method still open**)
+
+- **Decision:** similarity may also come from shared actors and directors, beside themes.
+- **Alternatives:** add it to `profile` as a small bonus before the freeze (proposed); test it as a sixth method (shows whether it helps by itself, but means more picks to rate); leave it for after Phase 0.
+- **Why now or later matters:** once the page is frozen, changing `profile` needs new starting titles (I3).
+- **Limits:** books have no cast and most games list none, so it mainly helps between films and shows.
+- **Where:** PLAN 1.7 (proposal).

@@ -19,11 +19,11 @@ Every step's checkpoint includes the full suite and the §11.6 lint, run from th
 
 ## T1: Make the blind test trustworthy — approved 2026-12-27 (user's answers: add the text model, pass rule, keep ratings)
 
-Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.2, 1.3, 1.6.
+Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4, 1.5, 1.7, 1.2, 1.3, 1.6. **1.7 and the new scale in 1.8 need their open questions answered first** (PROGRESS, "Questions for the user").
 
 **Rule for 1.1, 1.2 and 1.3:** the picks of `profile`, `text`, `genre` and `chatbot` don't change, and the step proves it. Steps 1.4 and 1.5 do change picks, with the user's yes of 2026-12-27 (D-12). They are designed from the text and the facts **without looking at how the picks change**: nobody inspects picks to choose between two fixes.
 
-- [ ] **1.1 The text model is a method like any other.**
+- [R] **1.1 The text model is a method like any other.** Reviewer PASS and real check passed 2026-12-27, `8cebefd` on the task branch.
   - *Goal:* the five methods are an explicit list. A missing or mismatched `data/embeddings.npz` stops the run with a message that says how to make it.
   - *Why:* today the method silently disappears if its file is missing (P4), so a verdict could be given against fewer rivals than the pass rule names.
   - *Approach:* `systems()` always returns all five. `embed.py` checks that it got one vector per title, all the same length, finite and not zero. It stores, beside the vectors, the title ids and a fingerprint of the text they were made from, and `Catalogue.embedding` refuses vectors whose ids, order or texts differ from the catalogue. Input text is as in D-10.
@@ -35,7 +35,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
 - [ ] **1.2 The scorer applies the pass rule, and only the pass rule.**
   - *Goal:* `src/score.py` implements DESIGN §4 exactly, with D-08, D-09 and D-11.
   - *Why:* today it shows scores from the first title, gives a verdict from 10, counts half-finished titles, and doesn't mention "Don't know".
-  - *Approach:* a title is usable when every pick on it has an answer and every method has at least one known pick. Under 30 usable: print how many are done, half-done, left out and unusable, and no scores. From 30: write the verdict to `data/verdict.json` with the date and the ratings file's fingerprint, unless one is already there. **The first verdict is final** (D-13): later runs show it first and label their own numbers "not the verdict". Print the mean per method with its interval, `profile` minus each rival with its interval, "Don't know" share per method, the left-out titles by name, and one verdict line for one of the four cases. The `chatbot` row is marked as information. Also print the `embedding` comparison without the titles that were already rated when it was added (from the ratings file; "none recorded" if absent), and only its count when fewer than 30 titles are left. An interval counts as above zero only beyond rounding error. Keep the simulation behind the minimum as `feasibility/power_simulation.py` (from the orchestrator's scratch copy).
+  - *Approach:* a title is usable when every pick on it has an answer and every method has at least one known pick. Under 30 usable: print how many are done, half-done, left out and unusable, and no scores. From 30: write the verdict to `data/verdict.json` with the date and the ratings file's fingerprint, unless one is already there. **The first verdict is final** (D-13): later runs show it first and label their own numbers "not the verdict". Print the mean per method with its interval, `profile` minus each rival with its interval, "Don't know" share per method, the left-out titles by name, and one verdict line for one of the four cases. The `chatbot` row is marked as information. Also print the `embedding` comparison without the titles that were already rated when it was added (from the ratings file; "none recorded" if absent), and only its count when fewer than 30 titles are left. An interval counts as above zero only beyond rounding error. Keep the simulation behind the minimum as `feasibility/power_simulation.py` (the original is in `dev/power_simulation.py`; move it and add what it assumes).
   - *Files:* `src/score.py`, tests, IMPLEMENTATION, RESULTS.
   - *Ratings file:* accepts both formats: the old one, `{start: {pick: value}}`, and the new one from 1.3, `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`.
   - *Edge cases:* 29 and 30 usable titles; an interval that ends exactly at zero (not a pass); all differences equal; ratings for picks no longer on the page (ignored, counted); an unknown title id or a value outside 0, 1, 2 and null (stops, naming it).
@@ -70,6 +70,21 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Tests:* the ones the audit's surviving mutants call for: one title per franchise, the name rule both ways, `linked()` both ways, items on the page in an order that doesn't depend on the method, and the frozen weights.
   - *Files:* `src/recommend.py`, `data/same_story.json`, tests, IMPLEMENTATION, RESULTS.
   - *Results:* `!! CHANGES RESULTS`.
+
+- [ ] **1.7 People as a signal: cast, directors, writers.** (requested by the user 2026-12-27, D-15; details **proposed, not approved**)
+  - *Goal:* two titles that share people can score higher, and the reason names them.
+  - *Must come before 1.6.* After the freeze, a change to `profile` needs new starting titles (I3).
+  - *What exists today:* a shared director, author or studio already adds 0.08. Actors aren't used.
+  - *Data:* Wikidata, CC0, already in the local cache: cast for 154 of 165 films and 121 of 139 shows, voice actors for 41 of 135 games. Books only have authors. So actors mostly help between films and shows. Names for the reasons still have to be fetched (orchestrator, one batched run).
+  - *Proposed approach:* one small bonus for shared people, capped so it can lift a thematic match but never replace one. Set before looking at any pick.
+  - *Edge cases:* long TV cast lists with guest actors link almost everything; prolific voice actors do the same for games and anime; a person who both acts and directs.
+  - *Files:* `src/catalogue.py`, `src/recommend.py`, tests, IMPLEMENTATION, RESULTS. *Results:* `!! CHANGES RESULTS`.
+
+- [ ] **1.8 A finer rating scale.** (requested by the user 2026-12-27, D-14; wording and conversion **proposed, not approved**). Built as part of 1.2 and 1.3, not as a separate build.
+  - *Proposed scale:* **Great** (3), would recommend it at once; **Good** (2), clearly shares something that matters; **Similar** (1), some overlap, wouldn't recommend it for that; **Bad** (0), not a match; **Don't know**.
+  - *Proposed conversion of the 273 saved answers:* Great, Bad and Don't know carry over and can be changed. The 76 "OK" answers are asked again, because OK could mean Good or Similar. The old file is never changed (I2).
+  - *Also proposed:* a one-line description under each pick, the same kind for every pick, so that titles the user hasn't seen can still be judged. 40% of the answers so far are "Don't know" (books 60%, games 57%).
+  - *Follows from it:* redo the simulation behind the 30-title minimum for a 0–3 scale, and update DESIGN §4 (D-08) with the user's yes. The form of the pass rule stays.
 
 - [ ] **1.6 Rebuild once, and freeze.** (orchestrator, Tier R)
   - Run `catalogue.py` and `embed.py` for real, then `build_test.py`, in the worktree. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.

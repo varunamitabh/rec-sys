@@ -158,7 +158,7 @@ After each step and before its commit, the `reviewer` agent audits the diff ([..
 
 The agent files pin the exact model id. Don't pass a `model` when starting `feature-builder` or `reviewer`: it would override the pin.
 
-**If the app says an agent type isn't found** (it happened on 2026-12-27, in the session that created the files), start a `general-purpose` agent with `model: sonnet` and `effort: high`, and make its first instruction to read the agent file and follow it as its own. The tool limits are then a promise and not enforced, so check `git status` in both checkouts afterwards. A fresh session started in this folder should find the agents by name.
+**If the app says an agent type isn't found** (it happened on 2026-12-27, in the session that created the files), start a `general-purpose` agent with `model: sonnet` and `effort: high`, and make its first instruction to read the agent file and follow it as its own. The tool limits are then a promise and not enforced, so check `git status` in both checkouts afterwards. Later the same day the app listed both agents by name, so try the names first.
 
 ### 11.2 Layout
 

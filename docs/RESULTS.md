@@ -66,3 +66,10 @@ Newest last. Each entry says what was run, what it showed, and what it does **no
   - **15 of 18 deliberately broken versions passed the tests**, so the tests were weak.
 - **Means:** nothing measured so far is a result about quality. R3 describes the old picks and is replaced after PLAN 1.6.
 - **What followed:** D-12, D-13, PLAN 1.4 to 1.6.
+
+## R6 — 2026-12-27 — First ratings received (counts only, not scored)
+
+- **Input:** the user's file, kept as `ratings-2026-12-27.json` in the repo folder. It is git-ignored and must not be edited. Made with the old page, before D-12 and D-14.
+- **Counts:** 14 starting titles, 273 answers: 37 Great, 76 OK, 52 Bad, 108 Don't know (40%). Don't know by medium: books 60%, games 57%, TV 25%, films 13%.
+- **Under today's rule,** 11 of the 14 would be usable: one isn't finished, one is left out by D-09, and one has a method with no known pick. At that rate, 30 usable titles means rating about 38 of the 50.
+- **No method was scored,** and none may be until the rule's conditions are met (I1, I3). The session of 2026-12-27 has seen these answers. They must not influence any fix.
