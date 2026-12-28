@@ -1,4 +1,4 @@
-"""Verify every title against Wikipedia + Wikidata and store text, facts and popularity.
+"""Verify every title against Wikipedia + Wikidata and store text, facts, the names of shared people and popularity.
 
 Batched (50 titles per request) so it is quick and polite. Output: data/catalogue.json, written only when every
 title passes; otherwise the script exits non-zero and the old file stays.
@@ -10,7 +10,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 MEDIA = ["tv", "movie", "book", "game"]
 UA = {"User-Agent": "cross-media-recommender-research/0.1"}
 FACTS = {"P136": "genre", "P144": "based_on", "P8345": "franchise", "P1434": "universe",
-         "P941": "inspired_by", "P179": "series", "P50": "creator", "P57": "creator", "P178": "creator", "P170": "creator"}
+         "P941": "inspired_by", "P179": "series", "P50": "creator", "P57": "creator", "P178": "creator", "P170": "creator",
+         "P58": "writer"}
+CAST_LISTED = 10  # performers per title, P161 then P725 (D-15): whole casts, with their guests, link almost everything
 # One of a page's Wikidata "instance of" labels must match this for its medium...
 KIND = {"tv": r"\btelevision (series|program)|\bminiseries\b|\b(web|limited-run|anime|animated|star trek) series\b",
         "movie": r"\b(film|movie)\b",
@@ -146,9 +148,52 @@ def resolve(t, names):
     return t
 
 
-def claim_ids(e, p):
+def claim_ids(e, p, current=False):
+    """`current` leaves out statements Wikidata keeps but marks as wrong (rank "deprecated")."""
     return [c["mainsnak"]["datavalue"]["value"]["id"] for c in e.get("claims", {}).get(p, [])
-            if isinstance(c["mainsnak"].get("datavalue", {}).get("value"), dict) and "id" in c["mainsnak"]["datavalue"]["value"]]
+            if isinstance(c["mainsnak"].get("datavalue", {}).get("value"), dict) and "id" in c["mainsnak"]["datavalue"]["value"]
+            and not (current and c.get("rank") == "deprecated")]
+
+
+def credits(facts):
+    """(who made it, who performs in it). Only the same kind of credit is ever compared between two titles."""
+    return {*facts.get("creator", []), *facts.get("writer", [])}, set(facts.get("cast", []))
+
+
+def shared_people(rows):
+    """id -> the titles that credit them, for those with the same kind of credit on two or more: nobody else can
+    appear in a reason, so nobody else needs a name."""
+    out = {}
+    for kind in (0, 1):
+        on = {}
+        for r in rows:
+            for q in credits(r["facts"])[kind]:
+                on.setdefault(q, []).append(r["id"])
+        for q, titles in on.items():
+            if len(titles) > 1:
+                out.setdefault(q, set()).update(titles)
+    return out
+
+
+def people_names(ids):
+    """id -> the English label, else the "mul" (all languages) one, where Wikidata keeps many personal names, else the
+    title of the English Wikipedia article about them, without a closing bracket such as "(actor)". An id with none of
+    these is left out. `ids` must be sorted: they are part of the cache key."""
+    def items(some, **p):
+        for c in chunks(some, 50):
+            got = call("www.wikidata.org", action="wbgetentities", ids="|".join(c), **p)["entities"]
+            yield from ((q, got.get(q, {})) for q in c)
+
+    out = {}
+    for q, e in items(ids, props="labels", languages="en|mul"):
+        labels = e.get("labels", {})
+        if name := (labels.get("en") or labels.get("mul") or {}).get("value"):
+            out[q] = name
+    for q, e in items([q for q in ids if q not in out], props="sitelinks", sitefilter="enwiki"):
+        article = e.get("sitelinks", {}).get("enwiki", {}).get("title", "")
+        if name := re.sub(r" \([^()]*\)$", "", article):
+            out[q] = name
+    return out
 
 
 def load_fixes(ids):
@@ -224,7 +269,9 @@ def main():
                  title=re.sub(r"\s*\((?:[^()]*(?:series|film|novel|book|game|story|miniseries)[^()]*)\)$", "", r["wiki"]), facts={})
         for p, n in FACTS.items():
             episode_directors = p == "P57" and r["medium"] == "tv"  # they didn't create the show
-            r["facts"].setdefault(n, []).extend([] if episode_directors else claim_ids(e, p))
+            r["facts"].setdefault(n, []).extend([] if episode_directors else claim_ids(e, p, current=n == "writer"))
+        cast = [i for p in ("P161", "P725") for i in claim_ids(e, p, current=True)]
+        r["facts"]["cast"] = list(dict.fromkeys(cast))[:CAST_LISTED]
         r["genres"] = [labels[i] for i in r["facts"]["genre"]]
         if not q or disamb or not raw: problems.append((r["id"], f"no usable page -> {page}"))
         elif wrong := type_problem(r["medium"], kinds, exceptions.get(r["id"], {}).get("allow", [])):
@@ -234,6 +281,12 @@ def main():
     for r in rows:
         if r["qid"] in seen: problems.append((r["id"], f"duplicate of {seen[r['qid']]}"))
         seen[r["qid"]] = r["id"]
+    shared = shared_people(rows)
+    named = people_names(sorted(shared))
+    problems += [(q, "no en or mul label and no English Wikipedia article for this person or studio, "
+                     f"shared by {sorted(shared[q])}") for q in sorted(shared) if q not in named]
+    for r in rows:
+        r["names"] = {q: named[q] for q in sorted(set.union(*credits(r["facts"]))) if q in named}
     if not problems:
         save(rows)
     print({m: sum(r["medium"] == m for r in rows) for m in MEDIA}, "total", len(rows), "| problems", len(problems))

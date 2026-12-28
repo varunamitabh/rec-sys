@@ -340,6 +340,7 @@ def test_the_weights_are_frozen():
     assert recommend.WEIGHTS == {"themes": 0.45, "tones": 0.20, "worlds": 0.15, "shapes": 0.12, "scale": 0.08}
     assert recommend.ORDER == [1.0, 0.85, 0.7, 0.55, 0.4]
     assert recommend.LINK_BONUS == 0.08
+    assert (recommend.CAST_BONUS, recommend.CAST_CAP, recommend.PEOPLE_CAP) == (0.02, 0.04, 0.10)  # D-15
 
 
 def tagged(medium, name, themes, tone, world, shape, scale, **facts):

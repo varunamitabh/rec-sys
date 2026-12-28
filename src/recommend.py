@@ -6,12 +6,17 @@ from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from catalogue import credits
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 MEDIA = ["movie", "tv", "book", "game"]
 # How much each part of a theme profile counts. Set before looking at any output; not tuned.
 WEIGHTS = {"themes": 0.45, "tones": 0.20, "worlds": 0.15, "shapes": 0.12, "scale": 0.08}
 ORDER = [1.0, 0.85, 0.7, 0.55, 0.4]  # the first theme listed matters most
-LINK_BONUS = 0.08  # same creator, or one directly inspired the other
+# Shared people (D-15): small, so that they can lift a thematic match but never replace one.
+LINK_BONUS = 0.08  # once, for a shared maker or when one title directly inspired the other
+CAST_BONUS, CAST_CAP = 0.02, 0.04  # for each shared performer, and at most
+PEOPLE_CAP = 0.10  # makers and performers together
 MODEL = "nomic-embed-text"  # D-10
 EMBEDDINGS = DATA / "embeddings.npz"
 # Wikidata files these under "series", but each is a list of unrelated films.
@@ -104,10 +109,23 @@ class Catalogue:
             return True
         return n[0] == n[1]
 
-    def linked(self, a, b):
+    def shared(self, a, b):
+        """(makers, performers) both titles have. A shared maker isn't counted again as a performer."""
+        (made_a, cast_a), (made_b, cast_b) = credits(self.rows[a]["facts"]), credits(self.rows[b]["facts"])
+        makers = made_a & made_b
+        return makers, (cast_a & cast_b) - makers
+
+    def inspired(self, a, b):
         x, y = self.rows[a]["facts"], self.rows[b]["facts"]
-        direct = self.rows[b]["qid"] in x.get("inspired_by", []) or self.rows[a]["qid"] in y.get("inspired_by", [])
-        return direct or bool(set(x.get("creator", [])) & set(y.get("creator", [])))
+        return self.rows[b]["qid"] in x.get("inspired_by", []) or self.rows[a]["qid"] in y.get("inspired_by", [])
+
+    def linked(self, a, b):
+        """A shared maker, or one directly inspired the other."""
+        return self.inspired(a, b) or bool(self.shared(a, b)[0])
+
+    def bonus(self, a, b):
+        cast = min(CAST_BONUS * len(self.shared(a, b)[1]), CAST_CAP)
+        return min(LINK_BONUS * self.linked(a, b) + cast, PEOPLE_CAP)
 
     # ---- scores ----
     @cached_property
@@ -131,8 +149,8 @@ class Catalogue:
         S = sum(w * self.profile_parts[p] for p, w in WEIGHTS.items())
         for a in range(len(self.rows)):
             for b in range(a):
-                if self.linked(a, b):
-                    S[a, b] += LINK_BONUS; S[b, a] += LINK_BONUS
+                extra = self.bonus(a, b)
+                S[a, b] += extra; S[b, a] += extra
         return S
 
     @cached_property
@@ -179,10 +197,13 @@ class Catalogue:
         return [self.ids[p] for p in picks]
 
     def why(self, a, b):
-        """Reason built only from tags and links both titles really have."""
+        """Reason built only from tags, people and links both titles really have."""
         x, y = self.rows[self.ix[a]]["profile"], self.rows[self.ix[b]]["profile"]
         got = {p: [t for t in x[p] if t in y[p]] for p in ["themes", "tones", "worlds", "shapes"]}
-        got["linked"] = self.linked(self.ix[a], self.ix[b])
+        i, j = self.ix[a], self.ix[b]
+        got["inspired"] = self.inspired(i, j)
+        for role, ids in zip(("makers", "cast"), self.shared(i, j), strict=True):
+            got[role] = sorted(self.rows[i]["names"][q] for q in ids)
         return got
 
 
@@ -215,4 +236,8 @@ if __name__ == "__main__":
     for m in MEDIA:
         for p in cat.rank("profile", hits[0], m, 3):
             w = cat.why(hits[0], p)
-            print(f"  {p:58} {', '.join(w['themes'] + w['tones'] + w['worlds'])}")
+            said = [", ".join(w["themes"] + w["tones"] + w["worlds"]),
+                    "one directly inspired the other" if w["inspired"] else "",
+                    "made by: " + ", ".join(w["makers"]) if w["makers"] else "",
+                    "performing in both: " + ", ".join(w["cast"]) if w["cast"] else ""]
+            print(f"  {p:58} {'; '.join(filter(None, said))}")

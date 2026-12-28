@@ -529,3 +529,72 @@ Seen failing (the new tests pass on the current code, so against mutants in a sc
 - **Sequels.** Checked by running the name rule alone (facts removed, every item different) on all 595 titles: 35 pairs, of which the numbered sequels are the two named above. Titles only; no method run.
 
 `/opt/anaconda3/bin/python -m pytest -q tests` -> 353 passed (replaces the 322 above: 4 new cases, 28 more name-rule cases, 1 dropped). Lint §11.6 on the changed Python: all checks passed. `list_pairs.py`: 126 joined pairs. `data/catalogue.json` (`270a28607c11`) and `data/embeddings.npz` (`bef8bb92c5fc`) unchanged.
+
+## T1/1.7 — People as a signal (base 8b4914e)
+
+### Micro-plan
+
+- `src/catalogue.py`: `FACTS` gains `P58: writer` (every medium). New fact `cast`: the first `CAST_LISTED` = 10 different people of P161 then P725, in Wikidata's order. `credits(facts)` -> (makers, performers), the one place that says who is which. `shared_people(rows)`: everyone with the same kind of credit on two or more titles. `people_names(ids)`: one new request, `props=labels, languages=en|mul`, 50 at a time, read from `call()`'s reply. A shared person with neither label goes into `problems`. Names are stored per row (`names: {id: name}`) in `catalogue.json`, so they are swapped in with the facts or not at all. Existing requests are untouched.
+- `src/recommend.py`: `shared()`, `inspired()`, `linked()` (now from those two), `bonus()`; `profile` adds `bonus`; `why()` returns `inspired`, `makers`, `cast` in place of `linked`; the command line prints them. `LINK_BONUS` stays 0.08; new `CAST_BONUS` 0.02, `CAST_CAP` 0.04, `PEOPLE_CAP` 0.10 (PLAN 1.7, approved).
+- Decision inside the step: `deprecated` statements (Wikidata's mark for "wrong") are skipped for writers and cast, so no reason rests on one (I7). The cache has 7 such P58 and 4 such P161 claims on catalogue items. `creator` is read as before.
+- Invariants: I3 (`WEIGHTS`, `ORDER`, `LINK_BONUS`, other methods unchanged), I5, I6 (a missing name is reported), I7, I8. Patterns: P11, P12, P13 (batched, cached).
+- §5: empty cast, one title, non-Latin names (json, `ensure_ascii=False`), order of sets, partly filled cache, missing label.
+- §7: `!! CHANGES RESULTS`: `profile` changes.
+- Worked example: two titles share a director and three of their listed performers. 0.08 + min(3 x 0.02, 0.04) = 0.12, capped at 0.10. If the director also acts in both and one other performer is shared: 0.08 + 0.02 = 0.10; with no other performer: 0.08.
+
+### Seen failing first (old `src/`, new tests: 40 failed, 362 passed)
+
+- bonus: `assert 0.0 == 0.08 ± 1.0e-12` (writers), `assert 0.0 == 0.02` (a performer), `assert 0.08000000000000007 == 0.1` (maker and performers);
+- reasons: `KeyError: 'inspired'`; command line: the line with "made by: Hale; performing in both: Cole, Dunn" not in the output;
+- catalogue: `KeyError: 'cast'`, `KeyError: 'writer'`, `KeyError: 'names'`, `assert [] == [['Qactor', 'Qscribe', 'Qstudio']]`, `assert [] == ['Q102']` (missing name).
+
+One fault was mine, in the test: it checked symmetry by swapping the facts, which also swapped which title had which Wikidata id. It now reverses the row order.
+
+### Done
+
+- Files: `src/catalogue.py`, `src/recommend.py`, `tests/test_people.py` (new), `tests/test_catalogue.py` (the made-up folder now answers the names request), `tests/test_filter.py` (the three new constants pinned), `dev/t1-blind-test/count_people.py` (new), `docs/IMPLEMENTATION.md`, `docs/RESULTS.md`.
+- `/opt/anaconda3/bin/python -m pytest -q tests` -> one test fails, expected until the real run: `test_the_committed_catalogue_has_the_people_and_a_name_for_everyone_a_reason_can_name` (the committed `catalogue.json` has no `writer`, `cast` or `names`). Every other test passes.
+- Lint §11.6 on the changed Python: all checks passed.
+- **Offline dry run** (scratch clone of `src/`, `data/` and the cache; `urlopen` blocked; stand-in names "N <id>"; `catalogue.main()`): 0 problems; ids, titles and stories equal to the committed file, and so is every other field except `writer`, `cast` and `names`; 570 ids in 12 name requests; no other request was needed. On that file the whole suite passed (403 tests), `profile` took 0.9 s, and `count_people.py` gave: pairs 176589, share a maker 269, inspired with no shared maker 5, share a performer 628, performer cap 38, total cap 38, over it before capping 8, any bonus 864, titles with a cast list 349. This is facts only; no method was ranked. It is not the real run: the names were made up.
+- The names are stored in the rows of `catalogue.json`, not in a second file: one swap keeps facts and names in step.
+- `data/`, `rate.html` and the existing requests are untouched.
+- **Mutants** (four scratch copies, whole suite without the committed-catalogue test): 80 of 80 caught. Frozen and new constants one step either way; cast limit 9 and 11, the two lists swapped or one dropped, duplicates using places, cast re-ordered or uncapped; deprecated kept, preferred dropped, `creator` filtered; writers dropped or filed as creators; TV writers excluded; shared-people threshold 0 and 2, kinds merged or one dropped; names: en and mul swapped or either dropped, a Q-number fallback, batches of 49 and 51, unsorted ids, problem not reported, names stored on the wrong rows or unsorted; intersections made unions, cross-role counted, a shared maker counted again, inspiration one way; each cap removed; the bonus on one side or the diagonal only; `why()` roles swapped, unsorted or unshared names; each part of the command line.
+- The pair counts above were recomputed in whole hundredths from the raw facts, without `shared()` or `bonus()`: the same seven numbers.
+
+### For the orchestrator
+
+- Confirmed by the orchestrator: `deprecated` writer and cast statements are skipped; `creator` is read as before, so one deprecated P170 claim in the cache still counts there. DESIGN §3 and §6 and PLAN 1.7 are updated by the orchestrator.
+- Until `catalogue.py` has written the new file, `python src/recommend.py` would use no writers or cast, and stops with a `KeyError` on `names` for a pick that shares a maker.
+
+```
+REAL CHECK T1/1.7
+PURPOSE: the sitelinks request against the real Wikidata; the rebuilt catalogue; the counts.
+COMMAND: cd "/Users/amitabh/rec-sys/.worktrees/t1-blind-test"
+  /opt/anaconda3/bin/python src/catalogue.py                 # network: one sitelinks request; the 12 name replies are cached
+  /opt/anaconda3/bin/python -c "import json, subprocess; old = json.loads(subprocess.check_output(['git', 'show', '8b4914e:data/catalogue.json'])); new = json.load(open('data/catalogue.json')); key = lambda rows: [(r['id'], r['title'], r['story']) for r in rows]; rest = lambda rows: [({k: v for k, v in r.items() if k not in ('names', 'facts')}, {k: v for k, v in r['facts'].items() if k not in ('writer', 'cast')}) for r in rows]; print(len(new), 'ids, titles, stories same:', key(old) == key(new), '| all else same but writer, cast, names:', rest(old) == rest(new))"
+  /opt/anaconda3/bin/python dev/t1-blind-test/count_people.py   # for the gaps in RESULTS.md
+  /opt/anaconda3/bin/python -c "import json, pathlib; print(sum('mul' in e.get('labels', {}) and 'en' not in e['labels'] for f in pathlib.Path('data/cache').glob('*.json') for e in json.loads(f.read_text()).get('entities', {}).values()), 'names came from a mul label')"
+  /opt/anaconda3/bin/python -m pytest -q tests
+PASS IF: catalogue.py exits 0 with "total 595 | problems 0"; "595 ids, titles, stories same: True | all else same but writer, cast, names same: True"; the suite passes, including the committed-catalogue and committed-vectors tests (no `embed.py` run needed).
+FAIL IF: any problem is listed (a person with no name: look the id up; its replies stay cached until those files are deleted), a comparison says False, or a test fails.
+```
+
+### After the first real run: a third source of names (base 8b4914e)
+
+The orchestrator's run of `catalogue.py` exited 1 with one problem, Q3521977, which has no `en` or `mul` label, and wrote nothing. 21 names came from `mul`, so that label shape is confirmed. PLAN 1.7 now names a third source.
+
+Micro-plan:
+
+- `src/catalogue.py`, `people_names()`: after the unchanged label requests, ids still without a name go into `wbgetentities` with `props=sitelinks`, `sitefilter=enwiki`, 50 at a time; the name is the article title without one closing " (...)". The problem message names all three sources.
+- Invariants: I7 (a real name), I6 and P12 (still nothing written without one), P13 (cached; no request when none is missing). §5: empty title, title that is only a bracket, reply without the id. §7: none beyond the line already in RESULTS.
+- Worked example: "Some One (actor) (born 1950)" -> "Some One (actor)"; "(Only)" stays, having no space before it.
+- `cached()`: a reply to a sitelinks-only request has no `claims` or `labels`, so it is taken for neither.
+
+Seen failing first (15 new or tightened tests): the unnamed person was reported as a problem (`assert [('Q103', "no...")] == []`), and the old message lacked "no English Wikipedia article". "Nothing is looked up when every label is there" passed beforehand, as it must; the mutants "ask for everyone" and "always ask at least one" fail it or its neighbours.
+
+Verified:
+
+- `pytest -q tests` -> 416 passed, 1 failed (the committed-catalogue test, until the rerun). Lint §11.6 clean.
+- Mutants of the new lines: 31 of 31 caught.
+- Offline, on a scratch clone with the real cache (the 12 name replies included) and `urlopen` replaced: the only request was `sitelinks` for Q3521977, answered with the title the orchestrator reported; 0 problems; a second run made no request; 570 names; ids, titles, stories and all but `writer`, `cast`, `names` unchanged; all 417 tests passed on that file; `count_people.py` gave the same numbers as before.
+- UNVERIFIED until the rerun: the real reply to a sitelinks-only request.

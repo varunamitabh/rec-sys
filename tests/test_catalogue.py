@@ -169,14 +169,37 @@ class Made:
         (data / "cache").mkdir(parents=True)
         (data / "vocabulary.json").write_text(json.dumps(VOCAB))
         self.overrides, self.exceptions = {}, {}
+        self.people, self.asked = {}, []  # id -> {language: name} where it isn't the default; ids of each name request
+        self.articles, self.linked = {}, []  # id -> English Wikipedia title; ids of each sitelinks request
+
+    def call(self, host, **p):
+        """Stands in for the only requests the made-up cache does not answer: the names of people. Label replies are
+        shaped like those in data/cache/, "mul" included. Sitelinks are shaped like those in the cached claims|sitelinks
+        replies; that a sitelinks-only request answers with nothing but type, id and sitelinks is UNVERIFIED."""
+        got = (host, p.pop("action", None), p.pop("ids", ""), p)
+        ids = got[2].split("|")
+        if got[:2] == ("www.wikidata.org", "wbgetentities") and p == {"props": "sitelinks", "sitefilter": "enwiki"}:
+            self.linked.append(ids)
+            return {"entities": {q: {"type": "item", "id": q, "sitelinks": (
+                {"enwiki": {"site": "enwiki", "title": self.articles[q], "badges": []}} if q in self.articles else {})}
+                for q in ids}}
+        if got[:2] != ("www.wikidata.org", "wbgetentities") or p != {"props": "labels", "languages": "en|mul"}:
+            raise AssertionError(f"network: {host} {got[1]} {p}")
+        self.asked.append(ids)
+        return {"entities": {q: {"type": "item", "id": q, "labels": {
+            lang: {"language": lang, "value": v} for lang, v in self.people.get(q, {"en": f"Name {q}"}).items()}}
+            for q in ids}}
 
     def page(self, name, kinds, qid=None, claims=None, text=None):
         qid = qid or f"Q{len(self.pages) + 1}"
         claims = {"P31": kinds, **(claims or {})}
         self.pages[name] = {"title": name, "pageprops": {"wikibase_item": qid},
                             "revisions": [{"slots": {"main": {"content": text or article((2, "Plot")) + "x" * 2500}}}]}
-        self.ents[qid] = {"claims": {p: [{"mainsnak": {"datavalue": {"value": {"id": i}}}} for i in ids] for p, ids in claims.items()},
-                          "sitelinks": {"enwiki": {}}}
+        def claim(i):  # an id, or (id, rank); cached claims always carry a rank
+            i, rank = i if isinstance(i, tuple) else (i, "normal")
+            return {"mainsnak": {"datavalue": {"value": {"id": i}}}, "rank": rank}
+
+        self.ents[qid] = {"claims": {p: [claim(i) for i in ids] for p, ids in claims.items()}, "sitelinks": {"enwiki": {}}}
 
     def title(self, medium, name, kinds=None, **more):
         self.titles.append((medium, name))
@@ -194,12 +217,10 @@ class Made:
 
 @pytest.fixture
 def made(monkeypatch, tmp_path):
-    def no_network(host, **p):
-        raise AssertionError(f"network: {host} {p}")
     d = Made(tmp_path / "data")
     monkeypatch.setattr(catalogue, "DATA", d.data)
     monkeypatch.setattr(catalogue, "CACHE", d.data / "cache")
-    monkeypatch.setattr(catalogue, "call", no_network)
+    monkeypatch.setattr(catalogue, "call", d.call)
     (d.data / "catalogue.json").write_bytes(b"the old catalogue")
     return d
 
