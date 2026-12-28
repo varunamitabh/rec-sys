@@ -41,7 +41,7 @@ To stay blind, don't open anything in `data/`, and don't run `src/recommend.py` 
 
 ## Setup
 
-Python 3.10+, numpy, scikit-learn, pytest. The text-model method also needs [Ollama](https://ollama.com) with `nomic-embed-text`.
+Python 3.10+, numpy, scikit-learn, pytest. The tests of the rating page also need [Node](https://nodejs.org). The text-model method also needs [Ollama](https://ollama.com) with `nomic-embed-text`.
 
 ```
 python -m pytest -q tests
