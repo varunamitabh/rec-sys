@@ -118,10 +118,26 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Affects:** what a rating means, the page, the scorer, the 14 titles already rated, and the simulation behind D-08. Done before any score was computed.
 - **Where:** PLAN 1.8, built in 1.2 and 1.3.
 
-**D-15 — Shared people count towards a match** (2026-12-27, user; method confirmed the same day, **exact size still open**)
+**D-15 — Shared people count towards a match** (2026-12-27, user; method and size confirmed the same day)
 
 - **Decision:** similarity may also come from shared actors, directors and writers, beside themes. It is a small, capped bonus inside `profile`, added before the freeze: it can lift a thematic match but never replace one.
+- **Size:** 0.08 for a shared maker (director, writer, author, creator, studio) or a direct inspiration; 0.02 per shared performer, at most 0.04, counting only the first 10 cast listed; 0.10 at most in total. Offered beside a stronger version (cap 0.15) and one without actors. No pick was looked at.
 - **Alternatives:** test it as a sixth method (shows whether it helps by itself, but means more picks to rate); leave it for after Phase 0.
 - **Why now or later matters:** once the page is frozen, changing `profile` needs new starting titles (I3).
 - **Limits:** books have no cast and most games list none, so it mainly helps between films and shows.
 - **Where:** PLAN 1.7.
+
+**D-16 — The end product is a platform with user profiles** (2026-12-27, user)
+
+- **Decision:** people make their own profile, log what they watched, read or played, and get further recommendations from what they just logged. Written into Phase 2, which so far said only "usable app".
+- **Alternatives:** a single-user tool.
+- **Affects:** Phase 2 has to plan accounts, sign-in, private data and hosting. None of that is decided or approved. Phase 0, its pass rule and the order in D-01 don't change.
+- **Where:** DESIGN §1, §2 and §7; README.
+
+**D-17 — Descriptions come from the Wikipedia introduction** (2026-12-27, user)
+
+- **Decision:** each pick shows the opening sentence of its Wikipedia introduction, plus the first later sentence about the premise when there is one.
+- **Alternatives:** the opening sentence only (little about the story); Wikidata's description (shorter still, and a new download).
+- **Why:** already downloaded, CC BY-SA, and says enough to judge many unseen titles. A rough word search found a premise sentence for 539 of 595 titles; some of those hits were really about reception, so the rule needs tests against that.
+- **Guard:** one rule for every title, judged by the text alone. The page credits Wikipedia.
+- **Where:** PLAN 1.3 and 1.8.

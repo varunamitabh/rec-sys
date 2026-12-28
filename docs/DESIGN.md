@@ -4,9 +4,9 @@ Status: v1.0, 2026-12-27. The reasons behind each choice are in [DECISIONS.md](D
 
 ## 1. The idea
 
-One place to log films, TV and anime, books and manga, and games. Log one title and get related titles in **all** of them, with a reason that is true. Liking *Game of Thrones* should lead to political fantasy novels and to games about crumbling orders and divided loyalties, not only to "more fantasy TV".
+A platform where people make their own profile, log the films, TV and anime, books and manga, and games they have watched, read or played, and get recommendations from what they log. Log one title and get related titles in **all** of them, with a reason that is true. Liking *Game of Thrones* should lead to political fantasy novels and to games about crumbling orders and divided loyalties, not only to "more fantasy TV".
 
-It is a personal, non-commercial portfolio project.
+It is a non-commercial portfolio project, meant for many users and not only its author (D-16). Nothing of the platform exists yet: Phase 0 tests the engine it depends on.
 
 ## 2. What the user decided
 
@@ -17,6 +17,7 @@ It is a personal, non-commercial portfolio project.
 | Starting point | Recommend from single logs, then grow into a taste profile (taste, mood, themes, habits) | D-02 |
 | Scope | All four media, with anime, manga, and Indian and other non-English titles | D-02 |
 | Data | Open or openly licensed, public data only. No company APIs | D-03 |
+| End product | A platform with user profiles, logging and recommendations from the logs | D-16 |
 | Order | Prove quality on about 500 titles first. No app until then | D-01 |
 
 ## 3. The bet
@@ -110,7 +111,7 @@ Only Phase 0 is approved. The rest is direction, and each phase is planned and a
 |---|---|---|
 | **0. Prove it** (now) | 595 titles, five methods, blind test | The pass rule in §4 |
 | 1. Open profiles | An open local model writes profiles from Wikipedia text; a larger catalogue | Its profiles score close to Phase 0's in the same kind of test |
-| 2. Usable app | Search, log, rate, recommendations with reasons | The user uses it themselves |
-| 3. Taste profile | Picks from the whole history: taste, mood, themes, habits | Beats single-log picks |
+| 2. The platform | User profiles; search, log and rate titles; recommendations with reasons from what was just logged | The user uses it themselves, and a second person can use their own profile |
+| 3. Taste profile | Picks from a user's whole history: taste, mood, themes, habits | Beats single-log picks |
 | 4. Import | The user's own export files | A real export matches cleanly |
 | 5. People | "People who like this also like that" | Enough users exist |
