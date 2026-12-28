@@ -8,7 +8,7 @@
 
 ## Resume here (state on 2026-12-27, end of the second session)
 
-Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1.5**, which is approved and needs no answers.
+Steps 1.4 and 1.5 are finished. Nothing is running and nothing is uncommitted. Next is **1.7**, which needs the user's answer to Q3b first.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
@@ -16,9 +16,8 @@ Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
 2. **Merge `main` into the task branch** for the latest docs.
-3. **Build step 1.5** (the "same story" filter), with the leftovers listed below.
-4. **Ask Q3b** before 1.7.
-5. Then 1.7 → 1.2 with 1.3 (including 1.8) → 1.6 → audit of the branch → the user's yes to merge → the user rates.
+3. **Ask Q3b** with a specific size and cap, chosen without looking at any pick. Then build 1.7. The proposal must also say: which cast counts (long TV lists and prolific voice actors link almost everything), how it combines with the existing 0.08 for a shared creator, and what the combined cap is.
+4. Then 1.2 with 1.3 (including 1.8) → 1.6 → audit of the branch → the user's yes to merge → the user rates.
 
 ## Where T1 stands
 
@@ -27,7 +26,7 @@ Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1
 | 0.2 | Audit of the prototype | Done: FAIL, 13 findings (RESULTS R5) |
 | 1.1 | Text model as an explicit fifth method | **Done**, `ff142be` on `xm-t1-blind-test`, PASS, real check passed |
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
-| 1.5 | "Same story" filter | Approved, not started |
+| 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
 | 1.7 | People as a signal | Approach approved; Q3b open |
 | 1.2 | Scorer follows the pass rule | Approved, not started |
 | 1.3 | Page keeps earlier answers | Approved, not started |
@@ -39,6 +38,7 @@ Step 1.4 is finished. Nothing is running and nothing is uncommitted. Next is **1
 Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14), and people as a small capped bonus (D-15).
 
 - **Q3b Size of the people bonus.** The approach is settled; the number and its cap need a yes before 1.7 is built (ENGINEERING §2.2).
+- **Q6 Where the one-line descriptions come from** (needed for 1.3, not decided). It must be open data, the same kind for every pick, and say enough to judge an unseen title. Propose a source to the user before building.
 
 ## Watch out for
 
@@ -47,9 +47,10 @@ Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14)
 - **`main` still has the old four-method page and scorer.** Don't run `src/build_test.py` or `src/score.py` there.
 - **`data/embeddings.npz` on the branch matches the clean story text** (made 2026-12-27, about 2 minutes). Any change to a title or its story means running `src/embed.py` again, with Ollama running.
 - **Rating effort:** at the current rate, 30 usable titles means rating about 38 of 50 (RESULTS R6).
+- **Weak tests are what fails reviews here.** All four full-review FAILs in 1.4 and 1.5 were for tests that a broken version would pass, never for wrong behaviour. Ask the builder from the start to break every line it adds or changes, one at a time, and to use realistic test data (real method names, texts longer than the 3,000-character fallback).
 - **Agents:** both are listed by name in the app. If not, see the fallback in ENGINEERING §11.1.
-- **Small leftovers from the 1.1 review** (not blocking): mixed text lengths in `test_embeddings_keep_catalogue_order_and_batches`; the "UNVERIFIED" note in `tests/test_embeddings.py` is out of date, because the real check confirmed the reply format and the 404; the 1.1 entry in RESULTS lacks its command and commit; in 1.6, also check that vector *k* belongs to text *k*. Give the first three to the 1.5 builder.
-- **Small leftovers from the 1.4 review** (not blocking), also for the 1.5 builder: `KIND` would accept a TV episode or a "video game developer/genre/console" (no such title now); IMPLEMENTATION's "names no series" isn't true for TV; no test notices if problems stop being printed, or if the `character list` pattern goes.
+- **Leftovers** (not blocking): in 1.6, check that vector *k* belongs to text *k*; no test notices if a `same_story.json` group only joins across media; `src/build_test.py` has an unused import, for 1.3; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
+- **Debatable pairs, left alone:** still joined: *Daredevil* / *Black Panther*, *Excalibur* / *The Once and Future King*, the *Iliad* / *Odyssey*. Still apart: *The Way of Kings* / *Mistborn*, *Ico* / *Shadow of the Colossus* / *The Last Guardian*. The user has been told and hasn't asked for a change.
 - **Known limits of the story text:** some writing about the making of a work remains; *Fargo* keeps its "true story" disclaimer; most of *The First Law*'s text is about the later stand-alone books. No rule is written for one title.
 - **UNVERIFIED test fake:** a page with no Wikidata item in `tests/test_catalogue.py`; no cached page lacks one.
 
@@ -79,3 +80,4 @@ Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14)
 | 2026-12-27 | Lost git history restored; user settled the scale, saved answers, descriptions and people bonus | `4b69ec1` |
 | 2026-12-27 | T1/1.4 built, story rule refined with the user's yes, reviewed (FAIL, then PASS), vectors remade | `fbf980d` (branch) |
 | 2026-12-27 | History cleaned and first push to GitHub | this commit |
+| 2026-12-27 | T1/1.5 built and reviewed (three FAILs for missing tests, then PASS); same-story pairs 390 → 126 | `24e9fda` (branch) |
