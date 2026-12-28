@@ -65,7 +65,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Edge cases:* a title in the wrong medium; a page with only a lead; nested headings; a heading such as "Themes and analysis" (kept) or "Production history" (not); an override for an unknown id (stops).
   - *Results:* `!! CHANGES RESULTS`.
 
-- [ ] **1.5 The shared filter removes the same story, and only that.** (D-12)
+- [x] **1.5 The shared filter removes the same story, and only that.** (D-12) PASS 2026-12-27, `24e9fda` on the task branch. Three full reviews failed on missing tests; the user then chose a focused review of the last fixes.
   - *Goal:* no unrelated pair is treated as one story, and known misses are closed.
   - *Approach:* ignore two Wikidata "series" that are really lists: `Q26705935` (BBC's 100 Greatest Films) and `Q104830727` (Studio Ghibli feature films). The name rule no longer joins *Gravity Falls* and *Gravity*, *Kingdom* and *Kingdom of Heaven* or *Kingdom Come: Deliverance*, or *Seven Samurai* and *Seven*. A short list in `data/same_story.json`, with reasons, joins what Wikidata misses: the *Fellowship of the Ring* film with *The Hobbit*, *The Silmarillion* and *The Rings of Power*.
   - *Left alone on purpose:* loose inspirations are discoveries, not repeats (*Spec Ops: The Line* and *Heart of Darkness*; *S.T.A.L.K.E.R.* and *Roadside Picnic*; different Dracula stories). Game studios still count as a shared creator. The chatbot's fixed picks don't pass the one-per-franchise rule (DESIGN §4).
