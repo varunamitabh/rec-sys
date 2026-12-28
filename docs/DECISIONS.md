@@ -98,6 +98,7 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Why:** the audit showed that the text given to the rivals was often not about the story. Beating handicapped rivals would prove nothing. Doing it now costs some extra rating; doing it later would cost the whole test.
 - **Guard:** the fixes are chosen from the text and the facts, never by looking at which picks they produce.
 - **Limits:** on titles rated before the rebuild, the new picks come mostly from `text` and `embedding`, so they aren't fully blind there (D-11).
+- **Refined** (2026-12-27, user): the rule for story sections also looks at what a heading sits under, and refuses theme songs and theme parks. Chosen from headings and text only.
 - **Where:** PLAN 1.4 to 1.6.
 
 **D-13 — The first verdict is final** (2026-12-27, orchestrator)

@@ -55,6 +55,8 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Why:* 106 rows are mostly history, cast or analysis, because "story" also matches "Hi**story**" and "characters" takes cast lists. *The Hobbit* has no plot at all, because its plot is a subsection. That weakens `text` and `embedding`, the rivals `profile` has to beat. *The Last of Us*, *Life Is Strange* and *Dark Souls* point to the series, and *Elric of Melniboné* to the character.
   - *Approach:*
     - `story()` splits at every heading level and matches whole words: plot, synopsis, premise, story, storyline, setting, theme(s), summary. A matching section brings its own subsections. Cast, character lists, history, reception and episode lists are left out, also when they sit inside a matching section. If less than 300 characters are left, use the start of the article, as now. Judge the rule by section names and text only.
+    - *Refined with the user's yes, 2026-12-27,* because the rule above gave *The Walking Dead* theme-park rides and *American Horror Story* a note on another show: (a) headings about theme songs, music, tunes or parks don't count; (b) overview, series overview, season synopses and storylines do; (c) a story heading doesn't count when it sits under a section about something other than the work's story, such as production, development, release, reception, spin-offs or other media.
+    - `plain()` no longer loses text after a self-closing reference with a "/" in its name (13 pages).
     - A new `data/pages.json` maps an id to the page to use when that differs. **Ids don't change**, so ratings survive: the three games → `… (video game)`, Elric → `Elric of Melniboné (novel)`.
     - Type checks refuse a series, franchise or character where a single work is meant, and TV or film types for books. Exceptions are listed by id with a reason (some books are really series, such as *Silo*).
     - For TV, episode directors are no longer "creators".
@@ -87,7 +89,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Follows from it:* redo the simulation behind the 30-title minimum for a 0–3 scale, and update DESIGN §4 (D-08) with the user's yes. The form of the pass rule stays.
 
 - [ ] **1.6 Rebuild once, and freeze.** (orchestrator, Tier R)
-  - Run `catalogue.py` and `embed.py` for real, then `build_test.py`, in the worktree. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
+  - (`embed.py` is also run at the end of 1.4, so the suite stays green.) Run `catalogue.py` and `embed.py` for real, then `build_test.py`, in the worktree. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
 
 **Gate T1:** every step has a PASS, both real checks pass, and a reviewer has audited the whole branch. Then the user says yes to the merge, which is what changes their `rate.html`. Before reloading it, they press **Save ratings** once, as a backup.
 
