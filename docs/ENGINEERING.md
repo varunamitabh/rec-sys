@@ -172,7 +172,7 @@ The agent files pin the exact model id. Don't pass a `model` when starting `feat
 2. Start `feature-builder` with: the main checkout's path, the worktree's path, the base commit, the step's text, and the doc sections it must meet.
 3. On `DONE`, start `reviewer` with the same. `NEEDS_USER` and `BLOCKED` go to the user.
 4. On `FAIL`, start a fresh builder with the exact blockers, then a fresh reviewer. After a second `FAIL` on the same step, stop and ask the user.
-5. On `PASS`, commit in the worktree as `<task>/<step>: <summary>`. Then update PROGRESS, PLAN and DECISIONS on `main` and commit those by name.
+5. On `PASS`, commit in the worktree as `<task>/<step>: <summary>`. Commit messages are one or two short lines saying what changed, and never name Claude as co-author or contributor (user's rule). Then update PROGRESS, PLAN and DECISIONS on `main` and commit those by name.
 6. Run the step's Tier R check and record it. A mismatch is a new defect.
 7. Merge into `main` only on the user's yes, after every step has passed and a reviewer has audited the whole branch.
 8. **Audit:** to check commits no reviewer has seen, start `reviewer` with `AUDIT` and the range.
