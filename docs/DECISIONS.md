@@ -1,0 +1,92 @@
+# Decision log
+
+One entry per decision that is costly to reverse. Newest last.
+
+Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Why · Where it lives.
+
+---
+
+**D-01 — Prove quality before building an app** (2026-12-27, user)
+
+- **Decision:** build a test on about 500 titles first. No app until it passes.
+- **Alternatives:** start with a logging app; start with a graph neural network.
+- **Why:** logging many media in one place is already solved by others. What isn't is recommendations people trust, so that is the risk to remove first.
+- **Where:** DESIGN §4 and §7.
+
+**D-02 — What a good match is, and what is covered** (2026-12-27, user)
+
+- **Decision:** themes and mood first; "people who like this also like that" later. Mostly safe picks. Start from single logs, grow into a taste profile. Include anime, manga, and Indian and other non-English titles.
+- **Alternatives:** behaviour data first (there are no users yet, and the datasets are restricted).
+- **Where:** DESIGN §2; `data/*.txt`.
+
+**D-03 — Open data only** (2026-12-27, user)
+
+- **Decision:** only sources whose licence allows public reuse. In: Wikipedia, Wikidata, Open Library, TVmaze. Out: IGDB, Hardcover, RAWG, Trakt, Steam, TMDB, and scraping review sites.
+- **Alternatives:** IGDB for games, which is free for non-commercial use and has richer game data.
+- **Why:** the user's rule. It also means nothing breaks if a company changes its terms.
+- **Cost:** no film posters, and less detail on games.
+- **Where:** DESIGN §6; `src/catalogue.py`.
+
+**D-04 — One fixed vocabulary for all media** (2026-12-27, orchestrator)
+
+- **Decision:** describe every title with the same 42 themes, 16 tones, 21 worlds, 17 story shapes and a 1–4 scale. Rank each medium separately.
+- **Alternatives:** free-form tags (two titles rarely use the same words); raw text (learns the medium more than the theme, R1); Wikidata facts only (never link *Game of Thrones* to *Red Dead Redemption 2*).
+- **Why:** shared words are what make a show and a game comparable, and they give a reason that can be checked.
+- **Where:** `data/vocabulary.json`, `src/recommend.py`.
+
+**D-05 — Weights set by judgement and frozen** (2026-12-27, orchestrator)
+
+- **Decision:** 45/20/15/12/8 for themes, tone, world, shape and scale, plus 0.08 for a direct link. Set before any output was seen, and not tuned since.
+- **Alternatives:** tune them on the 50 starting titles, which would turn the test into the training set.
+- **Affects:** if the test fails, new weights need new starting titles.
+- **Where:** `WEIGHTS` and `LINK_BONUS` in `src/recommend.py`; I3.
+
+**D-06 — Orchestrator, builder and reviewer** (2026-12-27, user)
+
+- **Decision:** Opus 5.6 orchestrates and researches; Sonnet 5.6 `feature-builder` and `reviewer` agents build and check. Rules adapted from the Red Queen project.
+- **What was kept:** the step loop, test-first work, mutants, invariants, failure patterns, decision and build logs, worktrees, short agent replies.
+- **What changed, and why:**
+  - the two evidence tiers became three (tests, real runs, the user's ratings), because here the final judge is a person and not a simulator;
+  - cluster checks became real checks run by the orchestrator, because everything runs on this Mac;
+  - the sealed exam became the blind test: I1 to I3 play the same part;
+  - the invariants and failure patterns were rewritten from what went wrong in *this* project;
+  - the import trap doesn't apply, because nothing is installed as a package.
+- **Where:** `CLAUDE.md`, ENGINEERING §11, `.claude/agents/`.
+
+**D-07 — Theme profiles written by Claude, for this test only** (2026-12-27, user)
+
+- **Decision:** keep the profiles Claude wrote from general knowledge for all 595 titles. Before any app, an open model running locally must reproduce them well enough.
+- **Alternatives:** have a local model write them now (the 4-billion-parameter model on this Mac timed out after 55 seconds on one small profile); keep Claude's for good.
+- **Why:** if good profiles don't work, weaker ones won't either, so this tests the idea at its best.
+- **Limits:** a pass says the *idea* works, not that the open version does.
+- **Where:** `data/*.txt`; DESIGN §4 and the Phase 1 gate.
+
+**D-08 — The pass rule** (2026-12-27; what counts as a pass was chosen by the user, the thresholds by the orchestrator; fixed before any score was seen)
+
+- **Decision:** `profile` must beat `text`, `genre` and `embedding`, each with a 95% interval entirely above zero, on at least 30 usable starting titles. The chatbot's picks are shown with no pass mark. Full rule: DESIGN §4.
+- **Alternatives:** must also beat the chatbot (both draw on Claude's knowledge); an average of at least OK (says nothing about being better than simple methods); 10 or 15 titles as the minimum.
+- **Why 30:** at 15 titles the rule would find a real 0.3-point advantage 26% of the time, at 35 about 60%, at 48 about 80% (R4).
+- **Limits:** the user had already started rating, but no score had been computed.
+- **Where:** `src/score.py` (PLAN 1.2).
+
+**D-09 — Two starting titles don't count** (2026-12-27, orchestrator)
+
+- **Decision:** `tv:Game of Thrones` and `game:Stardew Valley` are left out of the verdict and named in the output.
+- **Alternatives:** keep them (their picks had been shown); drop their ratings (nothing the user rated is deleted, I2).
+- **Why:** the reply that delivered the rating page described some of `profile`'s picks for these two.
+- **Limits:** four other starting titles' picks were printed in command output during development, which the app lets the user expand. They still count, because no message showed them.
+- **Where:** `src/score.py` (PLAN 1.2).
+
+**D-10 — nomic-embed-text as the modern rival** (2026-12-27, user approved the download)
+
+- **Decision:** add `nomic-embed-text` (274 MB, Apache 2.0, Ollama id `0a109f422b47`) as a method. Input is the title plus the first 4,000 characters of the plot text, with the model's `clustering:` prefix.
+- **Alternatives:** no modern rival; `all-minilm` (smaller, reads much less text).
+- **Why:** beating word overlap proves little. This is what a sensible developer would try first.
+- **Where:** `src/embed.py`, `data/embeddings.npy`.
+
+**D-11 — Adding a method after rating began** (2026-12-27, user chose to keep their ratings)
+
+- **Decision:** the new page keeps every earlier answer and asks only about new picks. It records which titles were already rated, and the scorer also prints the `embedding` comparison without them.
+- **Alternatives:** start over; leave the text model out.
+- **Why:** on an already-rated title, the unanswered picks can only have come from the added method, so those picks aren't fully blind. Printing both numbers shows whether that mattered.
+- **Where:** `src/rate_template.html`, `src/score.py` (PLAN 1.2 and 1.3).
