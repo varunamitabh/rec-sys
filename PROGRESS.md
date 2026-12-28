@@ -8,17 +8,26 @@
 
 ## Resume here (state on 2026-12-28, end of the third session)
 
-Step 1.7 is finished. Step **1.2** (the scorer) is built, with 594 tests passing, and **its review was still running when this was written**. It is uncommitted in `.worktrees/t1-blind-test`, on base commit `1cd36e2`. The user asked for no new work in the third session after that review.
+Step 1.7 is finished. Step **1.2** (the scorer) is built, 594 tests pass, but its **first review was a FAIL** with one blocker. It is uncommitted in `.worktrees/t1-blind-test`, on base commit `1cd36e2`: don't discard those files. Nothing is running. The user asked for no new work in the third session, so the fix hasn't been started.
 
 1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
    ```
    git worktree add ".worktrees/t1-blind-test" xm-t1-blind-test
    cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
    ```
-2. **Close step 1.2.** If `git log` on the branch has no "T1/1.2" commit, run a fresh `reviewer` on it. On PASS, commit it.
+2. **Fix and close step 1.2:** a fresh `feature-builder` with the findings below, then a fresh `reviewer`. On PASS, commit it. A second FAIL goes to the user.
 3. **Merge `main` into the task branch** for the latest docs.
 4. **Build 1.3** (approved, with the descriptions and scale of 1.8). The minimum stays at 30.
 5. Then 1.6 → audit of the branch → the user's yes to merge → the user rates.
+
+### Findings of the first review of 1.2
+
+The reviewer found no defect in the scorer's logic: its own scoring and resampling agreed, and eight runs at once saved one verdict.
+
+- **BLOCKER, `docs/RESULTS.md` R7 and `feasibility/power_simulation.py`:** the chances assume every pick is known, but 40% of the user's answers so far are "Don't know" (R6). Add that case to the simulation and state it in R7's "Means". The reviewer's own figures at 40% and 30 titles: a 0.45-point advantage is found about 63% of the time (R7: 83.8%), a 0.3-point one about 26% and 45% for the two noise guesses (R7: 38.8% and 66.5%). The new descriptions may lower the share. Then replace the provisional figures in DESIGN §4 and D-08, and show the user.
+- **Tests to add:** (a) the comparison without earlier-rated titles must check its side word (`tests/test_score.py:477`; a mutant at `src/score.py:158` passes); (b) reading `P31` must not skip deprecated statements (`src/catalogue.py:267`); (c) a `verdict.json` that can't be read.
+- **Small:** (d) the "asked again" count includes OKs on left-out titles and on picks no longer shown (`src/score.py:232`); (e) IMPLEMENTATION says every chatbot row is marked, but its "Don't know" row isn't; (f) a killed run can leave `data/*.tmp`, which isn't git-ignored; (g) the README should say that the first verdict is final.
+- **For 1.3:** an old "OK" (1) must never be copied into the new format, where 1 means Similar.
 
 ## Where T1 stands
 
@@ -29,7 +38,7 @@ Step 1.7 is finished. Step **1.2** (the scorer) is built, with 594 tests passing
 | 1.4 | Story text and right pages | **Done**, `fbf980d` on `xm-t1-blind-test`, PASS on the second review, real check passed |
 | 1.5 | "Same story" filter | **Done**, `24e9fda` on `xm-t1-blind-test`; PASS on a focused review after three full ones |
 | 1.7 | People as a signal | **Done**, `f4e91c9` on `xm-t1-blind-test`, PASS on the first review, real check passed |
-| 1.2 | Scorer follows the pass rule | Built, uncommitted, in review |
+| 1.2 | Scorer follows the pass rule | Built, uncommitted; first review FAIL (one blocker, in the simulation) |
 | 1.3 | Page keeps earlier answers | Approved, not started |
 | 1.8 | Finer rating scale, descriptions | Approved; built in 1.2 and 1.3 |
 | 1.6 | Rebuild once, and freeze | After all of the above |
@@ -40,7 +49,7 @@ Answered on 2026-12-27: the scale, the saved answers and the descriptions (D-14)
 
 Answered in the third session: the size of the people bonus (D-15), where descriptions come from (D-17), and the end product, a platform with user profiles (D-16).
 
-The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). Nothing is open for T1. For Phase 2, not now: how people sign in, where their data lives, and who pays for hosting.
+The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The user saw figures that were too optimistic and was then told; 30 stands unless they change it. Nothing is open for T1. For Phase 2, not now: how people sign in, where their data lives, and who pays for hosting.
 
 ## Watch out for
 
@@ -89,3 +98,4 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). Nothi
 | 2026-12-27 | User described the end product (a platform with profiles), and settled the people bonus and descriptions | this commit |
 | 2026-12-28 | T1/1.7 built and reviewed (PASS). The user was told that names can also come from an English Wikipedia title, added after the first real run stopped at one unnamed actor | `f4e91c9` (branch) |
 | 2026-12-28 | T1/1.2 built and sent for review; simulation redone for the 0 to 3 scale (R7); the user kept 30 as the minimum | this commit |
+| 2026-12-28 | First review of T1/1.2: FAIL, one blocker in the simulation, none in the scorer. Stopped there at the user's request | this commit |

@@ -66,7 +66,7 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Decision:** `profile` must beat `text`, `genre` and `embedding`, each with a 95% interval entirely above zero, on at least 30 usable starting titles. The chatbot's picks are shown with no pass mark. Full rule: DESIGN §4.
 - **Alternatives:** must also beat the chatbot (both draw on Claude's knowledge); an average of at least OK (says nothing about being better than simple methods); 10 or 15 titles as the minimum.
 - **Why 30:** at 15 titles the rule would find a real 0.3-point advantage 26% of the time, at 35 about 60%, at 48 about 80% (R4).
-- **Confirmed for the 0 to 3 scale** (2026-12-28, user): 30 stays. At 30 titles a 0.45-point advantage is found 84% to 98% of the time, a 0.3-point one 39% to 67% (R7).
+- **Confirmed for the 0 to 3 scale** (2026-12-28, user): 30 stays. At 30 titles a 0.45-point advantage is found 84% to 98% of the time, a 0.3-point one 39% to 67% (R7). Those figures assume no "Don't know" answers. The review found this after the user had decided: at the 40% share seen so far, the chances are about 63% (0.45 points, noisier guess) and 26% to 45% (0.3 points). The user is told, and 30 stands unless they change it.
 - **Limits:** the user had already started rating, but no score had been computed.
 - **Where:** `src/score.py` (PLAN 1.2).
 

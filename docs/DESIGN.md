@@ -69,7 +69,7 @@ Read from top to bottom; the first case that applies decides.
 - The `chatbot` comparison is printed as information only. Its picks were fixed in advance, so they alone don't go through the one-per-franchise rule; 3 of its 150 slots hold two titles of one franchise.
 - **The first verdict is final** (D-13). Rating more afterwards and scoring again is allowed, but it doesn't replace the verdict.
 
-**Why 30.** A simulation for the 0 to 3 scale (RESULTS R7) says how often the rule finds a real advantage. The ranges come from two guesses about how much ratings vary, and "Don't know" answers lower the chances:
+**Why 30.** A simulation for the 0 to 3 scale (RESULTS R7) says how often the rule finds a real advantage. The ranges come from two guesses about how much ratings vary. **They assume no "Don't know" answers, so they are too optimistic:**
 
 | Usable titles | 0.3 points better | 0.45 points better |
 |---|---|---|
@@ -78,7 +78,9 @@ Read from top to bottom; the first case that applies decides.
 | 35 | 47% to 76% | 90% to 99% |
 | 48 | 66% to 91% | 98% to 100% |
 
-More titles are better. 30 is the least worth reading, and with a small advantage "inconclusive" is a likely answer there. The user confirmed 30 for the new scale on 2026-12-28.
+So far 40% of the user's answers were "Don't know" (R6). At that share the reviewer's own simulation finds, at 30 titles, a 0.45-point advantage about 63% of the time under the noisier guess, and a 0.3-point one about 26% to 45%. Step 1.2 has to add this case to the simulation.
+
+More titles are better. 30 is the least worth reading, and with a small advantage "inconclusive" is a likely answer there. The user confirmed 30 for the new scale on 2026-12-28, having seen only the optimistic table.
 
 ### What the test cannot show
 
