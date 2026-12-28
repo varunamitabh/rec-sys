@@ -96,6 +96,6 @@ def test_score_does_not_overclaim():
 
 def test_embeddings_keep_catalogue_order_and_batches(monkeypatch):
     monkeypatch.setattr(embed, "ask", lambda texts: [[float(len(t))] for t in texts])
-    rows = [{"title": "x" * i, "story": ""} for i in range(1, 40)]
-    got = embed.embed(rows)
-    assert got.shape == (39, 1) and all(got[i + 1, 0] - got[i, 0] == 1 for i in range(38))
+    lengths = [i * 17 % 39 + 1 for i in range(39)]  # 1 to 39, mixed, so batching by length would show
+    got = embed.embed([{"title": "x" * n, "story": ""} for n in lengths])
+    assert got[:, 0].tolist() == [14 + n for n in lengths]  # "clustering: " and ". " are 14 characters

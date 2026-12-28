@@ -52,9 +52,10 @@ def test_a_story_section_brings_its_subsections_but_not_cast_characters_history_
         (3, "Episodes"), (3, "Episode list"), (3, "List of episodes"),  # 9, 10, 11
         (3, "Voice cast"),                                           # 12
         (3, "Ending"),                                               # 13 kept again
+        (3, "Character list"),                                       # 14
     )
     s = catalogue.story(page)
-    assert [n for n in range(14) if has(s, n)] == [0, 1, 13]
+    assert [n for n in range(15) if has(s, n)] == [0, 1, 13]
 
 
 def test_plot_told_by_episode_and_headings_that_only_mention_characters_are_kept():
@@ -149,7 +150,9 @@ VOCAB = {"themes": ["power"], "tones": ["epic"], "worlds": ["court"], "shapes": 
 LABELS = {"Qtv": "television series", "Qanime": "anime television series", "Qfilm": "film", "Qbook": "literary work",
           "Qgame": "video game", "Qtvfr": "media franchise", "Qfilms": "film series", "Qgames": "video game series",
           "Qchar": "literary character", "Qnovels": "novel series", "Qanimefilm": "anime film", "Qworld": "fictional universe",
-          "Qhuman": "human"}
+          "Qhuman": "human", "Qepisode": "television series episode", "Qdeveloper": "video game developer",
+          "Qkind": "video game genre", "Qconsole": "home video game console", "Qpublisher": "video game publisher",
+          "Qepisodic": "episodic video game", "Qpack": "expansion pack"}
 
 
 class Made:
@@ -253,6 +256,8 @@ def test_an_unknown_id_stops_the_run_before_anything_is_fetched(made, which):
     ("tv", ["Qtvfr"]), ("tv", ["Qtv", "Qtvfr"]), ("tv", ["Qanimefilm"]), ("tv", ["Qtv", "Qfilms"]), ("tv", ["Qnovels"]),
     ("tv", ["Qtv", "Qchar"]),
     ("game", ["Qfilm"]), ("movie", ["Qgame"]), ("movie", ["Qbook"]), ("book", ["Qgame"]),
+    ("tv", ["Qepisode"]), ("tv", ["Qtv", "Qepisode"]),
+    ("game", ["Qdeveloper"]), ("game", ["Qkind"]), ("game", ["Qconsole"]), ("game", ["Qpublisher"]),
 ])
 def test_a_series_franchise_character_or_wrong_medium_is_refused(made, medium, kinds):
     made.title(medium, "Odd One", kinds)
@@ -262,10 +267,35 @@ def test_a_series_franchise_character_or_wrong_medium_is_refused(made, medium, k
 
 
 @pytest.mark.parametrize("medium, kinds", [("tv", ["Qtv"]), ("tv", ["Qanime"]), ("movie", ["Qfilm"]),
-                                           ("movie", ["Qanimefilm"]), ("book", ["Qbook"]), ("game", ["Qgame"])])
+                                           ("movie", ["Qanimefilm"]), ("book", ["Qbook"]), ("game", ["Qgame"]),
+                                           ("game", ["Qepisodic"]), ("game", ["Qpack"])])
 def test_single_works_are_accepted(made, medium, kinds):
     made.title(medium, "Plain One", kinds)
     assert build(made)[0] == []
+
+
+@pytest.mark.parametrize("kind", ["video game series", "book series", "novel series", "manga series", "comic series",
+                                  "comics series", "literary series", "film series", "webtoon episode"])
+def test_a_tv_type_that_also_names_a_series_of_something_else_or_an_episode_is_refused(kind):
+    assert "wrong type" in catalogue.type_problem("tv", ["television series", kind])
+
+
+@pytest.mark.parametrize("kind", [
+    "film adaptation", "video game adaptation", "book adaptation",  # the words alone are not a series of them
+    "episodic programme", "webepisode collection",  # neither is the word "episode"
+])
+def test_a_tv_type_that_only_looks_like_a_refused_one_is_let_through(kind):
+    assert catalogue.type_problem("tv", ["television series", kind]) is None
+
+
+@pytest.mark.parametrize("kind", ["board game", "audiovideo game", "board game expansion", "card pack",
+                                  "preexpansion pack", "expansion packaging"])
+def test_a_game_type_needs_video_game_or_expansion_pack_as_whole_words(kind):
+    assert "wrong type" in catalogue.type_problem("game", [kind])
+
+
+def test_an_expansion_pack_need_not_end_the_type():
+    assert catalogue.type_problem("game", ["expansion pack compilation"]) is None
 
 
 def test_a_listed_exception_lets_exactly_those_types_through(made):
@@ -374,7 +404,7 @@ def test_a_crash_while_saving_leaves_the_old_file_whole(made, monkeypatch):
 
 
 @pytest.mark.parametrize("kinds, code", [(["Qfilm"], 0), (["Qfilms"], 1)], ids=["good", "problem"])
-def test_the_command_exits_non_zero_after_a_problem(tmp_path, monkeypatch, kinds, code):
+def test_the_command_exits_non_zero_after_a_problem(tmp_path, monkeypatch, capsys, kinds, code):
     def no_network(*a, **k):
         raise AssertionError("network")
     monkeypatch.setattr(catalogue.urllib.request, "urlopen", no_network)
@@ -382,11 +412,15 @@ def test_the_command_exits_non_zero_after_a_problem(tmp_path, monkeypatch, kinds
     shutil.copy(ROOT / "src" / "catalogue.py", tmp_path / "src")
     d = Made(tmp_path / "data")
     d.title("movie", "Harbour", kinds)
+    d.title("movie", "Quay", kinds)
     d.write()
     with pytest.raises(SystemExit) as stop:
         runpy.run_path(str(tmp_path / "src" / "catalogue.py"), run_name="__main__")
     assert stop.value.code == code
     assert (d.data / "catalogue.json").exists() == (code == 0)
+    said = capsys.readouterr().out  # each problem is named, not only counted (I6)
+    for words in ["movie:Harbour", "movie:Quay", "wrong type", "catalogue.json was not written"]:
+        assert (words in said) == (code == 1)
 
 
 # ---- the real files ----

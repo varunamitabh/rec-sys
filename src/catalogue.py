@@ -15,11 +15,11 @@ FACTS = {"P136": "genre", "P144": "based_on", "P8345": "franchise", "P1434": "un
 KIND = {"tv": r"\btelevision (series|program)|\bminiseries\b|\b(web|limited-run|anime|animated|star trek) series\b",
         "movie": r"\b(film|movie)\b",
         "book": r"\b(novel|novella|book|literary work|written work|poem|poetry|manga|comics?|play|epic|short story)\b",
-        "game": r"\bvideo game\b|\bexpansion pack\b"}
-# ...and none may match this: it says the page is a series, franchise or character rather than one work,
-# or, for a book, something on a screen. data/type_exceptions.json lists the titles for which that is right.
+        "game": r"\bvideo game$|\bexpansion pack\b"}  # at the end: not a video game developer, genre or console
+# ...and none may match this: it says the page is a series, franchise, character or TV episode rather than one
+# whole work, or, for a book, something on a screen. data/type_exceptions.json lists the titles for which that is right.
 MANY = r"franchise|character|universe|trilogy|duology|tetralogy|pentalogy"
-REFUSE = {"tv": MANY + r"|(film|video game|book|novel|manga|comics?|literary) series",
+REFUSE = {"tv": MANY + r"|\bepisode\b|(film|video game|book|novel|manga|comics?|literary) series",
           "movie": MANY + r"|series",
           "book": MANY + r"|series|television|\bfilm\b|\banime\b",
           "game": MANY + r"|series"}

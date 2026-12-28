@@ -9,12 +9,14 @@ data/{tv,movie,book,game}.txt   hand-listed titles + theme profiles
 data/vocabulary.json            the allowed tags
 data/pages.json                 ids that use another Wikipedia page
 data/type_exceptions.json       ids whose Wikidata type is allowed anyway, with why
+data/same_story.json            titles that are one story although Wikidata doesn't say so, with why
         │
         ▼  src/catalogue.py     checks each title against Wikipedia and Wikidata (network, cached)
 data/catalogue.json             595 verified titles: profile, text, facts, popularity
         │
         ▼  src/recommend.py     the methods; each ranks one medium for one starting title
         │      ▲ data/chatbot_picks.txt   (fixed picks, not computed)
+        │      ▲ data/same_story.json     (read with the catalogue)
         │      ▲ data/embeddings.npz      (from src/embed.py, local model)
         ▼  src/build_test.py    pools and shuffles the picks
 rate.html                       the blind rating page      data/answer_key.json   who picked what
@@ -46,7 +48,7 @@ ratings.json  ──►  src/score.py ──►  the verdict
 
 **Page overrides.** `data/pages.json` maps an id to the page to use when the name in the profile file leads to the wrong one (three games, one novel). The id and title stay, so ratings keyed by id still find their title.
 
-**Checks.** The page exists and isn't a disambiguation page; Wikidata's "instance of" fits the medium (`KIND`) and names no series, franchise, character or fictional universe, nor, for a book, anything on a screen (`REFUSE`); the cleaned article has at least 2,000 characters; no two titles are the same Wikidata item. `data/type_exceptions.json` allows named types for named ids, each with a reason (books that are really series, manga, two film or TV items typed as franchises). An exception excuses only the types it lists: if the item has other types too, one of those must still fit the medium. One that is no longer needed is a problem. So is an override or exception for an unknown id, which stops the run before anything is fetched.
+**Checks.** The page exists and isn't a disambiguation page; Wikidata's "instance of" fits the medium (`KIND`; a game's type must end in "video game" or say "expansion pack", so a developer, genre or console doesn't count) and names nothing on the refuse list (`REFUSE`): no franchise, character or universe; no series of any kind for a film, book or game; for TV, where "television series" is what is wanted, no TV episode and no series of films, games, books, novels, manga or comics; nor, for a book, anything on a screen (a TV season is not on the list, so one row, `tv:The Haunting of Hill House (TV series)`, typed "television series season", passes); the cleaned article has at least 2,000 characters; no two titles are the same Wikidata item. `data/type_exceptions.json` allows named types for named ids, each with a reason (books that are really series, manga, two film or TV items typed as franchises). An exception excuses only the types it lists: if the item has other types too, one of those must still fit the medium. One that is no longer needed is a problem. So is an override or exception for an unknown id, which stops the run before anything is fetched.
 
 **On any problem** the script prints it, exits 1 and leaves the old `catalogue.json` untouched. Otherwise it writes `catalogue.json.new` and swaps it in.
 
@@ -72,7 +74,17 @@ ratings.json  ──►  src/score.py ──►  the verdict
 
 **Shared filter, in `rank()`:** skips the starting title, other media, anything that is the same story as the start, and anything that is the same story as a pick already made.
 
-**`same_story()`** is true when two titles share a franchise, universe, series or source in Wikidata, or when their names match after cleaning (equal, one starts with the other as whole words, or they differ by one trailing letter).
+**`same_story()`** is true when any of these holds:
+
+- **Wikidata:** the two share a franchise, universe, series or source, or one is the other's source. Two "series" that are really lists of films don't count (`NOT_SERIES`: BBC's 100 Greatest Films, Studio Ghibli feature films).
+- **The list:** both are in one group of `data/same_story.json`.
+- **The name:** after lower-casing and dropping punctuation, the titles are equal; or one is the whole title before the other's colon and has at least 5 characters (*Spider-Man* and *Spider-Man: Into the Spider-Verse*); or they differ by one trailing letter and have at least 8 (*Mahabharat*, *Mahabharata*). Words that merely follow don't count (*Gravity* and *Gravity Falls*). The name rule can still join a numbered sequel: when the number comes after the colon ("Name: Part Two"), or adds just one letter to the end. On the current catalogue it joins two pairs of numbered sequels, both by that one letter: *Final Fantasy VI* and *VII*, *Crusader Kings II* and *III*. Any other numbered sequel is joined only through Wikidata or the list.
+
+Loose inspirations are left alone on purpose, and a shared game studio makes two titles linked, not one story. The chatbot's fixed picks don't go through the filter.
+
+**`data/same_story.json`** is a list of groups, `{"ids": [...], "why": "..."}`. Every two titles of a group are one story; two groups that share a title don't merge. `Catalogue.load()` reads it and stops, naming the file, if it is missing or not JSON, a group has another shape, fewer than two different ids or no reason, or an id isn't in the catalogue. A `Catalogue` built from rows directly has no groups.
+
+`python dev/t1-blind-test/list_pairs.py --all` prints every joined pair with its reason.
 
 ## Rating page
 

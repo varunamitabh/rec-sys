@@ -134,8 +134,8 @@ def test_bad_replies_stop_the_run_and_leave_the_old_file(path, monkeypatch, tmp_
     assert path.read_bytes() == b"earlier file"
 
 
-# UNVERIFIED fakes: the request and reply shapes of Ollama's /api/embed, and 404 for a model that isn't installed,
-# are assumptions until the REAL CHECK in the build log.
+# Fakes of Ollama's /api/embed. The real check of 1.1 (2026-12-27, recorded in PROGRESS.md) confirmed the reply format
+# and the 404 for a model that isn't installed.
 def test_request_names_the_model_and_reads_the_vectors(monkeypatch):
     def fake(req, timeout):
         assert req.full_url == "http://localhost:11434/api/embed"

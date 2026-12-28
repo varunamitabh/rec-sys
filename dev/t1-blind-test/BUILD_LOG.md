@@ -217,3 +217,315 @@ The tests pass on the current code, so they were seen failing against mutants:
 - 2,000 minimum removed, 1,999, 2,001, raw length, duplicate check removed: caught.
 
 `/opt/anaconda3/bin/python -m pytest -q tests` -> 181 passed. Lint §11.6 on `tests/test_catalogue.py`, `src/catalogue.py`: all checks passed. `data/catalogue.json` and `data/embeddings.npz`: same SHA-256 as above.
+
+## T1/1.5 — the shared filter removes the same story, and only that (base 3668eae)
+
+Micro-plan:
+
+- `src/recommend.py`: `NOT_SERIES` (the two lists) left out of `same_story()`'s keys; name rule "starts with the other as whole words" becomes "the other is the whole title before the colon"; `load_same_story()` reads `data/same_story.json` in `Catalogue.load()`.
+- `data/same_story.json`: one group; every two titles in a group are one story; groups don't chain.
+- `tests/test_filter.py` (new). Leftovers: `KIND`/`REFUSE`, two catalogue tests, the embeddings test and note, IMPLEMENTATION and RESULTS wording.
+- Invariants: I3 (rules chosen from titles and Wikidata facts only; `WEIGHTS`, `ORDER`, `LINK_BONUS` unchanged and now pinned), I5 (one filter for every method; a missing or bad list stops the run), I6. `catalogue.json` and `embeddings.npz` unchanged.
+- Patterns: P2, P3 (all pairs over 595 titles listed before and after), P11.
+- Edge cases (§5): punctuation and colons in titles; same name in two media; unknown id, missing reason, malformed group, missing file. Sizes, answers, browser, services: not touched.
+- §7: `!! CHANGES RESULTS`.
+- Worked example, by hand before the change: 390 pairs are joined now. 23 films share the BBC list (23·22/2 = 253 pairs), 5 share the Ghibli list (10 pairs), no pair is in both, and none of the 263 has another shared item. The name rule alone joins 7 pairs, of which 4 are wrong. The list adds 3. After: 390 − 263 − 4 + 3 = 126.
+
+### Seen failing first
+
+New `tests/test_filter.py` against the old `src/`: 27 failed, 28 passed. Key lines: `assert [('movie:No C...`, ...] == []` (lists), `assert not True` (the four named pairs), `assert True == False` ("Harbour Lights" and the like), `assert False` (the film with the three), `DID NOT RAISE` (bad or missing list). Type check, old `src/catalogue.py`: 6 failed, `assert ([] == ['tv:Odd One'])` and the same for four game types. The rest passed at once because the behaviour was already right; each has a mutant below.
+
+### Done
+
+- Files: `src/recommend.py`, `src/catalogue.py` (one pattern each in `KIND` and `REFUSE`), `data/same_story.json` (new), `tests/test_filter.py` (new), `tests/test_catalogue.py`, `tests/test_engine.py` (mixed lengths), `tests/test_embeddings.py` (the note), IMPLEMENTATION, RESULTS, `dev/t1-blind-test/list_pairs.py` (new).
+- **Joins are whole groups:** every two titles of a group are one story, and groups don't chain. The step's three pairs are the only new ones this gives, because Wikidata already joins those three with each other. *The Lord of the Rings* book and the film are still joined by the name rule alone.
+- **Name rule,** by name alone on the 595 titles: 51 pairs before, 35 now, none gained. 16 lost: the 4 wrong ones, and 12 that Wikidata still joins (numbered sequels such as *The Last of Us Part II*; *Akira* with "Akira (manga)", whose "(manga)" stays in the title). Limits: a "(manga)" namesake is now joined only through Wikidata; so is a numbered sequel, unless its number follows a colon ("Name: Part Two") or adds one letter to the end (on the catalogue, the name rule joins two such pairs: *Final Fantasy VI*/*VII*, *Crusader Kings II*/*III*); an unrelated "Name: Subtitle" with a name of 5 or more characters would still be joined (none in the catalogue).
+- `/opt/anaconda3/bin/python -m pytest -q tests` -> 242 passed. Lint §11.6 on the changed Python: all checks passed. (`src/build_test.py`, not touched, has an unused import for the step that next edits it.)
+- `data/catalogue.json` (`270a28607c11`) and `data/embeddings.npz` (`bef8bb92c5fc`) unchanged. Offline rebuild in a scratch copy with the new type check (`urlopen` raising, old file removed): exit 0, 595 titles, 0 problems, the same bytes.
+- No pick list, `data/answer_key.json` or ratings file was opened or printed. No REAL CHECK: nothing here depends on a service or browser.
+
+### Mutants (scratch copy): 29 of 29 caught
+
+Lists not ignored; a listed film matching nothing; the old prefix rule; no subtitle rule; subtitle rule for any length; subtitles matched too; no one-letter rule; the list ignored; groups chaining; only the first title of a group joined; unknown id, missing reason, bad ids, extra key or missing file accepted; no one-per-franchise; `linked()` one way only; creator ignored; fixed picks filtered; pool in method order, shuffled and not; a weight, the order factors or the bonus changed; problems not printed; `character list` pattern removed; TV episode accepted; game developer accepted; texts batched by length (the old version of that test missed this by construction).
+
+### Near-misses seen and left alone (not named by the step; for the orchestrator)
+
+Still joined, by the rule as written (shared universe, franchise or source):
+
+- `tv:Daredevil (TV series)` / `movie:Black Panther (film)` (Q642878, Marvel Cinematic Universe).
+- `movie:The Dark Knight` / `game:Batman: Arkham City` (Q2695156); `game:Control (video game)` / `game:Alan Wake 2` (Q119846985); `game:Portal 2` / `game:Half-Life 2` (Q18822315); `game:Total War: Shogun 2` / `game:Total War: Warhammer II` (Q380346).
+- `movie:Excalibur (film)` / `book:The Once and Future King`: two retellings of one source (Q1136104).
+- `book:Iliad` / `book:Odyssey`: Wikidata "series" Q578605, Epic Cycle. Two works, not a list.
+
+Not joined, and arguably one universe (my general knowledge, not a catalogue fact):
+
+- `book:The Way of Kings` / `book:Mistborn: The Final Empire` (same creator Q457608; series items Q7766706 against Q268100, Q18535364).
+- `game:Ico` / `game:Shadow of the Colossus` / `game:The Last Guardian` (shared creator Q2524011, no shared series or universe).
+
+Also: one TV row has type "television series season", which `KIND` accepts; only episodes were named.
+
+### Every joined pair (`python dev/t1-blind-test/list_pairs.py --all`)
+
+Gone: the 253 pairs among the 23 films of BBC's list and the 10 among the 5 Studio Ghibli films (both sets are written out in `tests/test_filter.py`; none of those pairs shared anything else), and the four below. Every pair joined before and not listed as gone is under "now", with the same reason as before.
+
+```
+titles 595 | joined before 390 | after 126 | no longer 267 (263 by a list) | new 3
+gone: tv:Gravity Falls || movie:Gravity (2013 film) || name rule
+gone: tv:Kingdom (South Korean TV series) || movie:Kingdom of Heaven (film) || name rule
+gone: tv:Kingdom (South Korean TV series) || game:Kingdom Come: Deliverance || name rule
+gone: movie:Seven Samurai || movie:Seven (1995 film) || name rule
+new:  tv:The Lord of the Rings: The Rings of Power || movie:The Lord of the Rings: The Fellowship of the Ring || same_story.json
+new:  movie:The Lord of the Rings: The Fellowship of the Ring || book:The Hobbit || same_story.json
+new:  movie:The Lord of the Rings: The Fellowship of the Ring || book:The Silmarillion || same_story.json
+now:  tv:Game of Thrones || tv:House of the Dragon || Q17164884[franchise/franchise] Q2461698[universe/universe]
+now:  tv:Game of Thrones || book:A Game of Thrones || Q17164884[franchise/franchise] Q2461698[universe/universe] Q45875[based_on/series]
+now:  tv:House of the Dragon || book:A Game of Thrones || Q17164884[franchise/franchise] Q2461698[universe/universe]
+now:  tv:The Witcher (TV series) || book:The Last Wish (book) || Q11835640[based_on/series] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  tv:The Witcher (TV series) || book:Blood of Elves || Q11835640[based_on/series] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  tv:The Witcher (TV series) || game:The Witcher 3: Wild Hunt || Q11835640[based_on/based_on] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  tv:The Lord of the Rings: The Rings of Power || movie:The Lord of the Rings: The Fellowship of the Ring || same_story.json
+now:  tv:The Lord of the Rings: The Rings of Power || book:The Lord of the Rings || Q142330074[franchise/franchise] Q15228[based_on/itself]
+now:  tv:The Lord of the Rings: The Rings of Power || book:The Hobbit || Q142330074[franchise/franchise]
+now:  tv:The Lord of the Rings: The Rings of Power || book:The Silmarillion || Q142330074[franchise/franchise]
+now:  tv:The Last Kingdom (TV series) || book:The Saxon Stories || Q7762369[based_on/itself]
+now:  tv:Black Sails (TV series) || book:Treasure Island || Q185118[based_on/itself]
+now:  tv:Shōgun (2024 TV series) || book:Shōgun (novel) || Q124024285[universe/universe] Q1336124[based_on/itself]
+now:  tv:Breaking Bad || tv:Better Call Saul || Q1079[itself/based_on] Q113461786[franchise/franchise] Q113650881[universe/universe]
+now:  tv:Fargo (TV series) || movie:Fargo (1996 film) || Q222720[based_on/itself] Q28146474[universe/universe]
+now:  tv:Sherlock (TV series) || book:The Hound of the Baskervilles || Q2316684[based_on/series]
+now:  tv:Hannibal (TV series) || movie:The Silence of the Lambs (film) || Q16153451[franchise/franchise]
+now:  tv:Yellowstone (American TV series) || tv:1883 (TV series) || Q136297400[franchise/franchise] Q47452423[itself/based_on]
+now:  tv:Altered Carbon (TV series) || book:Altered Carbon || Q1170644[based_on/itself]
+now:  tv:Silo (TV series) || book:Silo (series) || Q19319226[based_on/itself]
+now:  tv:Daredevil (TV series) || movie:Black Panther (film) || Q642878[franchise+universe/franchise+universe+series]
+now:  tv:The Expanse (TV series) || book:Leviathan Wakes || Q19610143[based_on/series]
+now:  tv:Star Trek: The Next Generation || tv:Star Trek: Deep Space Nine || Q1077[based_on/based_on] Q1092[franchise/franchise] Q18043309[universe/universe]
+now:  tv:Firefly (TV series) || movie:Serenity (2005 film) || Q17376102[universe/universe] Q5451845[franchise/franchise]
+now:  tv:The Mandalorian || tv:Andor (TV series) || Q19786052[universe/universe] Q462[franchise+based_on/franchise+based_on]
+now:  tv:The Mandalorian || movie:Star Wars (film) || Q19786052[universe/universe] Q462[franchise+based_on/franchise]
+now:  tv:The Mandalorian || movie:The Empire Strikes Back || Q19786052[universe/universe] Q462[franchise+based_on/franchise]
+now:  tv:The Mandalorian || game:Star Wars: Knights of the Old Republic (video game) || Q462[franchise+based_on/franchise]
+now:  tv:Andor (TV series) || movie:Star Wars (film) || Q19786052[universe/universe] Q462[franchise+based_on/franchise]
+now:  tv:Andor (TV series) || movie:The Empire Strikes Back || Q19786052[universe/universe] Q462[franchise+based_on/franchise]
+now:  tv:Andor (TV series) || game:Star Wars: Knights of the Old Republic (video game) || Q462[franchise+based_on/franchise]
+now:  tv:Foundation (TV series) || book:Foundation (Isaac Asimov novel) || Q1564644[based_on/series]
+now:  tv:Ghost in the Shell: Stand Alone Complex || movie:Ghost in the Shell (1995 film) || Q69297552[universe/universe] Q92582[based_on/based_on]
+now:  tv:Castlevania (TV series) || game:Castlevania: Symphony of the Night || Q139388161[franchise/franchise] Q2515184[based_on/series]
+now:  tv:The Walking Dead (TV series) || game:The Walking Dead (video game) || Q3177580[franchise/franchise] Q340181[based_on/based_on]
+now:  tv:The Last of Us (TV series) || game:The Last of Us || Q1986744[based_on/itself] Q28062624[franchise/franchise+series] Q64418453[universe/universe]
+now:  tv:The Last of Us (TV series) || game:The Last of Us Part II || Q28062624[franchise/franchise+series] Q64418453[universe/universe]
+now:  tv:Station Eleven (miniseries) || book:Station Eleven || Q20645702[based_on/itself]
+now:  tv:The Handmaid's Tale (TV series) || book:The Handmaid's Tale || Q1541914[based_on/itself]
+now:  tv:The Man in the High Castle (TV series) || book:The Man in the High Castle || Q749783[based_on/itself]
+now:  tv:Good Omens (TV series) || book:Good Omens || Q1052459[based_on/itself]
+now:  tv:American Gods (TV series) || book:American Gods || Q430514[based_on/itself]
+now:  tv:Pride and Prejudice (1995 TV series) || movie:Pride & Prejudice (2005 film) || Q170583[based_on/based_on]
+now:  tv:Pride and Prejudice (1995 TV series) || book:Pride and Prejudice || Q170583[based_on/itself]
+now:  tv:Normal People (TV series) || book:Normal People || Q55360383[based_on/itself]
+now:  tv:Sacred Games (TV series) || book:Sacred Games (novel) || Q2210960[based_on/itself]
+now:  tv:Mahabharat (1988 TV series) || book:Mahabharata || name rule
+now:  movie:The Lord of the Rings: The Fellowship of the Ring || book:The Lord of the Rings || name rule
+now:  movie:The Lord of the Rings: The Fellowship of the Ring || book:The Hobbit || same_story.json
+now:  movie:The Lord of the Rings: The Fellowship of the Ring || book:The Silmarillion || same_story.json
+now:  movie:Dune (2021 film) || book:Dune (novel) || Q18011049[franchise/franchise] Q190192[based_on/itself]
+now:  movie:The Godfather || movie:The Godfather Part II || Q142574466[franchise/franchise] Q243556[based_on/based_on] Q3225260[series/series]
+now:  movie:The Godfather || book:The Godfather (novel) || Q142574466[franchise/franchise] Q243556[based_on/itself]
+now:  movie:The Godfather Part II || book:The Godfather (novel) || Q142574466[franchise/franchise] Q243556[based_on/itself]
+now:  movie:No Country for Old Men || book:No Country for Old Men (novel) || Q611689[based_on/itself]
+now:  movie:True Grit (2010 film) || book:True Grit (novel) || Q1276950[based_on/itself]
+now:  movie:Excalibur (film) || book:The Once and Future King || Q1136104[based_on/based_on]
+now:  movie:Blade Runner || movie:Blade Runner 2049 || Q48724847[franchise/franchise]
+now:  movie:Blade Runner || book:Do Androids Dream of Electric Sheep? || Q48724847[franchise/franchise] Q605249[based_on/itself]
+now:  movie:Blade Runner 2049 || book:Do Androids Dream of Electric Sheep? || Q48724847[franchise/franchise]
+now:  movie:Akira (1988 film) || book:Akira (manga) || Q91486[based_on/itself]
+now:  movie:The Terminator || movie:Terminator 2: Judgment Day || Q124044064[universe/universe] Q620588[franchise/franchise] Q98063049[series/series]
+now:  movie:The Martian (film) || book:The Martian (Weir novel) || Q124083179[universe/universe] Q17111624[based_on/itself]
+now:  movie:Alien (film) || movie:Aliens (film) || Q143039478[series/series] Q1990792[franchise/franchise] Q26996109[universe/universe]
+now:  movie:Alien (film) || game:Alien: Isolation || Q26996109[universe/universe]
+now:  movie:Aliens (film) || game:Alien: Isolation || Q26996109[universe/universe]
+now:  movie:Star Wars (film) || movie:The Empire Strikes Back || Q19786052[universe/universe] Q22092344[series/series] Q25540859[series/series] Q462[franchise/franchise]
+now:  movie:Star Wars (film) || game:Star Wars: Knights of the Old Republic (video game) || Q462[franchise/franchise]
+now:  movie:The Empire Strikes Back || game:Star Wars: Knights of the Old Republic (video game) || Q462[franchise/franchise]
+now:  movie:Mad Max: Fury Road || movie:Mad Max 2 || Q3275141[franchise+series/franchise+series]
+now:  movie:The Road (2009 film) || book:The Road || Q1140295[based_on/itself]
+now:  movie:Spider-Man: Into the Spider-Verse || game:Spider-Man (2018 video game) || name rule
+now:  movie:The Dark Knight || game:Batman: Arkham City || Q2695156[based_on/based_on]
+now:  movie:The Shining (film) || book:The Shining (novel) || Q470937[based_on/itself]
+now:  movie:Annihilation (film) || book:Annihilation (VanderMeer novel) || Q16961640[based_on/itself]
+now:  movie:Bram Stoker's Dracula (1992 film) || book:Dracula || Q41542[based_on/itself]
+now:  movie:Master and Commander: The Far Side of the World || book:Master and Commander || Q923416[based_on/itself]
+now:  movie:Apocalypse Now || book:Heart of Darkness || Q129778[based_on/itself]
+now:  movie:Pride & Prejudice (2005 film) || book:Pride and Prejudice || Q170583[based_on/itself]
+now:  book:The Lord of the Rings || book:The Hobbit || Q142330074[franchise/franchise] Q81738[universe/universe]
+now:  book:The Lord of the Rings || book:The Silmarillion || Q142330074[franchise/franchise] Q81738[universe/universe]
+now:  book:The Hobbit || book:The Silmarillion || Q142330074[franchise/franchise] Q81738[universe/universe]
+now:  book:The Last Wish (book) || book:Blood of Elves || Q11835640[series/series] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  book:The Last Wish (book) || game:The Witcher 3: Wild Hunt || Q11835640[series/based_on] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  book:Blood of Elves || game:The Witcher 3: Wild Hunt || Q11835640[series/based_on] Q142592704[franchise/franchise] Q1989642[universe/universe]
+now:  book:The Song of Achilles || book:Iliad || Q8275[based_on/itself]
+now:  book:Iliad || book:Odyssey || Q578605[series/series]
+now:  book:Metro 2033 (novel) || game:Metro Exodus || Q1925693[universe+series/universe] Q916423[itself/based_on]
+now:  game:Red Dead Redemption 2 || game:Red Dead Redemption || Q116151681[universe/universe] Q3422689[series/series]
+now:  game:Grand Theft Auto V || game:Grand Theft Auto IV || Q132730[series/series] Q2803119[universe/universe]
+now:  game:Grand Theft Auto V || game:Grand Theft Auto: San Andreas || Q132730[series/series]
+now:  game:Grand Theft Auto IV || game:Grand Theft Auto: San Andreas || Q132730[series/series]
+now:  game:The Elder Scrolls V: Skyrim || game:The Elder Scrolls III: Morrowind || Q106608779[franchise/franchise] Q111194616[universe/universe] Q466530[series/series]
+now:  game:Baldur's Gate 3 || game:Baldur's Gate II: Shadows of Amn || Q2640148[series/series]
+now:  game:Dragon Age: Origins || game:Dragon Age: Inquisition || Q1766436[series/series]
+now:  game:Crusader Kings III || game:Crusader Kings II || Q140610423[universe/universe] Q99535472[series/series]
+now:  game:Total War: Shogun 2 || game:Total War: Warhammer II || Q380346[series/series]
+now:  game:Final Fantasy Tactics || game:Final Fantasy XVI || Q12391356[franchise/franchise]
+now:  game:Final Fantasy Tactics || game:Final Fantasy VII || Q12391356[franchise/franchise] Q99415917[universe/universe]
+now:  game:Final Fantasy Tactics || game:Final Fantasy VI || Q12391356[franchise/franchise] Q99415917[universe/universe]
+now:  game:Final Fantasy Tactics || game:Final Fantasy X || Q12391356[franchise/franchise] Q99415917[universe/universe]
+now:  game:Final Fantasy XVI || game:Final Fantasy VII || Q12391356[franchise/franchise] Q99416119[series/series]
+now:  game:Final Fantasy XVI || game:Final Fantasy VI || Q12391356[franchise/franchise] Q99416119[series/series]
+now:  game:Final Fantasy XVI || game:Final Fantasy X || Q12391356[franchise/franchise] Q99416119[series/series]
+now:  game:Final Fantasy VII || game:Final Fantasy VI || Q12391356[franchise/franchise] Q99415917[universe/universe] Q99416119[series/series]
+now:  game:Final Fantasy VII || game:Final Fantasy X || Q12391356[franchise/franchise] Q99415917[universe/universe] Q99416119[series/series]
+now:  game:Final Fantasy VI || game:Final Fantasy X || Q12391356[franchise/franchise] Q99415917[universe/universe] Q99416119[series/series]
+now:  game:Persona 5 || game:Persona 4 || Q1083352[series/series] Q116773825[universe/universe] Q116778533[franchise/franchise]
+now:  game:The Legend of Zelda: Breath of the Wild || game:The Legend of Zelda: Ocarina of Time || Q12393[series/series] Q126726085[franchise/franchise] Q1399781[universe/universe]
+now:  game:The Legend of Zelda: Breath of the Wild || game:The Legend of Zelda: Majora's Mask || Q12393[series/series] Q126726085[franchise/franchise] Q1399781[universe/universe]
+now:  game:The Legend of Zelda: Ocarina of Time || game:The Legend of Zelda: Majora's Mask || Q12393[series/series] Q126726085[franchise/franchise] Q1399781[universe/universe]
+now:  game:God of War (2018 video game) || game:God of War Ragnarök || Q390137[series/series] Q99399853[universe/universe]
+now:  game:God of War (2018 video game) || game:God of War II || Q390137[series/series] Q99399853[universe/universe]
+now:  game:God of War Ragnarök || game:God of War II || Q390137[series/series] Q99399853[universe/universe]
+now:  game:Assassin's Creed II || game:Assassin's Creed IV: Black Flag || Q110915046[franchise/franchise] Q420292[series/series] Q96308158[universe/universe]
+now:  game:Assassin's Creed II || game:Assassin's Creed Valhalla || Q110915046[franchise/franchise] Q420292[series/series] Q96308158[universe/universe]
+now:  game:Assassin's Creed IV: Black Flag || game:Assassin's Creed Valhalla || Q110915046[franchise/franchise] Q420292[series/series] Q96308158[universe/universe]
+now:  game:Uncharted 2: Among Thieves || game:Uncharted 4: A Thief's End || Q1064135[series/series] Q122264888[universe/universe]
+now:  game:Deus Ex (video game) || game:Deus Ex: Human Revolution || Q746459[series/series]
+now:  game:Portal 2 || game:Half-Life 2 || Q18822315[universe/universe]
+now:  game:BioShock || game:BioShock Infinite || Q4914658[series/series]
+now:  game:Control (video game) || game:Alan Wake 2 || Q119846985[universe/universe]
+now:  game:Resident Evil 4 || game:Resident Evil 2 (2019 video game) || Q109303478[series/series] Q17520607[universe/universe] Q220260[franchise/franchise]
+now:  game:Mass Effect 2 || game:Mass Effect (video game) || Q3551236[universe/universe] Q953242[franchise+series/franchise+series]
+now:  game:The Last of Us || game:The Last of Us Part II || Q28062624[franchise+series/franchise+series] Q64418453[universe/universe]
+now:  game:Fallout: New Vegas || game:Fallout 3 || Q111195255[universe/universe] Q167835[series/series]
+```
+
+### Fixes after the review FAIL (base 3668eae; tests and docs only, `src/` unchanged)
+
+Micro-plan: `tests/test_filter.py` (page and method names, name-rule boundaries, a hand-worked score table), then every other test added in this step; IMPLEMENTATION and the note in `tests/test_embeddings.py`. Invariants: I1, I3. Patterns: P2. §5: punctuation, titles. §7: no effect. Worked example: Alder and Birch hold six themes in reverse order: cosine 2.25/2.835 = 50/63, times 0.45 = 5/14.
+
+- **Page (I1).** The fake methods carry the five real names, checked against `systems()`. Each takes each of five disjoint pairs of made-up titles in turn, so the page moves if any one is put first or last. A second comparison pools the same six titles with other ones chosen by three methods, so ordering by how many chose a title, or showing that number, fails too.
+- **Name rule.** 7 and 8 characters for the trailing letter, 4 and 5 before a colon, 1 and 2 extra letters, each in both argument orders; also which part of the title counts.
+- **Scores.** A made-up four-title table worked by hand in the test's docstring; each weight joins its own pair. How rare a tag is (the IDF factor, not one of the frozen numbers, unchanged by this step) is made to cancel, so no test here covers it.
+- **Other tests of this step, strengthened:** one per franchise against any earlier pick; fixed picks also repeat the start; a shared franchise is not `linked()`; bad lists (ids as an object, a bad second group, `{}` as the file, the "reason" message); two more accepted game types; two problems that must both be printed.
+- **Docs.** IMPLEMENTATION: a "television series season" passes the TV check (one row). The embeddings note cites PROGRESS.md: the 1.1 entry here has no recorded result.
+
+The new tests pass on the current code, so they were seen failing against mutants (scratch copy): 66 of 66 caught. Each of the five methods first and last, before and after the shuffle (20); most-chosen first, vote count and method names on the page; extra letters `== 0`, `== 2`, `<= 2`, `>= 1`; trailing-letter minimum 1, 7, 9 and on the longer title; colon minimum 1, 4, 6, 7; six other ways to misread a title and two ways to skip cleaning it; `WEIGHTS` ignored, each weight ignored, two swapped; `ORDER` ignored, reversed, sixth tag dropped; `LINK_BONUS` ignored, one way only, on the diagonal; franchise dedupe against only the first or last pick; fixed picks filtered; franchise counted as linked; three looser list checks; two narrower game patterns; only the first problem printed.
+
+- **Equivalent, so not catchable:** extra letters `<= 1` (a difference of 0 with the same start is an equal title), and dropping `colon and` (without a colon the main title is the whole title, which equality already joins).
+
+`/opt/anaconda3/bin/python -m pytest -q tests` -> 261 passed (replaces the 242 above; the 29 mutants above are apart from these). Lint §11.6 on the changed Python: all checks passed. `data/catalogue.json` (`270a28607c11`) and `data/embeddings.npz` (`bef8bb92c5fc`) unchanged.
+
+### Fixes after the second review FAIL (base 3668eae; tests, plus one local renamed)
+
+Micro-plan:
+
+- `tests/test_filter.py`: shared items in every pair of the four fields and as the other title's own item, both orders; a control pair; `linked()` with a second value; `rank()` medium, start, count and ties; an unknown id first, middle, last and in a second group. `tests/test_catalogue.py`: `type_problem()` word boundaries and each "... series" alternative.
+- `src/recommend.py`: the local `words` in `profile_parts` renamed `tags`, nothing else.
+- Invariants: I3 (no weight, rule or data change), I5, I8. Patterns: P2, P3. §5: punctuation, non-Latin letters, ties, repeatability. §7: no effect.
+- Worked example: `franchise: [Q-a, Q1, Q-c]` against `based_on: [Q-b, Q1, Q-d]`, titles *Alder* and *Birch*: one story, by `Q1` alone.
+
+Seen failing: these tests pass on the current code, so each was checked against the mutants below in scratch copies. Against the 261 tests of the last entry, 58 of the 214 mutants of the first run survived (among them `-> *[]` for `franchise`, `universe` and `based_on`, and dropping `qid`, the reviewer's blocker). With the new tests only equivalent ones survived. The 16 field-name mutants were added after and were all caught.
+
+**230 mutants: 219 caught, 9 equivalent, 2 survive** (the two `REFUSE tv` ones marked `**` below; see the third review's entry). `*` marks one of the 58 that passed the 261 tests. "Caught by" is the first test that failed (`pytest -x`).
+
+| Where | Mutant | Caught by |
+|---|---|---|
+| NOT_SERIES | `"Q26705935",` → `"Q0",`; `"Q104830727"}` → `"Q0"}` | `test_films_that_only_share_a_list_are_different_stories` |
+| words | `r"\W+", "` → `r"\W", "` *; `", " ", title` → `", "", title` *; `", title.lower()).strip(` → `", title).strip(`; `lower()).strip()` → `lower())`; `sub(r"\W+",` → `sub(r"[^a-z0-9]+",` *; `sub(r"\W+",` → `sub(r"[\W\d]+",` * | `test_the_name_rule` |
+| load | `/ "same_story.json",` → `/ "same.json",`; `- {"ids", "why"}:` → `- {"why"}:`; `{"ids", "why"}:` → `{"ids"}:`; `(g) - {"ids` → `(g) & {"ids`; `len(set(got)) == len(got) >= 2` → `len(set(got)) == len(got) == 2`; `if i not in known]` → `if i in known]` | `test_all_five_methods_are_listed_without_the_file` |
+| load | `set(ids)` → `set(ids[1:])`; `len(set(got)) == len(got) >= 2` → `len(set(got)) == len(got) >= 3`; `in groups]` → `in groups[:1]]` | `test_every_two_titles_of_a_group_are_joined_and_groups_do_not_chain` |
+| load | `raise ValueError(f"{path}: {why}")` → `raise ValueError(f"{why}")`; `raise ValueError(f"{path}: {why}")` → `return None`; `json.JSONDecodeError as e: stop(e)` → `json.JSONDecodeError: groups = []`; `except json.JSONDecodeError as e` → `except KeyError as e`; `if not isinstance(groups, list):` → `if False:`; `(groups, list):` → `(groups, (list, dict)):`; `dict) or set(g` → `dict) and set(g`; `if not isinstance(g, dict) or set(g)` → `if set(g)` *; `, dict) or set(g) - {"ids", "why"}:` → `, dict):`; `(g, dict) or` → `(g, (dict, list)) or` *; `"why"}:` → `"why", "also"}:`; `("why")` → `("why", "w")`; `isinstance(got, list) and` → (removed); `isinstance(got, list) and` → `isinstance(got, (list, dict)) and`; `isinstance(got, list) and` → `isinstance(got, (list, str)) and` *; `all(isinstance(i, str) for i in got) and` → (removed); `all(isinstance(i` → `any(isinstance(i`; `len(set(got)) == len(got) >= 2` → `len(got) >= 2`; `len(set(got)) == len(got) >= 2` → `len(set(got)) >= 2` *; `len(set(got)) == len(got) >= 2` → `len(set(got)) == len(got) >= 1`; `len(set(got)) == len(got) >= 2` → `len(set(got)) == len(got)`; `if not (isinstance(why, str) and why.strip()):` → `if not why.strip():`; `if not (isinstance(why, str) and why.strip()):` → `if not isinstance(why, str):`; `and why.strip()):` → `and why):`; `str) and why.strip` → `str) or why.strip`; `if not (isinstance(why, str) and why.strip()):` → `if False:`; `in got if i` → `in got[:1] if i`; `in got if i` → `in got[1:] if i` *; `in got if i` → `in got[:-1] if i`; `in got if i` → `in got[-1:] if i` *; `in got if i` → `in got[::2] if i`; `in got if i` → `in got[:2] if i` *; `:= [i for i in got if i not in known]:` → `:= []:` | `test_a_bad_list_stops_the_run_and_names_the_fault` |
+| load | `in groups]` → `in groups[1:]]`; `"ids"] for g` → `"ids"][:2] for g`; `return [g["ids"] for g in groups]` → `return []` | `test_the_fellowship_film_is_middle_earth` |
+| init | `in group} for` → `in group[:2]} for`; `cls(rows, load_same_story([r["id"] for r in rows]))` → `cls(rows)` | `test_the_fellowship_film_is_middle_earth` |
+| init | `group in same]` → `group in list(same)[:1]]`; `] for i in group} for group in same]` → `] for group in same for i in group}]` | `test_every_two_titles_of_a_group_are_joined_and_groups_do_not_chain` |
+| same_story | `self.rows[b]` → `self.rows[a]`; `keys(x) & keys(y)` → `keys(x) \| keys(y)`; `any(a in` → `all(a in` | `test_saved_vectors_rank_by_angle` |
+| keys | `r["qid"],` → (removed) * | `test_a_title_that_another_title_names_is_the_same_story` |
+| keys | `*f.get("franchise", [])` → `*[]` *; `*f.get("franchise", [])` → `*f.get("franchise", [])[:1]` *; `*f.get("franchise", [])` → `*f.get("franchise", [])[-1:]` *; `*f.get("universe", [])` → `*[]` *; `*f.get("universe", [])` → `*f.get("universe", [])[:1]` *; `*f.get("universe", [])` → `*f.get("universe", [])[-1:]` *; `*f.get("based_on", [])` → `*[]` *; `*f.get("based_on", [])` → `*f.get("based_on", [])[:1]` *; `*f.get("based_on", [])` → `*f.get("based_on", [])[-1:]` *; `*f.get("series", [])` → `*f.get("series", [])[-1:]` *; `return {r["qid"], *f.get("franchise", []), *f.get("universe", []), *f.get("based_on", []), *f.get("series", [])} - NOT_SERIES` → `return {(k, q) for k in ["franchise", "universe", "based_on", "series"] for q in f.get(k, []) if q not in NOT_SERIES} \| {r["qid"]}` * | `test_a_shared_item_joins_two_titles_whichever_field_holds_it` |
+| keys | `*f.get("series", [])` → `*[]`; `*f.get("series", [])` → `*f.get("series", [])[:1]` | `test_a_list_does_not_hide_a_real_link` |
+| keys | `- NOT_SERIES` → (removed); `[])} -` → `[]), *f.get("creator", [])} -` | `test_films_that_only_share_a_list_are_different_stories` |
+| keys | `), *f.get("series", [])} - NOT_SERIES` → `), *(set(f.get("series", [])) - NOT_SERIES)}` * | `test_a_list_is_not_a_story_under_any_field` |
+| keys | `[])} -` → `[]), *f.get("genre", [])} -`; `[])} -` → `[]), *f.get("inspired_by", [])} -` | `test_every_system_gives_two_valid_picks` |
+| same_story | `keys(x) & keys(y)` → `keys(x) == keys(y)`; `keys(x) & keys(y)` → `keys(x) <= keys(y)`; `keys(x) & keys(y)` → `False`; `keys(x) & keys(y)` → `keys(x) & {y['qid']}`; `keys(x) & keys(y)` → `{x['qid']} & keys(y)`; `or any(` → `and any(`; `return True` → `return False` | `test_same_story_catches_adaptations_but_not_strangers` |
+| same_story | `keys(x) & keys(y)` → `len(keys(x) & keys(y)) > 1` | `test_a_list_does_not_hide_a_real_link` |
+| same_story | `in group and b in` → `in group or b in`; `any(a in group and b in` → `any(b in` | `test_every_system_gives_two_valid_picks` |
+| same_story | `in group and b in group for group` → `in group for group` | `test_every_two_titles_of_a_group_are_joined_and_groups_do_not_chain` |
+| same_story | `any(a in group and b in group for group in self.listed)` → `False` | `test_the_fellowship_film_is_middle_earth` |
+| name | `(x, y)]` → `(x, x)]`; `return n[0] == n[1]` → `return n[0] != n[1]` | `test_saved_vectors_rank_by_angle` |
+| name | `= [words(r["title"]) for` → `= [r["title"].lower() for`; `y), (n[1], x)):` → `y),):`; `((n[0], y), (n[1], x)):` → `((n[1], x),):`; `0], y), (n[1], x)):` → `0], x), (n[1], y)):`; `r["title"].partition(":")` → `r["title"].partition("-")`; `len(other) >= 5` → `len(other) == 5`; `words(main) == other` → `main.lower() == other`; `return True` → `return False` | `test_names_alone_still_join_these` |
+| name | `r["title"].partition(":")` → `r["title"].rpartition(":")`; `r["title"].partition(":")` → `r["title"].partition(": ")` *; `len(other) >= 5` → `len(other) >= 4`; `len(other) >= 5` → `len(other) >= 6`; `len(other) >= 5` → `len(other) > 5`; `len(other) >= 5` → `True`; `len(other) >= 5` → `len(r["title"]) >= 5`; `len(other) >= 5` → `len(main) >= 5` *; `words(main) == other` → `other.startswith(words(main))`; `words(main) == other` → `words(main).endswith(other)`; `return n[0] == n[1]` → `return False` | `test_the_name_rule` |
+| name | `r["title"].partition(":")` → `r["title"].partition(" ")`; `words(main) == other` → `other in words(main)`; `words(main) == other` → `words(main).startswith(other)` | `test_a_title_that_only_starts_with_another_title_is_not_the_same_story` |
+| name | `colon and len` → `colon or len`; `and words(main)` → `or words(main)`; `words(main) == other` → `words(main) != other` | `test_every_system_gives_two_valid_picks` |
+| name | `sorted(n, key=len)` → `sorted(n, key=len, reverse=True)`; `sorted(n, key=len)` → `n`; `return n[0] == n[1]` → `return n[0] in n[1]` | `test_same_story_catches_adaptations_but_not_strangers` |
+| trailing | `len(short) >= 8` → `len(short) >= 7`; `len(short) >= 8` → `len(short) >= 9`; `len(short) >= 8` → `len(short) > 8`; `len(short) >= 8` → `len(long) >= 8`; `len(short) >= 8` → `True`; `long.startswith(short)` → `short in long`; `len(long) - len(short) == 1` → `len(long) - len(short) <= 2`; `len(long) - len(short) == 1` → `len(long) - len(short) >= 1`; `len(long) - len(short) == 1` → `True` | `test_the_name_rule` |
+| trailing | `len(short) >= 8` → `len(short) == 8`; `long.startswith(short)` → `long.endswith(short)`; `len(long) - len(short) == 1` → `len(long) - len(short) == 2`; `len(long) - len(short) == 1` → `len(long) - len(short) == 0`; `return True` → `return False` | `test_same_story_catches_adaptations_but_not_strangers` |
+| trailing | `long.startswith(short)` → `True`; `>= 8 and long` → `>= 8 or long`; `(short) and len` → `(short) or len` | `test_every_system_gives_two_valid_picks` |
+| linked | `self.rows[b]["qid"] in x.get("inspired_by", []) or` → (removed); `or self.rows[a]["qid"] in y.get("inspired_by", [])` → (removed); `or` → `and`; `x.get("inspired_by", [])` → `x.get("inspired_by", [])[:1]` *; `x.get("inspired_by", [])` → `x.get("based_on", [])`; `y.get("inspired_by", [])` → `y.get("inspired_by", [])[:1]` *; `y.get("inspired_by", [])` → `y.get("based_on", [])`; `self.rows[b]["qid"]` → `self.rows[a]["qid"]`; `self.rows[a]["qid"]` → `self.rows[b]["qid"]`; `return direct or bool(set(` → `return bool(set(`; `x.get("creator", [])` → `x.get("creator", [])[:1]`; `y.get("creator", [])` → `y.get("creator", [])[:1]`; `&` → `\|`; `&` → `<=` | `test_linked` |
+| linked | `return direct or bool(set` → `return direct and bool(set`; `return direct or bool(set(x.get("creator", [])) & set(y.get("creator", [])))` → `return direct`; `x.get("creator", [])` → `x.get("franchise", [])`; `y.get("creator", [])` → `y.get("franchise", [])`; `&` → `==` | `test_a_shared_studio_links_two_games_but_does_not_make_them_one_story` |
+| rank | `or self.medium[b] != medium or self.same_story(a,` → `or self.same_story(a,`; `!= medium or self.same_story(a, b):` → `!= medium:`; `= a or self.medium` → `= a and self.medium`; `= medium or self.same_story` → `= medium and self.same_story` | `test_every_system_gives_two_valid_picks` |
+| rank | `[b] != medium` → `[b] == medium`; `if any(self.same_story` → `if all(self.same_story`; `if len(picks) == k:` → `if len(picks) == k + 1:`; `if len(picks) == k:` → `if len(picks) == k - 1:`; `if len(picks) == k:` → `if False:`; `break` → `continue`; `medium, k=2):` → `medium, k=3):`; `medium, k=2):` → `medium, k=1):`; `np.argsort(-S[a]` → `np.argsort(S[a]`; `in picks]` → `in picks[::-1]]` | `test_saved_vectors_rank_by_angle` |
+| rank | `if any(self.same_story(b, p) for p in picks):` → `if False:`; `in picks):` → `in picks[:1]):`; `in picks):` → `in picks[-1:]):`; `self.same_story(b, p)` → `self.same_story(a, p)` | `test_one_title_per_franchise` |
+| rank | `np.argsort(-S[a], kind="stable")` → `np.argsort(-S[a])` * | `test_equal_scores_are_picked_in_catalogue_order` |
+| KIND game | `\bvideo game$\|\bexpansion` → `\bvideo game\b\|\bexpansion`; `\bvideo game$\|\bexpansion` → `\bvideo game\|\bexpansion` | `test_a_series_franchise_character_or_wrong_medium_is_refused` |
+| KIND game | `: r"\bvideo game$\|` → `: r"video game$\|` *; `r"\bvideo game$\|\bexpansion` → `r"\bgame$\|\bexpansion` *; `game$\|\bexpansion pack\b` → `game$\|expansion pack\b` *; `\bexpansion pack\b"}` → `\bexpansion pack"}` *; `game$\|\bexpansion pack\b"}` → `game$\|\bpack\b"}` *; `$\|\bexpansion pack\b"}` → `$\|\bexpansion\b"}` * | `test_a_game_type_needs_video_game_or_expansion_pack_as_whole_words` |
+| KIND game | `: r"\bvideo game$\|` → `: r"^video game$\|`; `bvideo game$\|\bexpansion pack\b"}` → `bvideo game$"}` | `test_single_works_are_accepted` |
+| KIND game | `r"\bvideo game$\|\bexpansion pack\` → `r"\bexpansion pack\` | `test_an_override_changes_the_page_but_not_the_id_or_title` |
+| KIND game | `\bexpansion pack\b"}` → `\bexpansion pack$"}` * | `test_an_expansion_pack_need_not_end_the_type` |
+| REFUSE tv | `MANY + r"\|` → `r"`; `\bepisode\b\|` → (removed); `(film\|` → `(` | `test_a_series_franchise_character_or_wrong_medium_is_refused` |
+| REFUSE tv | `\bepisode\b` → `episode\b` *; `\bepisode\b` → `\bepisod` *; `series",` → `",` * | `test_a_tv_type_that_only_looks_like_a_refused_one_is_let_through` |
+| REFUSE tv | `\bepisode\b` → `\bepisode` **; `\bepisode\b` → `\bepisodes?\b` ** | none: survives |
+| REFUSE tv | `\|video game\|` → `\|` *; `\|book\|` → `\|` *; `\|novel\|` → `\|` *; `\|manga\|` → `\|` *; `\|comics?\|` → `\|` *; `\|comics?\|` → `\|comics\|` *; `\|comics?\|` → `\|comic\|` *; `\|literary)` → `)` * | `test_a_tv_type_that_also_names_a_series_of_something_else_or_an_episode_is_refused` |
+| REFUSE tv | `(film\|video game\|book\|novel\|manga\|comics?\|literary) series` → `series` | `test_single_works_are_accepted` |
+| field | `(r["title"])` → `(r["page"])`; `r["title"].partition(":")` → `r["page"].partition(":")`; `r["qid"]` → `r["page"]`; `, same=()):` → `, same=None):` | `test_saved_vectors_rank_by_angle` |
+| field | `(r["title"])` → `(r["id"])` | `test_same_story_catches_adaptations_but_not_strangers` |
+| field | `r["title"].partition(":")` → `r["id"].partition(":")` | `test_names_alone_still_join_these` |
+| field | `r["qid"]` → `r["id"]` | `test_a_title_that_another_title_names_is_the_same_story` |
+| field | `self.rows[b]["qid"]` → `self.rows[b]["page"]`; `self.rows[b]["qid"]` → `self.rows[b]["id"]`; `self.rows[a]["qid"]` → `self.rows[a]["page"]`; `self.rows[a]["qid"]` → `self.rows[a]["id"]` | `test_linked` |
+| field | `isinstance(i, str)` → `isinstance(i, (str, int))`; `isinstance(why, str)` → `isinstance(why, (str, int))` | `test_a_bad_list_stops_the_run_and_names_the_fault` |
+| field | `g.get("why")` → `g.get("reason")`; `g.get("ids")` → `g.get("why")`; `[g["ids"] for` → `[g["why"] for` | `test_all_five_methods_are_listed_without_the_file` |
+
+| Where | Mutant | Equivalent because |
+|---|---|---|
+| load | `("ids"), g` → `("ids", []), g` * | a missing `ids` read as `[]` fails the two-ids check, with the same message |
+| name | `colon and len` → `len` * | without a colon the main title is the whole title, which the last line (equality) joins anyway |
+| name | `len(other) >= 5` → `len(words(main)) >= 5` * | the same line requires `words(main) == other`, so both lengths are one number |
+| name | `sorted(n, key=len)` → `sorted(n)` * | if one string starts the other, alphabetical and length order agree; if not, `startswith` fails both ways |
+| trailing | `len(long) - len(short) == 1` → `len(long) - len(short) <= 1` * | a difference of 0 with the same start is an equal title, which the last line joins anyway |
+| trailing | `len(long) - len(short) == 1` → `len(long) - len(short) < 2` * | a difference of 0 with the same start is an equal title, which the last line joins anyway |
+| rank | `if b == a or self.medium[` → `if self.medium[` * | `same_story(a, a)` is always true (own item, own name), so `b == a` is skipped either way |
+| rank | `self.same_story(a, b):` → `self.same_story(b, a):` * | `same_story` is symmetric |
+| rank | `if len(picks) == k:` → `if len(picks) >= k:` * | picks grow one at a time, so for every `k >= 1` (every caller) both stop at the same pick |
+
+Checks: `/opt/anaconda3/bin/python -m pytest -q tests` -> 322 passed (replaces the 261 above). Lint §11.6 on the changed Python: all checks passed. The `profile`, `text`, `genre` and `embedding` score tables have the same SHA-256 before and after the rename; joined pairs 126 (`list_pairs.py`). `data/catalogue.json` (`270a28607c11`) and `data/embeddings.npz` (`bef8bb92c5fc`) unchanged. No method's picks were looked at.
+
+Behaviour the new tests now pin, which no step named: a "list" item doesn't join under any of the four fields.
+
+### Fixes after the third review (base 3668eae; tests and docs only, `src/` unchanged)
+
+Micro-plan:
+
+- `tests/test_filter.py`: one test over `profile`, `text`, `genre` and `embedding` through `systems()`, with a made-up score table; `test_the_name_rule` also within one medium. `tests/test_catalogue.py`: drop the plural "episodes" case. IMPLEMENTATION and "Limits" above: the sentence on numbered sequels.
+- Invariants: I5 (one filter for every method), I1 and I3 (made-up titles, no real pick looked at). Patterns: P2, P11. §5: punctuation and colons in titles; same and different media. §7: no effect.
+- Worked example: scores 9, 8, 7, 6, 5 for *Again* (the start's series), *Saga One* and *Saga Two* (one series), *Alone*, *Spare*. Skip *Again*, take *Saga One*, skip *Saga Two*, take *Alone*.
+
+Seen failing (the new tests pass on the current code, so against mutants in a scratch copy):
+
+| Mutant | Caught by | Key line |
+|---|---|---|
+| one-per-franchise only for `profile` | `test_every_computed_method_goes_through_the_shared_filter` (text, genre, embedding) | `['book:Saga One', 'book:Saga Two'] == ['book:Saga One', 'book:Alone']` |
+| start filter skipped, for each of the four methods in turn (4) | the same test, that method | `['book:Again', 'book:Saga One'] == ...` |
+| one-per-franchise skipped, for each of the four methods in turn (4) | the same test, that method | `['book:Saga One', 'book:Saga Two'] == ...` |
+| `embedding` given its own unfiltered path in `systems()` | the same test, embedding | `['book:Again', 'book:Saga One'] == ...` |
+| whole name rule, subtitle rule, one-letter rule, equal names: each only across media (4) | `test_the_name_rule[one medium-...]` | `assert False == True` |
+
+14 of 14 caught. The reviewer's mutants "one-per-franchise only for `profile`" and "start filter skipped for `embedding`" were also run against the whole suite: both caught.
+
+- **Plural "episodes".** With that case gone, nothing pins the end of the word in `\bepisode\b`: `\bepisode` and `\bepisodes?\b` survive (`episode\b` and `\bepisod` are still caught). No step asked for that behaviour.
+- **Sequels.** Checked by running the name rule alone (facts removed, every item different) on all 595 titles: 35 pairs, of which the numbered sequels are the two named above. Titles only; no method run.
+
+`/opt/anaconda3/bin/python -m pytest -q tests` -> 353 passed (replaces the 322 above: 4 new cases, 28 more name-rule cases, 1 dropped). Lint §11.6 on the changed Python: all checks passed. `list_pairs.py`: 126 joined pairs. `data/catalogue.json` (`270a28607c11`) and `data/embeddings.npz` (`bef8bb92c5fc`) unchanged.

@@ -14,6 +14,9 @@ ORDER = [1.0, 0.85, 0.7, 0.55, 0.4]  # the first theme listed matters most
 LINK_BONUS = 0.08  # same creator, or one directly inspired the other
 MODEL = "nomic-embed-text"  # D-10
 EMBEDDINGS = DATA / "embeddings.npz"
+# Wikidata files these under "series", but each is a list of unrelated films.
+NOT_SERIES = {"Q26705935",   # BBC's 100 Greatest Films of the 21st Century
+              "Q104830727"}  # Studio Ghibli feature films
 REMAKE = f"Make it with `python src/embed.py` (needs Ollama running and `ollama pull {MODEL}`)."
 
 
@@ -37,16 +40,48 @@ def check_vectors(E, names):
         raise ValueError(f"{len(bad)} vectors are zero or not finite, the first for {bad[0]!r}")
 
 
+def words(title):
+    return re.sub(r"\W+", " ", title.lower()).strip()
+
+
+def load_same_story(ids):
+    """data/same_story.json: what Wikidata misses, as groups. Every two titles of a group are one story."""
+    path, known = DATA / "same_story.json", set(ids)
+
+    def stop(why):
+        raise ValueError(f"{path}: {why}")
+
+    try:
+        groups = json.loads(path.read_text())
+    except json.JSONDecodeError as e:
+        stop(e)
+    if not isinstance(groups, list):
+        stop(f"expected a list of groups, got {groups!r}")
+    for g in groups:
+        if not isinstance(g, dict) or set(g) - {"ids", "why"}:
+            stop(f'a group is {{"ids": [...], "why": "..."}}, got {g!r}')
+        got, why = g.get("ids"), g.get("why")
+        if not (isinstance(got, list) and all(isinstance(i, str) for i in got) and len(set(got)) == len(got) >= 2):
+            stop(f"a group needs two or more different ids, got {g!r}")
+        if not (isinstance(why, str) and why.strip()):
+            stop(f"a group needs a reason in why, got {g!r}")
+        if unknown := [i for i in got if i not in known]:
+            stop(f"not in the catalogue: {unknown}")
+    return [g["ids"] for g in groups]
+
+
 class Catalogue:
-    def __init__(self, rows):
+    def __init__(self, rows, same=()):
         self.rows = rows
         self.ids = [r["id"] for r in rows]
         self.ix = {i: n for n, i in enumerate(self.ids)}
         self.medium = np.array([r["medium"] for r in rows])
+        self.listed = [{self.ix[i] for i in group} for group in same]
 
     @classmethod
     def load(cls):
-        return cls(json.loads((DATA / "catalogue.json").read_text()))
+        rows = json.loads((DATA / "catalogue.json").read_text())
+        return cls(rows, load_same_story([r["id"] for r in rows]))
 
     # ---- facts ----
     def same_story(self, a, b):
@@ -54,14 +89,20 @@ class Catalogue:
         x, y = self.rows[a], self.rows[b]
         def keys(r):
             f = r["facts"]
-            return {r["qid"], *f.get("franchise", []), *f.get("universe", []), *f.get("based_on", []), *f.get("series", [])}
-        if keys(x) & keys(y):
+            return {r["qid"], *f.get("franchise", []), *f.get("universe", []), *f.get("based_on", []), *f.get("series", [])} - NOT_SERIES
+        if keys(x) & keys(y) or any(a in group and b in group for group in self.listed):
             return True
-        n = [re.sub(r"\W+", " ", r["title"].lower()).strip() for r in (x, y)]
+        n = [words(r["title"]) for r in (x, y)]
+        # A colon sets off a subtitle: "Spider-Man: Into the Spider-Verse" is a Spider-Man story. Words that merely
+        # follow are a different title ("Gravity Falls" and "Gravity"). Very short titles coincide too easily.
+        for other, r in ((n[0], y), (n[1], x)):
+            main, colon, _ = r["title"].partition(":")
+            if colon and len(other) >= 5 and words(main) == other:
+                return True
         short, long = sorted(n, key=len)
         if len(short) >= 8 and long.startswith(short) and len(long) - len(short) == 1:  # Mahabharat / Mahabharata
             return True
-        return n[0] == n[1] or (len(short) >= 5 and long.startswith(short + " "))
+        return n[0] == n[1]
 
     def linked(self, a, b):
         x, y = self.rows[a]["facts"], self.rows[b]["facts"]
@@ -73,11 +114,11 @@ class Catalogue:
     def profile_parts(self):
         out, n = {}, len(self.rows)
         for part in ["themes", "tones", "worlds", "shapes"]:
-            words = sorted({w for r in self.rows for w in r["profile"][part]})
-            M = np.zeros((n, len(words)))
+            tags = sorted({w for r in self.rows for w in r["profile"][part]})
+            M = np.zeros((n, len(tags)))
             for i, r in enumerate(self.rows):
                 for k, w in enumerate(r["profile"][part]):
-                    M[i, words.index(w)] = ORDER[min(k, 4)]
+                    M[i, tags.index(w)] = ORDER[min(k, 4)]
             M *= np.log(n / (M > 0).sum(0)) + 0.5  # rare tags say more than common ones
             M /= np.linalg.norm(M, axis=1, keepdims=True)
             out[part] = M @ M.T
