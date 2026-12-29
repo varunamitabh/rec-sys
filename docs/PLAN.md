@@ -111,7 +111,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
 - [x] **1.6 Rebuild once, and freeze.** Done 2026-12-28, `06b1228` on the task branch (RESULTS R8). (orchestrator, Tier R)
   - (`embed.py` is also run at the end of 1.4, so the suite stays green.) Run `catalogue.py`, `describe.py` and `embed.py` for real, then `build_test.py`, in the worktree. `descriptions.json` must be the one `describe.py` makes: no test compares its text with the pages. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
 
-**Gate T1:** every step has a PASS, both real checks pass, and a reviewer has audited the whole branch. Then the user says yes to the merge, which is what changes their `rate.html`. Before reloading it, they press **Save ratings** once, as a backup.
+**Gate T1: passed, merged into `main` 2026-12-28.** Every step has a PASS, both real checks pass, and a reviewer has audited the whole branch. Then the user says yes to the merge, which is what changes their `rate.html`. Before reloading it, they press **Save ratings** once, as a backup.
 
 ## T2: The verdict — approved as the purpose of Phase 0
 

@@ -8,14 +8,13 @@
 
 ## Resume here (state on 2026-12-28, fourth session)
 
-Every step of T1 is built, reviewed and committed on `xm-t1-blind-test`, and the page is rebuilt and frozen. Left:
+**T1 is merged into `main`** with the user's yes (2026-12-28; local only, not pushed). The branch audit passed, and all 1,305 tests pass on `main`. Now T2:
 
-1. **Audit of the whole branch: PASS** (2026-12-28, no blockers). Its notes are fixed, or listed under Leftovers.
-2. **The user's yes to merge into `main`.** Before they open the new page, they press **Save ratings** once on the old one, as a backup.
-3. After the merge, the user opens `rate.html` in the browser they rated in and checks that their earlier answers are there. If they aren't, stop: nothing is lost (the old key is never written, and the saved file is a second copy).
-4. Then T2: the user rates.
+1. **The user opens `rate.html`** in the browser they rated in and checks that their earlier answers are there. If they aren't, stop: nothing is lost (the old key is never written, and there is a saved file). Not confirmed yet.
+2. **The user rates** at least 30 usable titles, about 38 of the 50 at their current rate, and presses **Save ratings** at the end.
+3. **Score once** (PLAN 2.2), with the newest saved file, only when the user says they are finished. The first verdict is final.
 
-The picks, weights and page are frozen from here (I3): a change to any of them needs new starting titles or the user's decision.
+The picks, weights and page are frozen from here (I3): a change to any of them needs new starting titles or the user's decision. Don't run `src/build_test.py`.
 
 ## Where T1 stands
 
@@ -30,7 +29,7 @@ The picks, weights and page are frozen from here (I3): a change to any of them n
 | 1.3a | Descriptions | **Done**, `8d2aa6e`, merged into `xm-t1-blind-test`; PASS on a focused review after two full ones |
 | 1.3b | Page keeps earlier answers | **Done**, `f5e994f`; PASS on the second review, real check passed |
 | 1.8 | Finer rating scale, descriptions | **Done** in 1.2, 1.3a and 1.3b |
-| 1.6 | Rebuild once, and freeze | **Done**, `06b1228`; the branch audit is next |
+| 1.6 | Rebuild once, and freeze | **Done**, `06b1228`; branch audit PASS, merged into `main` |
 
 ## Questions for the user
 
@@ -43,20 +42,20 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 ## Watch out for
 
 - **The user is rating blind (I1).** Don't tell them which method made a pick.
-- **Their ratings:** `ratings-2026-12-27.json` in this folder (git-ignored, a copy of the file in Downloads) and the browser storage behind the old `rate.html`. Never edit either (I2). The first session saw the answers; don't open them to guide a fix. The user was asked to pause rating until the new page.
+- **Their ratings:** `ratings-2026-12-27.json` in this folder (git-ignored, a copy of the file in Downloads) and the browser storage behind the old `rate.html`. Never edit either (I2). The first session saw the answers; don't open them to guide a fix. When the user said they had backed up (2026-12-28), the only saved files found on this Mac were these two from 2026-12-27; the old answers also stay in the browser.
 - **The first verdict is permanent.** The new scorer writes `data/verdict.json` the first time it sees 30 usable titles. Any test or browser check of scoring runs in a scratch copy, never in a checkout. Don't git-ignore that file.
 - **UNVERIFIED in a real browser:** full storage (assumption A2 in `tests/page_stand_in.js`). Blocked storage was seen to work (RESULTS R8).
 - **What the user will notice on the new page:** a new title order, OK answers blank, about 24 picks per title.
 - **Descriptions:** 504 of 595 have a premise sentence. About 17 of the rest have a clear one the rule misses (*Fargo* is one). Known limits are in `dev/t1-descriptions/BUILD_LOG.md` on the branch. Run `src/describe.py` again after any change to the catalogue's pages.
-- **`main` still has the old four-method page and scorer.** Don't run `src/build_test.py` or `src/score.py` there.
-- **`data/embeddings.npz` on the branch matches the clean story text** (made 2026-12-27, about 2 minutes). Any change to a title or its story means running `src/embed.py` again, with Ollama running.
+- **`main` now has the real page and scorer.** Don't run `src/build_test.py` at all, or `src/score.py` before the user has finished rating.
+- **`data/embeddings.npz` matches the clean story text** (about 2 minutes to make). Any change to a title or its story means running `src/embed.py` again, with Ollama running.
 - **Rating effort:** at the current rate, 30 usable titles means rating about 38 of 50 (RESULTS R6).
 - **Weak tests are what fails reviews here.** All four full-review FAILs in 1.4 and 1.5 were for tests that a broken version would pass, never for wrong behaviour. Ask the builder from the start to break every line it adds or changes, one at a time, and to use realistic test data (real method names, texts longer than the 3,000-character fallback).
 - **Agents:** both are listed by name in the app. If not, see the fallback in ENGINEERING §11.1.
 - **Per-method counts of the rebuild** are in `data/rebuild_counts.md`. Never quote them to the user before the verdict (I1). The research report in the repo folder (line 105) also ties some title pairs to an early method.
-- **Before removing the task worktree,** copy its `data/cache/` to the main checkout: it has 78 files against 65, and `src/describe.py` needs them.
-- **Before any push:** older commits of the task branch hold a local folder path in the build log. Removing it from history needs a rewrite, and the user's yes.
-- **Leftovers** (not blocking): no test ties the committed `rate.html` to `data/answer_key.json` (they agreed at the audit); no test notices if a `same_story.json` group only joins across media; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
+- **The task worktrees and branches are still there.** `main` has everything in them, including the 78 cache files. Remove them only on the user's yes.
+- **Before any push:** older commits, now also in `main`'s history, hold a local folder path in the build log. Removing it from history needs a rewrite, and the user's yes.
+- **Leftovers** (not blocking): no test ties the committed `rate.html` to `data/answer_key.json` (they agreed at the audit); no test notices if a `same_story.json` group only joins across media.
 - **Debatable pairs, left alone:** still joined: *Daredevil* / *Black Panther*, *Excalibur* / *The Once and Future King*, the *Iliad* / *Odyssey*. Still apart: *The Way of Kings* / *Mistborn*, *Ico* / *Shadow of the Colossus* / *The Last Guardian*. The user has been told and hasn't asked for a change.
 - **Known limits of the story text:** some writing about the making of a work remains; *Fargo* keeps its "true story" disclaimer; most of *The First Law*'s text is about the later stand-alone books. No rule is written for one title.
 - **UNVERIFIED test fake:** a page with no Wikidata item in `tests/test_catalogue.py`; no cached page lacks one.
@@ -98,3 +97,4 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 | 2026-12-28 | T1/1.3b built (interrupted once by a usage limit), reviewed (FAIL, then PASS) and checked in a browser | `f5e994f` (branch) |
 | 2026-12-28 | T1/1.6: catalogue, descriptions, vectors and page rebuilt; 1,203 picks to rate | `06b1228` (branch) |
 | 2026-12-28 | Audit of the whole T1 branch: PASS. Waiting for the user's yes to merge | this commit |
+| 2026-12-28 | T1 merged into `main` with the user's yes; 1,305 tests pass there. T2 starts: the user rates | this commit |
