@@ -569,7 +569,7 @@ One fault was mine, in the test: it checked symmetry by swapping the facts, whic
 ```
 REAL CHECK T1/1.7
 PURPOSE: the sitelinks request against the real Wikidata; the rebuilt catalogue; the counts.
-COMMAND: cd "/Users/amitabh/rec-sys/.worktrees/t1-blind-test"
+COMMAND: cd ".worktrees/t1-blind-test"
   /opt/anaconda3/bin/python src/catalogue.py                 # network: one sitelinks request; the 12 name replies are cached
   /opt/anaconda3/bin/python -c "import json, subprocess; old = json.loads(subprocess.check_output(['git', 'show', '8b4914e:data/catalogue.json'])); new = json.load(open('data/catalogue.json')); key = lambda rows: [(r['id'], r['title'], r['story']) for r in rows]; rest = lambda rows: [({k: v for k, v in r.items() if k not in ('names', 'facts')}, {k: v for k, v in r['facts'].items() if k not in ('writer', 'cast')}) for r in rows]; print(len(new), 'ids, titles, stories same:', key(old) == key(new), '| all else same but writer, cast, names:', rest(old) == rest(new))"
   /opt/anaconda3/bin/python dev/t1-blind-test/count_people.py   # for the gaps in RESULTS.md

@@ -145,7 +145,7 @@ Noise unscaled: 0.7 per rating, 0.3 method by title; a rival averages 1.10. 40% 
 - **Run,** on `2f26b35`, in this order: `/opt/anaconda3/bin/python src/catalogue.py` (595 titles, 0 problems, nothing downloaded), `src/describe.py` (504 with a premise sentence, 91 with the first sentence only, 0 problems), `src/embed.py` (595 vectors of 768 numbers, model `0a109f422b47`), `src/build_test.py`. The first three gave the same catalogue, descriptions and vectors as the files already there (byte for byte; for the vectors, a cosine of 1.0 on every row).
 - **Vector *k* belongs to text *k*:** 24 titles spread over the catalogue, embedded again one at a time, each best matched their own row.
 - **The page:** 50 starting titles, the same ones as before; 1,203 picks to rate (999 before), of which 877 were already on the old page. No method name and no answer key in its source.
-- **Picks that changed since the old page,** out of 300 per method: `text` 134, `genre` 15, `profile` 2, `chatbot` 0. All 300 of `embedding` are new. Counts only; nobody looked at which.
+- **Picks that changed since the old page:** counted per method, never by pick. The counts are in `data/rebuild_counts.md`, because beside the blank picks on already-rated titles they could hint at who chose what (I1). Not to be opened before the verdict.
 - **Suite:** 1,305 passed after the rebuild.
 
 **Real check of T1/1.3b,** on `f5e994f`, in the desktop app's built-in browser (Chromium), on a throwaway copy with renamed storage keys and made-up answers. The user's browser and ratings were not touched.
