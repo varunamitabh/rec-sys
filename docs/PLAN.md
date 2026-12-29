@@ -50,7 +50,7 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Files:* `src/describe.py`, `data/descriptions.json`, `tests/test_describe.py`, its own build log `dev/t1-descriptions/BUILD_LOG.md`. No existing file changes. Its section in IMPLEMENTATION is written in 1.3b, because 1.2 is editing that file.
   - *Results:* none by itself. Showing it changes what the user sees, and gets its label in 1.3b.
 
-- [ ] **1.3b The page keeps earlier answers when it is rebuilt.** (after 1.2 and 1.3a; the text below was step 1.3) It also shows the descriptions of 1.3a, credits Wikipedia, and uses the scale of 1.8.
+- [R] **1.3b The page keeps earlier answers when it is rebuilt.** PASS on the second review and real check passed 2026-12-28, `f5e994f` on the task branch (RESULTS R8). (after 1.2 and 1.3a; the text below was step 1.3) It also shows the descriptions of 1.3a, credits Wikipedia, and uses the scale of 1.8.
   - *Goal:* the user reloads the new page and every earlier answer is there.
   - *Why:* they have already rated some titles (I2).
   - *Approach:* the new page saves under a new key, `blind-ratings-v2`. On every load it copies in any answer in `blind-ratings-v1` that the new key lacks, and never writes to the old key. The first time, it records the titles that had any old answer as `rated_before_text_model`. It opens at the first title without a complete set of answers, and there is a way to jump to the next unfinished one. The order of starting titles no longer depends on how many picks each has, so a later rebuild doesn't reshuffle it. Text on the page says 30 is the minimum, and more is better. If storage is blocked, the page says so instead of losing answers silently. Saving exports the format in 1.2.
@@ -102,13 +102,13 @@ Worktree `.worktrees/t1-blind-test`, branch `xm-t1-blind-test`. Order: 1.1, 1.4,
   - *Edge cases:* long TV cast lists with guest actors link almost everything; prolific voice actors do the same for games and anime; a person who both acts and directs.
   - *Files:* `src/catalogue.py`, `src/recommend.py`, tests, IMPLEMENTATION, RESULTS. *Results:* `!! CHANGES RESULTS`.
 
-- [ ] **1.8 A finer rating scale.** (requested by the user 2026-12-27, D-14; **approved** 2026-12-27). Built as part of 1.2 and 1.3, not as a separate build.
+- [x] **1.8 A finer rating scale.** Done in 1.2, 1.3a and 1.3b. (requested by the user 2026-12-27, D-14; **approved** 2026-12-27). Built as part of 1.2 and 1.3, not as a separate build.
   - *Scale:* **Great** (3), would recommend it at once; **Good** (2), clearly shares something that matters; **Similar** (1), some overlap, wouldn't recommend it for that; **Bad** (0), not a match; **Don't know**.
   - *Conversion of the 273 saved answers:* Great, Bad and Don't know carry over and can be changed. The 76 "OK" answers are asked again, because OK could mean Good or Similar. The old file is never changed (I2).
   - *Descriptions:* (source **approved** 2026-12-27, D-17) the first sentence of the Wikipedia introduction, plus the first later sentence of it about the premise if there is one, under each pick, by the same rule for every pick, so that titles the user hasn't seen can still be judged. 40% of the answers so far are "Don't know" (books 60%, games 57%).
   - *Follows from it:* redo the simulation behind the 30-title minimum for a 0–3 scale, and update DESIGN §4 (D-08) with the user's yes. The form of the pass rule stays.
 
-- [ ] **1.6 Rebuild once, and freeze.** (orchestrator, Tier R)
+- [x] **1.6 Rebuild once, and freeze.** Done 2026-12-28, `06b1228` on the task branch (RESULTS R8). (orchestrator, Tier R)
   - (`embed.py` is also run at the end of 1.4, so the suite stays green.) Run `catalogue.py`, `describe.py` and `embed.py` for real, then `build_test.py`, in the worktree. `descriptions.json` must be the one `describe.py` makes: no test compares its text with the pages. Record in RESULTS how many picks changed per method, as counts only. Remaining lint findings in `src/` are fixed by the step that touches the file.
 
 **Gate T1:** every step has a PASS, both real checks pass, and a reviewer has audited the whole branch. Then the user says yes to the merge, which is what changes their `rate.html`. Before reloading it, they press **Save ratings** once, as a backup.

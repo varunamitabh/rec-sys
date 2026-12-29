@@ -8,18 +8,14 @@
 
 ## Resume here (state on 2026-12-28, fourth session)
 
-Steps **1.2** and **1.3a** are done, committed and merged into `xm-t1-blind-test`. Next is **1.3b**, the new rating page.
+Every step of T1 is built, reviewed and committed on `xm-t1-blind-test`, and the page is rebuilt and frozen. Left:
 
-1. **Check the worktree** `.worktrees/t1-blind-test` exists. If not, recreate it and copy the cache:
-   ```
-   git worktree add ".worktrees/t1-blind-test" xm-t1-blind-test
-   cp -Rc data/cache ".worktrees/t1-blind-test/data/cache"
-   ```
-2. **If it holds uncommitted files,** they are step 1.3b in progress: don't discard them.
-3. **Build 1.3b** → review → commit → browser check on a copy with renamed storage keys.
-4. Then 1.6 → audit of the branch → the user's yes to merge → the user rates.
+1. **Audit of the whole branch** (`reviewer` with `AUDIT`, range `main..xm-t1-blind-test`). Findings go through the usual loop.
+2. **The user's yes to merge into `main`.** Before they open the new page, they press **Save ratings** once on the old one, as a backup.
+3. After the merge, the user opens `rate.html` in the browser they rated in and checks that their earlier answers are there. If they aren't, stop: nothing is lost (the old key is never written, and the saved file is a second copy).
+4. Then T2: the user rates.
 
-At most two builders and one reviewer run at once (ENGINEERING §11.3). `.worktrees/t1-descriptions` is finished; its branch is merged.
+The picks, weights and page are frozen from here (I3): a change to any of them needs new starting titles or the user's decision.
 
 ## Where T1 stands
 
@@ -32,9 +28,9 @@ At most two builders and one reviewer run at once (ENGINEERING §11.3). `.worktr
 | 1.7 | People as a signal | **Done**, `f4e91c9` on `xm-t1-blind-test`, PASS on the first review, real check passed |
 | 1.2 | Scorer follows the pass rule | **Done**, `4d12985` on `xm-t1-blind-test`; PASS on a focused review after two full ones |
 | 1.3a | Descriptions | **Done**, `8d2aa6e`, merged into `xm-t1-blind-test`; PASS on a focused review after two full ones |
-| 1.3b | Page keeps earlier answers | Approved, next |
-| 1.8 | Finer rating scale, descriptions | Approved; scorer and descriptions done, page in 1.3b |
-| 1.6 | Rebuild once, and freeze | After all of the above |
+| 1.3b | Page keeps earlier answers | **Done**, `f5e994f`; PASS on the second review, real check passed |
+| 1.8 | Finer rating scale, descriptions | **Done** in 1.2, 1.3a and 1.3b |
+| 1.6 | Rebuild once, and freeze | **Done**, `06b1228`; the branch audit is next |
 
 ## Questions for the user
 
@@ -49,14 +45,15 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 - **The user is rating blind (I1).** Don't tell them which method made a pick.
 - **Their ratings:** `ratings-2026-12-27.json` in this folder (git-ignored, a copy of the file in Downloads) and the browser storage behind the old `rate.html`. Never edit either (I2). The first session saw the answers; don't open them to guide a fix. The user was asked to pause rating until the new page.
 - **The first verdict is permanent.** The new scorer writes `data/verdict.json` the first time it sees 30 usable titles. Any test or browser check of scoring runs in a scratch copy, never in a checkout. Don't git-ignore that file.
-- **The new scorer stops on the answer key in the repo until 1.6,** because that key has no `embedding` picks yet.
+- **UNVERIFIED in a real browser:** full storage (assumption A2 in `tests/page_stand_in.js`). Blocked storage was seen to work (RESULTS R8).
+- **What the user will notice on the new page:** a new title order, OK answers blank, about 24 picks per title.
 - **Descriptions:** 504 of 595 have a premise sentence. About 17 of the rest have a clear one the rule misses (*Fargo* is one). Known limits are in `dev/t1-descriptions/BUILD_LOG.md` on the branch. Run `src/describe.py` again after any change to the catalogue's pages.
 - **`main` still has the old four-method page and scorer.** Don't run `src/build_test.py` or `src/score.py` there.
 - **`data/embeddings.npz` on the branch matches the clean story text** (made 2026-12-27, about 2 minutes). Any change to a title or its story means running `src/embed.py` again, with Ollama running.
 - **Rating effort:** at the current rate, 30 usable titles means rating about 38 of 50 (RESULTS R6).
 - **Weak tests are what fails reviews here.** All four full-review FAILs in 1.4 and 1.5 were for tests that a broken version would pass, never for wrong behaviour. Ask the builder from the start to break every line it adds or changes, one at a time, and to use realistic test data (real method names, texts longer than the 3,000-character fallback).
 - **Agents:** both are listed by name in the app. If not, see the fallback in ENGINEERING §11.1.
-- **Leftovers** (not blocking): in 1.6, check that vector *k* belongs to text *k*; no test notices if a `same_story.json` group only joins across media; `src/build_test.py` has an unused import, for 1.3; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
+- **Leftovers** (not blocking): no test notices if a `same_story.json` group only joins across media; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
 - **Debatable pairs, left alone:** still joined: *Daredevil* / *Black Panther*, *Excalibur* / *The Once and Future King*, the *Iliad* / *Odyssey*. Still apart: *The Way of Kings* / *Mistborn*, *Ico* / *Shadow of the Colossus* / *The Last Guardian*. The user has been told and hasn't asked for a change.
 - **Known limits of the story text:** some writing about the making of a work remains; *Fargo* keeps its "true story" disclaimer; most of *The First Law*'s text is about the later stand-alone books. No rule is written for one title.
 - **UNVERIFIED test fake:** a page with no Wikidata item in `tests/test_catalogue.py`; no cached page lacks one.
@@ -95,3 +92,5 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 | 2026-12-28 | User allowed two builders and one reviewer at once (D-18); step 1.3 split | `5179074` |
 | 2026-12-28 | T1/1.3a built and reviewed (two FAILs, then PASS on a focused review) | `8d2aa6e` (branch) |
 | 2026-12-28 | T1/1.2 closed: "Don't know" added to the simulation, interval pinned (second FAIL, then PASS on a focused review) | `4d12985` (branch) |
+| 2026-12-28 | T1/1.3b built (interrupted once by a usage limit), reviewed (FAIL, then PASS) and checked in a browser | `f5e994f` (branch) |
+| 2026-12-28 | T1/1.6: catalogue, descriptions, vectors and page rebuilt; 1,203 picks to rate | `06b1228` (branch) |
