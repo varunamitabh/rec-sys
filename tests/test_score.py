@@ -762,6 +762,13 @@ def test_a_field_the_new_format_does_not_have_stops_and_is_named(tmp_path, field
           f"unknown field in the ratings file: {field!r}")
 
 
+@pytest.mark.parametrize("field", ["i", "rated_before_text_modle"])
+def test_a_bad_field_stops_beside_a_valid_record_of_earlier_titles(tmp_path, field):
+    """The page's three fields and one more: a good rated_before_text_model must not let the other through."""
+    stops(tmp_path, new(everyone(make_key(titles(30))), rated_before_text_model=titles(1), **{field: titles(1)}),
+          f"unknown field in the ratings file: {field!r}")
+
+
 @pytest.mark.parametrize("change", [lambda by: by.pop("embedding"), lambda by: by.pop("chatbot"),
                                     lambda by: by.update(extra=by["text"])])
 def test_an_answer_key_without_exactly_the_five_methods_stops(tmp_path, change):

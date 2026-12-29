@@ -2,37 +2,138 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blind rating test</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#22201c;--dim:#6b665d;--line:#ddd8cd;--on:#1f5f54;--onink:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#ece8df;--dim:#a39d91;--line:#3a3731;--on:#7cc4b5;--onink:#10201d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 110px}h1{font-size:1.75rem;line-height:1.2;margin:.2em 0;text-wrap:balance}
-h2{font-size:1rem;margin:28px 0 8px;color:var(--dim)}p{margin:.5em 0}.dim{color:var(--dim)}
-.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
-.row a{color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-color:var(--line)}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22201c;--dim:#6b665d;--line:#ddd8cd;--on:#1f5f54;--onink:#fff;--warn:#a5341c}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#ece8df;--dim:#a39d91;--line:#3a3731;--on:#7cc4b5;--onink:#10201d;--warn:#f0917a}}
+*{box-sizing:border-box}html{scroll-padding-bottom:calc(20vh + 180px)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:break-word}
+main,.credit{max-width:760px;margin:0 auto;padding:24px 16px}h1{font-size:1.75rem;line-height:1.2;margin:.2em 0;text-wrap:balance}
+h2{font-size:1rem;margin:28px 0 8px;color:var(--dim)}p{margin:.5em 0}.dim{color:var(--dim)}ul{margin:.5em 0;padding-left:1.2em}
+.about{font-size:.95rem;color:var(--dim);margin:4px 0 10px}.credit{font-size:.875rem;padding-top:0;color:var(--dim)}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line)}.row a{font-weight:600}
 .opts{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:40px}
 button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}footer{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line)}
 footer div{max-width:760px;margin:auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+#warn{flex-basis:100%;max-height:20vh;overflow:auto;margin:0;padding-left:8px;border-left:4px solid var(--warn);color:var(--warn);font-weight:600}
 </style></head><body><main id="m"></main>
-<footer><div><button id="back">Back</button><span class="grow dim" id="count" aria-live="polite"></span><button id="save">Save ratings</button><button id="next">Next</button></div></footer>
+<p class="credit">The descriptions are from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each title links to its article.</p>
+<footer><div><p id="warn" role="alert" hidden></p><button id="back">Back</button><span class="grow dim" id="count" aria-live="polite"></span><button id="save">Save ratings</button><button id="jump">Next unfinished</button><button id="next">Next</button></div></footer>
 <script>
-const S=/*SCREENS*/[], KEY='blind-ratings-v1', NAMES={movie:'Movies',tv:'TV and anime',book:'Books and manga',game:'Games'}, ONE={movie:'movie',tv:'show',book:'book',game:'game'};
-const OPTS=[['Great',2],['OK',1],['Bad',0],["Don't know",null]];
-let R={}, i=0; try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');R=s.R||{};i=Math.min(s.i||0,S.length-1)}catch(e){}
-const $=id=>document.getElementById(id), store=()=>{try{localStorage.setItem(KEY,JSON.stringify({R,i}))}catch(e){}};
+const S=/*SCREENS*/[], NAMES={movie:'Movies',tv:'TV and anime',book:'Books and manga',game:'Games'}, ONE={movie:'movie',tv:'show',book:'book',game:'game'};
+const OPTS=[['Great',3,'would recommend it at once'],['Good',2,'clearly shares something that matters'],['Similar',1,"some overlap, wouldn't recommend it for that"],['Bad',0,'not a match'],["Don't know",null,"you can't judge it, even with the description"]];
+
+// Storage. OLD is what the earlier page wrote: it is only ever read. Every name comes from PREFIX.
+const PREFIX='blind-ratings', OLD=PREFIX+'-v1', NEW=PREFIX+'-v2', ASIDE='-damaged-';
+let R={}, pending={}, last={}, before, saved, unread, i, buttons;
+const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+
+// Keep text that can't be read under a key of its own, never over something kept earlier. False if it couldn't be.
+function setAside(key,raw){
+  try{for(let n=1;;n++){const k=key+ASIDE+n, held=localStorage.getItem(k);
+    if(held===raw)return true;
+    if(held===null){localStorage.setItem(k,raw);return true}}}catch(e){return false}
+}
+// What one key holds that can be read. `damaged` if anything in it can't.
+function load(key,field,scale){
+  const raw=localStorage.getItem(key), got={raw,ratings:{},damaged:false};
+  if(raw===null)return got;
+  let d; try{d=JSON.parse(raw)}catch(e){}
+  if(!isObject(d)||!isObject(d[field]))got.damaged=true;
+  for(const [start,picks] of Object.entries(isObject(d?.[field])?d[field]:{})){
+    if(!isObject(picks)){got.damaged=true;continue}
+    for(const [pick,v] of Object.entries(picks))
+      if(scale.includes(v))(got.ratings[start]??={})[pick]=v; else got.damaged=true;
+  }
+  const b=d?.rated_before_text_model;
+  if(Array.isArray(b)&&b.every(x=>typeof x==='string'))got.before=b; else if(b!==undefined)got.damaged=true;
+  if(got.damaged)got.kept=setAside(key,raw);
+  return got;
+}
+// The old scale was 2, 1 ("OK"), 0 and null. An OK could mean Good or Similar, so it is asked again.
+function converted(old){
+  const out={};
+  for(const start in old)for(const [pick,v] of Object.entries(old[start]))if(v!==1)(out[start]??={})[pick]=v===2?3:v;
+  return out;
+}
+// Later layers win.
+function over(...layers){
+  const out={};
+  for(const layer of layers)for(const start in layer)Object.assign(out[start]??={},layer[start]);
+  return out;
+}
+// Read both keys afresh, so that another tab's answers are never written over, then write what is missing.
+// From weakest to strongest: old answers, what this tab remembers, what is stored now, clicks not yet stored.
+// A click that can be stored when it is made goes over what is there. `pending` holds it as {v, seen}: the answer,
+// and what was stored for its pick at the click (the new key, else the old answer converted; undefined is nothing, null
+// is "Don't know"). It is dropped if the new key then holds something else for that pick, even if it was the later
+// click: of two tabs that both waited, the one that stores first stays. An answer given again, or changed and changed
+// back, can't be told from none, so the waiting click goes over it. `last` is what storage held when this tab last read
+// or wrote it: that is `seen` for a click made while storage can't be read.
+function sync(){
+  let disk={ratings:{}}, old={ratings:{}};
+  saved=false;
+  try{
+    disk=load(NEW,'ratings',[0,1,2,3,null]); old=load(OLD,'R',[0,1,2,null]);
+    last=over(converted(old.ratings),disk.ratings);
+    unread=disk.damaged||old.damaged||[NEW,OLD].some(k=>localStorage.getItem(k+ASIDE+1)!==null);
+    saved=!disk.damaged||disk.kept;  // writing over the only copy would lose it
+  }catch(e){}
+  R=over(converted(old.ratings),R,disk.ratings);
+  for(const start in pending)for(const [pick,click] of Object.entries(pending[start])){
+    if(!('seen' in click))click.seen=last[start]?.[pick];
+    const held=disk.ratings[start]?.[pick];
+    if(held===undefined||held===click.seen)(R[start]??={})[pick]=click.v; else delete pending[start][pick];
+  }
+  const had=Object.keys(old.ratings);  // recorded the first time there are old answers, then never changed
+  before=disk.before??before??(had.length?had:undefined);
+  const text=JSON.stringify({ratings:R,rated_before_text_model:before});
+  if(saved&&text!==disk.raw)try{localStorage.setItem(NEW,text)}catch(e){saved=false}
+  if(saved){pending={};last=R}
+}
+
+// The page.
+const $=id=>document.getElementById(id);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e};
-const finished=s=>s.groups.every(g=>g.items.every(x=>x.id in (R[s.id]||{})));
-function status(){const s=S[i];$('count').textContent=`Title ${i+1} of ${S.length} · ${S.filter(finished).length} finished`;$('back').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=finished(s)?'Next':'Skip'}
-function draw(){const s=S[i],m=$('m');m.replaceChildren(el('p',{class:'dim'},`You logged this ${ONE[s.medium]}`),el('h1',{},s.title),
- el('p',{},'How good is each title below as a recommendation for someone who loved it? Judge the match, not how much you like the title.'),
- el('p',{class:'dim'},"Don't know this one? Skip it. You can stop any time; 15 finished titles is a useful amount."));
- for(const g of s.groups){m.append(el('h2',{},NAMES[g.medium]));for(const x of g.items){
-  const o=el('div',{class:'opts',role:'group','aria-label':'Rating for '+x.title});
-  for(const [t,v] of OPTS){const b=el('button',{type:'button','aria-pressed':String(x.id in (R[s.id]||{})&&R[s.id][x.id]===v)},t);
-   b.onclick=()=>{(R[s.id]??={})[x.id]=v;for(const c of o.children)c.setAttribute('aria-pressed',String(c===b));store();status()};o.append(b)}
-  m.append(el('div',{class:'row'},el('a',{href:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.page.replaceAll(' ','_')),target:'_blank',rel:'noopener'},x.title),o))}}status()}
-const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));store();draw();scrollTo(0,0)};
-$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('save').onclick=()=>{const a=el('a',{download:'ratings.json',href:URL.createObjectURL(new Blob([JSON.stringify(R,null,1)],{type:'application/json'}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-draw();
+const article=x=>el('a',{href:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.page.replaceAll(' ','_')),target:'_blank',rel:'noopener'},x.title);
+const finished=s=>s.groups.every(g=>g.items.every(x=>R[s.id]?.[x.id]!==undefined));
+function unfinished(){for(let k=1;k<S.length;k++){const j=(i+k)%S.length;if(!finished(S[j]))return j}return -1}
+function status(){
+  const s=S[i];
+  for(const [b,pick,v] of buttons)b.setAttribute('aria-pressed',String(R[s.id]?.[pick]===v));
+  $('count').textContent=`Title ${i+1} of ${S.length} · ${S.filter(finished).length} finished`;
+  $('back').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=finished(s)?'Next':'Skip';
+  $('jump').disabled=unfinished()<0;
+  const warn=[];
+  if(!saved)warn.push('Your answers are not being saved in this browser. Press Save ratings to keep them before you close or reload this page.');
+  if(unread)warn.push("Some stored answers could not be read. The rest are shown, and the unreadable text is kept in this browser's storage, so don't clear it.");
+  $('warn').textContent=warn.join(' ');$('warn').hidden=!warn.length;
+}
+function draw(){
+  const s=S[i],m=$('m');buttons=[];
+  m.replaceChildren(el('p',{class:'dim'},`You logged this ${ONE[s.medium]}`),el('h1',{},article(s)),el('p',{class:'about'},s.about),
+    el('p',{},'How good is each title below as a recommendation for someone who loved it? Judge the match, not how much you like the title.'),
+    el('ul',{class:'dim'},...OPTS.map(([t,,means])=>el('li',{},el('b',{},t),': '+means))),
+    el('p',{class:'dim'},`A title is finished when every pick has an answer ("Don't know" counts). A verdict needs at least 30 finished titles, and more is better, because some finished titles may not count. The first verdict is final once scored, so rate all you mean to first, then press Save ratings to get the file.`));
+  if(before)m.append(el('p',{class:'dim scale-note'},"The scale has changed: earlier “Great”, “Bad” and “Don't know” answers are carried over, “OK” answers are not. Please answer every pick that is blank."));
+  for(const g of s.groups){m.append(el('h2',{},NAMES[g.medium]));for(const x of g.items){
+    const o=el('div',{class:'opts',role:'group','aria-label':'Rating for '+x.title});
+    for(const [t,v] of OPTS){
+      const b=el('button',{type:'button'},t);
+      b.onclick=()=>{(pending[s.id]??={})[x.id]={v};sync();status()};
+      buttons.push([b,x.id,v]);o.append(b);
+    }
+    m.append(el('div',{class:'row'},article(x),el('p',{class:'about'},x.about),o));
+  }}
+  status();
+}
+function go(j){sync();i=j;draw();scrollTo(0,0)}
+$('back').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('jump').onclick=()=>{sync();const j=unfinished();if(j<0)status();else go(j)};
+$('save').onclick=()=>{
+  sync();status();
+  const text=JSON.stringify({version:2,ratings:R,rated_before_text_model:before??[]},null,1);
+  const a=el('a',{download:'ratings.json',href:URL.createObjectURL(new Blob([text],{type:'application/json'}))});
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+sync();i=Math.max(0,S.findIndex(s=>!finished(s)));draw();
 </script></body></html>

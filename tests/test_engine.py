@@ -21,7 +21,11 @@ def built(tmp_path_factory):
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(recommend, "EMBEDDINGS", tmp_path_factory.mktemp("vectors") / "embeddings.npz")
         embed.save(cat.rows, np.random.default_rng(0).standard_normal((len(cat.rows), 8), dtype=np.float32))
-        return build_test.build(cat)
+        return build_test.build(cat, about())
+
+
+def about():
+    return json.loads((ROOT / "data" / "descriptions.json").read_text(encoding="utf-8"))
 
 
 def test_profiles_use_only_the_fixed_vocabulary():
@@ -71,8 +75,13 @@ def test_reasons_are_true_of_both_titles(cat):
 
 def test_page_is_blind_and_covers_every_pick(built):
     screens, key = built
-    assert not re.search(r"chatbot|profile|genre|embedding|\"text\"", json.dumps(screens))
+    # everything but the descriptions, which are Wikipedia's words and may well say "genre"
+    bare = json.loads(json.dumps(screens), object_hook=lambda d: {k: v for k, v in d.items() if k != "about"})
+    assert not re.search(r"chatbot|profile|genre|embedding|\"text\"", json.dumps(bare))
     for s in screens:
+        assert set(s) == {"id", "title", "page", "about", "medium", "groups"}
+        assert all(set(g) == {"medium", "items"} for g in s["groups"])
+        assert all(set(x) == {"id", "title", "page", "about"} for g in s["groups"] for x in g["items"])
         shown = {x["id"] for g in s["groups"] for x in g["items"]}
         assert shown == {p for by in key[s["id"]].values() for ps in by.values() for p in ps}
 

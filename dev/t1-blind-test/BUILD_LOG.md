@@ -681,3 +681,106 @@ Verified:
 - Mutants of the changed lines, on `tests/test_score.py`: 35, all caught. The constant at 2.0, 3.0, 97.0, 98.0, 2.4, 2.6, 97.4, 97.6 (one end at a time) fails both the pin and the new interval test; the same literals written back into `interval()`, which leaves the constant alone, fail the new interval test only.
 - R7 reproduction (scratch script, not kept; 20,000 made-up tests per cell, 30 titles, 40%): `profile` tied with `embedding` and a = 0.3, 0.45, 0.6, 0.75, 1.0 ahead of the other two passes 2.37 / 3.30 / 3.26 / 3.03 / 3.42% (noise scaled by 1.5) and 3.10 / 3.44 / 3.35 / 3.28 / 3.04% (unscaled).
 - `src/score.py` was run only through tests and scratch copies; no ratings file of the user's was opened.
+
+## T1/1.3b — The page keeps earlier answers when it is rebuilt (base 813fc0d)
+
+### Micro-plan (written before the code)
+
+- `src/rate_template.html`, script only plus a little CSS: keys from one prefix; `load()` (parse one key, keep unreadable text aside); `sync()` = read the new key and the old key afresh, layer old < memory < new key < clicks not yet written, write only if different; a click is put in `pending` and `sync()` does the rest (this is the two-tab merge: a stale tab never writes back a value it only remembers); open at the first unfinished title; "Next unfinished" button; five answers; descriptions; credit; export of three fields.
+- `src/build_test.py`: `build(cat, about, seed=7)` adds `about` to every title shown, stops naming those without one; the starting titles are shuffled first, before any pool, so their order doesn't depend on pick counts; `<` escaped in the data; unused `Path` import goes.
+- `tests/test_page.py` + `tests/page_stand_in.js` (hand-written DOM and localStorage, run by Node, D-19); callers of `build()` in `test_engine.py`, `test_filter.py`, `test_embeddings.py`; one case in `test_score.py`.
+- At risk: I2/P6 (the old key is never written; an unreadable new key is never overwritten before a copy of it exists), I1/P5 (no method, no "new" wording), I7 n/a, P2 (tests too loose), P11 (IMPLEMENTATION). I3: no pick, weight, filter or data change.
+- §5 Browser: first visit; only old; old and new; two tabs; blocked; full; corrupt and wrong shapes in each key; vanished picks; reload changes nothing. §7: `!! CHANGES RATINGS FORMAT`.
+- `rated_before_text_model`: recorded on the first load that finds any old answer, then never changed. A first visit without old answers records nothing (the export says `[]`), so old answers that turn up later (an old tab still open) are still recorded: those titles were rated on a page without the text model's picks.
+- Worked example: old `{"R":{"movie:A":{"book:X":2,"game:Y":1,"tv:Z":null,"book:W":0},"tv:B":{"book:X":1}},"i":1}`, new key absent → new `{"ratings":{"movie:A":{"book:X":3,"tv:Z":null,"book:W":0}},"rated_before_text_model":["movie:A","tv:B"]}`; `game:Y` and `tv:B`'s pick show as unanswered; the old key's bytes are the same.
+
+### Done
+
+Files: `src/build_test.py`, `src/rate_template.html`, `tests/test_page.py` and `tests/page_stand_in.js` (new), `tests/test_engine.py`, `tests/test_filter.py`, `tests/test_embeddings.py`, `tests/test_score.py`, `docs/IMPLEMENTATION.md`, `docs/RESULTS.md`, this log.
+
+**Why two other test files changed.** `build()` now takes the descriptions, `build(cat, about, seed=7)`, so that a test can give its own and a missing one stops it. `tests/test_embeddings.py` and `tests/test_filter.py` call `build()` directly, so their calls pass one more argument (`{}` where the run stops at the missing vectors first; made-up text for the made-up rows). Nothing they assert changed. `tests/test_engine.py` does the same, and its blindness check now leaves out the description text only (Wikipedia may say "genre") and pins the keys of every screen, group and item.
+
+**Decisions.**
+
+- *Old answers* are never written over or removed; `blind-ratings-v1` is only read. No position is stored: the page opens at the first unfinished title.
+- *Two tabs:* merge at save time, no storage listener. A click goes into `pending` and `sync()` reads both keys afresh, so a tab never writes back a value it only remembers. A tab shows the other's answers after its next click, move or Save. The later click on one pick wins only if each could be stored when it was made; a click that had to wait follows the rule in the next entry (fixes after the first review).
+- *`rated_before_text_model`:* recorded at the first load that finds any old answer (OK counts), never changed. A first visit without old answers records nothing. Had it recorded `[]`, titles rated later on an earlier page still open would count as rated blind. The error left is the safe one: a title rated first on the new page and later on the old one is excluded from the second comparison.
+- *A late old key:* an old answer that `v2` lacks is copied at the next `sync()`. An old answer *changed* after it was copied stays as first copied (the new key wins).
+- *Damaged values* go aside under `<key>-damaged-N`, each different text once. If the new key's text can't be copied, it isn't written over.
+- *Unreadable old key:* the file then says `rated_before_text_model: []` although answers may exist; the page says something couldn't be read, and the old key is still there.
+- *Dead code removed after the mutants:* initial values that were overwritten before use, a sticky `||` on the damaged flag, and a clamp on the title number that disabled buttons made unreachable.
+- Order: the starting titles are shuffled before any pool; `Path` import gone; `<` escaped in the page's data.
+
+**Seen failing first.** The first 94 page tests against the old template and builder: `90 failed, 4 passed`. Key lines: `['set', 'blind-ratings-v1']` where no write to the old key was expected; `assert 'could not be read' in ''`; `DID NOT RAISE <class 'SystemExit'>`; `['Harbour Lights', '... 0 finished'] == ['Salt & Iron', '... 1 finished']`; a different title order with other pick counts. Tests added afterwards are shown failing by the mutants below. The new `test_score.py` case describes behaviour from 1.2 and passes without a change to `score.py`.
+
+**Checks.**
+
+- Suite, one process per test file, 4 at once: catalogue 169, describe 522, embeddings 31, engine 8, filter 143, page 105, people 79, power 22, score 178: **1,257 passed**.
+- `ruff check --isolated --target-version py310 --select E9,F,B,BLE,S110` on the changed Python: all checks passed.
+- Mutants, one at a time in copies under the scratch folder. Page script and markup: 173. The first full run left 16; they led to the dead code above and to tests for a list in place of the answers, a copy already kept aside, what a tab remembers when storage is spoiled or stops answering, the jump after the other tab finished, and the words on each screen. One is left: the initial `hidden` attribute of the warning line, which only matters before the script runs. Builder: 29, of which 1 led to a test (the answer key is written) and 1 is equivalent (shuffling the sorted list of titles in place of the file's order).
+- **Not covered by any test: the CSS** (the footer is now `sticky`, not `fixed`; description, warning and button layout; `scroll-padding-bottom`). The stand-in has no layout. The REAL CHECK looks.
+- One-off, in scratch: the script of the main checkout's `rate.html` equals the old template, data aside. That script, run on made-up titles, wrote `{R, i}`; the new page read it (Great, Bad and Don't know kept, OK blank, both titles recorded), left the bytes as they were, and `score.py`'s reader took both files. All 411 ids on the old page are in the branch's catalogue and have a description.
+- One-off, in scratch: the REAL CHECK's copy built from the real data: 50 starting titles, 1,203 picks, none without a description; old-format answers carried over in the stand-in; the old key unchanged; the export scored as under 30. Counts only were printed, and the copy was deleted.
+
+**What the stand-in assumes about browsers** (A1 to A6 in `tests/page_stand_in.js`): a missing key reads as null and values are strings; blocked storage throws on access or read and full storage on write; two tabs of one file share storage and see each other's writes at once; `append()` of a string is text, never HTML; disabled buttons ignore clicks; `click()` on a detached `download` link saves the file. It also has no layout, focus or `storage` event. None of this is proven for any real browser.
+
+**REAL CHECK T1/1.3b**
+
+PURPOSE: that a real browser does what the stand-in assumes (A1 and A3 to A6; not A2), that the old page's answers reach the new page, and that the layout works. It can't prove that the user's own answers will be visible after the merge: that depends on the same browser and file path, so the Gate's backup (Save ratings on the old page first) still matters.
+
+COMMAND, part 1: make a copy whose pages can't touch the real keys (from the main checkout, after the step is committed; offline, nothing in a checkout changes):
+
+```
+W="$PWD/.worktrees/t1-blind-test"; D="$(mktemp -d)/check"; mkdir -p "$D/data"
+cp -R "$W/src" "$D/src"; find "$W/data" -maxdepth 1 -type f -exec cp {} "$D/data/" \;
+/opt/anaconda3/bin/python -B "$D/src/build_test.py"
+sed "s/PREFIX='blind-ratings'/PREFIX='check-ratings'/" "$D/rate.html" > "$D/new.html"
+sed "s/KEY='blind-ratings-v1'/KEY='check-ratings-v1'/" rate.html > "$D/rate.html"     # the old page, renamed
+grep -c blind-ratings "$D/rate.html" "$D/new.html"; echo "$D"
+```
+
+**Open nothing unless both counts are 0.** Otherwise delete the two pages: clicking in one would write the user's real storage. Don't open `$D/data/answer_key.json`. In the browser console, only ever name `check-` keys, and never call `localStorage.clear()` or fill the storage: every local page may share it with the real answers.
+
+COMMAND, part 2, in the browser the user rates in:
+
+The old page is at `$D/rate.html`, and step 3 puts the new one at that same path, as the merge will.
+
+1. Open `$D/rate.html`. On the first title click Great, OK, Bad and Don't know on four picks; press Next and click OK on one pick. Note which.
+2. In the console: `localStorage.setItem('check-ratings-copy', localStorage.getItem('check-ratings-v1'))`.
+3. In the terminal: `cp "$D/new.html" "$D/rate.html"`. Reload the tab. Go to those two titles (the order has changed).
+4. In the console: `localStorage.getItem('check-ratings-v1') === localStorage.getItem('check-ratings-copy')`.
+5. Change the carried Great to Bad, answer a few blank picks, reload.
+6. Open `$D/rate.html` in a second tab. In tab 1 change one answer; in tab 2, without reloading, answer a different pick. Reload both.
+7. Press **Save ratings**. In the terminal, `ls -lT ~/Downloads/ratings*.json` lists names and times only (use the folder the browser saves to; the new file may be named `ratings (1).json`). For the one with the time of the press, `grep -c '"version": 2' "<that file>"` prints a count. **Move it only if the time fits and the count is 1:** `mv "<that file>" "$D/check.json"`. Don't open or move any other ratings file. Then run `/opt/anaconda3/bin/python "$D/src/score.py" "$D/check.json"` and `/opt/anaconda3/bin/python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["rated_before_text_model"])' "$D/check.json"`.
+8. In the console: `localStorage.setItem('check-ratings-v2', 'junk')`, reload.
+9. With the warning of step 8 still showing, narrow the window to a phone's width (about 360 px), switch dark mode, and move through a title with Tab and Enter, forwards and back. Click a few title links and look at the credit line.
+10. Clean up: `Object.keys(localStorage).filter(k => k.startsWith('check-')).forEach(k => localStorage.removeItem(k))`, then delete `$D` and nothing else: `echo "$D"` must end in `/check`, and `find "$D" -name 'ratings*.json'` must print nothing (no ratings file of the user's is inside), before `rm -r "$D"`.
+
+PASS IF: (3) Great, Bad and Don't know are pressed, the OKs are blank, the note about the scale shows, every pick has a description, and no warning shows; (4) `true`; (5) every answer is there and the changed one is Bad; (6) both tabs' answers are there; (7) the scorer prints "No scores: under 30 usable starting titles." and no error about the file, and the printed `rated_before_text_model` lists exactly the two titles rated in step 1, no more and no fewer; (8) a warning that something couldn't be read, the answers of step 1 still shown (Great again, not the Bad of step 5, since only the old key is left), and `localStorage.getItem('check-ratings-v2-damaged-1')` is `'junk'`; (9) no sideways scrolling, five buttons usable, each focused button comes into view above the footer, warning and all, links open the right articles.
+
+FAIL IF: any answer is missing or changed, `check-ratings-v1` differs, a second tab wipes an answer, the download doesn't happen, or a description shows markup.
+
+Not in this check: blocked or full storage in a real browser (both would affect the real keys' storage too); it stays an assumption (A2). So what the page does with a click that has to wait is shown by the Node tests only.
+
+## T1/1.3b — Fixes after the first review (base 813fc0d, on the uncommitted step)
+
+### Micro-plan (written before the code)
+
+- `src/rate_template.html`: an unsaved click becomes `{v, seen}`, `seen` being what storage held for that pick when it was made (the new key, or the converted old answer where the new key has none; `undefined` is "nothing", `null` is "Don't know"). `sync()` drops it if the new key has come to hold something else for that pick, and else applies it. `last` keeps what the last successful read or write found, for clicks made while storage can't be read. CSS: the warning is capped in height and the scroll padding allows for it.
+- At risk: I2/P6 (a later answer written over; a click dropped without the page showing what is stored), P2 (null against "not stored"), P11 (statements of "the later click wins").
+- §5 Browser: two tabs, full, blocked from opening, blocked part-way, old storage format. §7: no new format change; no number moves.
+- Worked example: stored x = 3 (Great). Tab A, full: click Bad, so pending x = {v:0, seen:3}; v2 still 3. Room. Tab B clicks Similar: v2 x = 1. A presses Next: stored 1 is not seen 3, so the click is dropped and A holds 1. Before the fix A wrote 0.
+- Blocked at the click: `seen` = `last`. The click never goes over an answer the tab had not read. If it never read anything, the click only fills a pick that has nothing in the new key.
+
+### Done: exactly what changed (for the next reviewer)
+
+- **The rule (blocker 1).** A click that could not be stored is dropped if `blind-ratings-v2` has since come to hold, for that pick, something other than what was stored at the click; the page then shows the stored answer. `seen` is `v2`'s value, else the old one converted, so copying an old answer is no change; `undefined` (nothing) and `null` ("Don't know") differ. A pick `v2` no longer has drops nothing.
+- **Blocked at the click.** `seen` is what this tab last read or wrote (`last`). Chosen over "the click always wins", which is the defect again, and over "the click only fills a blank", which would drop it even when nobody else touched the pick. The price: it is dropped if the other tab changed the pick before the click and this tab had not read that. A tab that never read storage compares with nothing.
+- **Limits of the rule.** Two tabs that both wait on one pick: the one that stores first stays, which may be the earlier click. The same answer given again in the other tab, or changed and changed back, looks like no change, so the waiting click goes over it. Telling these apart needs a time or counter in the stored data, which would be a format change.
+- A dropped click has no message of its own. Its title shows the stored answer whenever it is on screen; a Next or jump may have moved off it.
+- `src/rate_template.html`: `last`; in `sync()` the loop over `pending` in place of the fourth layer, and `last=R` after a write; a click is stored as `{v}`; the comment above `sync()`; CSS: `#warn` capped at `20vh` with its own scroll, `scroll-padding-bottom:calc(20vh + 180px)` (nit 6).
+- `tests/test_page.py`: 15 new tests (48 cases); one renamed to say "while storage works"; unused `sitelinks` gone from `row()` (blocker 4). `tests/page_stand_in.js`: A2 marked UNVERIFIED (blocker 3). `docs/IMPLEMENTATION.md`: the two-tab statements and the new bullet (blocker 2). The REAL CHECK above: A2 excluded from its purpose, `rated_before_text_model` in PASS IF, the download confirmed before it is moved, step 10 deletes only `$D`, step 9 with a warning showing (nits 5 and 6).
+- Seen failing first: the first 45 new cases against the unfixed page: `26 failed, 124 passed` (`assert ['Bad'] == ['Similar']`; both tabs' clicks fought; the CSS). The lost-answer test against a first version of the fix: `assert ['Great'] == ['Bad']`. Every new test fails under at least one mutant.
+- Mutants of the changed script and CSS lines, one at a time in scratch copies, `tests/test_page.py`: 31, all caught (four survived the first run and led to the two tests of dropped and stored clicks and to the old key in the lost-answer test).
+- Checks: suite, one process per file, 4 at once: **1,305 passed** (page 153, the other files as above). Lint on the step's changed Python: all checks passed.
+- §7: no format change beyond the step's own (`pending` is in memory only) and no number moves.

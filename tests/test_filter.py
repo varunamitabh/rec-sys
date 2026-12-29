@@ -318,7 +318,7 @@ def test_the_page_depends_only_on_which_titles_were_pooled(monkeypatch):
         picks = {name: (lambda s, m, pair=pair: [f"{m}:{m} {n}" for n in pair])
                  for name, pair in zip(METHODS, pairs, strict=True)}
         monkeypatch.setattr(build_test, "systems", lambda cat: picks)
-        return build_test.build(cat)[0]
+        return build_test.build(cat, {r["id"]: "Made up." for r in rows})[0]
 
     def pooled(screens):
         return [len({i["id"] for i in g["items"]}) for g in screens[0]["groups"]]

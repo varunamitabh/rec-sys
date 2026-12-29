@@ -13,12 +13,12 @@ data/same_story.json            titles that are one story although Wikidata does
         │
         ▼  src/catalogue.py     checks each title against Wikipedia and Wikidata (network, cached)
 data/catalogue.json             595 verified titles: profile, text, facts, names of shared people, popularity
-        │
+        │      ▶ src/describe.py  (reads the cached pages)  ──►  data/descriptions.json
         ▼  src/recommend.py     the methods; each ranks one medium for one starting title
         │      ▲ data/chatbot_picks.txt   (fixed picks, not computed)
         │      ▲ data/same_story.json     (read with the catalogue)
         │      ▲ data/embeddings.npz      (from src/embed.py, local model)
-        ▼  src/build_test.py    pools and shuffles the picks
+        ▼  src/build_test.py    pools and shuffles the picks, adds each title's description
 rate.html                       the blind rating page      data/answer_key.json   who picked what
         │
         ▼  the user rates and presses Save
@@ -33,10 +33,11 @@ ratings.json  ──►  src/score.py ──►  the verdict      data/verdict.j
 | `src/catalogue.py` | Reads the profile files, checks tags, finds each page and its Wikidata entry, checks type, length and duplicates, names the people titles share, writes `catalogue.json` only if everything passes | Yes, cached in `data/cache/` |
 | `src/recommend.py` | `Catalogue` holds the score tables and `rank()`, `same_story()`, `shared()`, `inspired()`, `linked()`, `bonus()`, `why()`. `systems()` lists the methods. Takes `credits()` from `catalogue.py` | No |
 | `src/embed.py` | Turns each title's text into numbers with a local Ollama model, checks them and writes `data/embeddings.npz` | Local only |
+| `src/describe.py` | Writes `data/descriptions.json`, a short description of every title, from the cached Wikipedia pages | No |
 | `src/build_test.py` | Writes `rate.html` and `data/answer_key.json` | No |
 | `src/rate_template.html` | The rating page, before titles are filled in | No |
 | `src/score.py` | Applies the pass rule to a saved ratings file and saves the first verdict | No |
-| `tests/` | pytest, offline | No |
+| `tests/` | pytest, offline. `test_page.py` runs the rating page's own script with Node against `page_stand_in.js`, a hand-written stand-in for the DOM and localStorage (D-19) | No |
 | `feasibility/power_simulation.py` | How often the pass rule finds a made-up advantage, with every pick known and with 40% "Don't know" (RESULTS R7). Calls `score.judge()`; not part of the pipeline | No |
 | `feasibility/text_similarity_test.py` | The first 60-title experiment (RESULTS R1). Kept as a record, not part of the pipeline | Yes |
 
@@ -94,9 +95,44 @@ Loose inspirations are left alone on purpose, and a shared game studio makes two
 
 `python dev/t1-blind-test/list_pairs.py --all` prints every joined pair with its reason.
 
+## Descriptions
+
+`python src/describe.py` writes `data/descriptions.json`: `{id: text}` for every title of `data/catalogue.json`, in its order. It reads only the pages in `data/cache/`, through each row's `page` and the cache's redirects, and downloads nothing. The text is the first sentence of the Wikipedia introduction, plus the first later sentence of the introduction about the premise. A sentence is that if it says what happens (`PLAIN`), or gives a setting (`SETTING`) without a word about the making (`MAKING`), and `NOT_PREMISE` doesn't refuse it (reception, intent, another work, play, or "It also" and "The series instead", which lean on a sentence not shown). Those four see the sentence only.
+
+In each paragraph there is also a cut before another work (`OTHER_WORK`): nothing is taken from a sentence that opens "A" or "An", then **at most four plain words** (no comma or bracket among them), then "sequel", "prequel", "spin-off", "follow-up", "remake", "reboot" or "adaptation", nor from anything after it, unless that sentence goes on "to/of/from X, the/it". A longer or punctuated opening, or one with "The", doesn't cut. The rules lower the chance of a premise about another work; they don't rule it out. A premise may mention what the work is based on or who made it.
+
+Templates are dropped, rendered or marked as missing words by name (`SILENT`, `TEXT`, `SHOWS`, `FOREIGN_SHOWS`); anything unlisted is missing words, unless it stands on a line of its own between sentences, where it is a box or hatnote and goes with its line. A sentence with missing words is never shown. A title with no page or no usable first sentence is named, the script exits 1 and the old file stays. The file is written beside and swapped in. Tests: `tests/test_describe.py`. Source: Wikipedia, CC BY-SA 4.0; the page credits it. Run it again after any change to the catalogue's titles or pages: the tests check the ids, not the text.
+
 ## Rating page
 
-`rate.html` is one self-contained file. Answers are kept in the browser under the key `blind-ratings-v1` as `{R: {start id: {pick id: 2 | 1 | 0 | null}}, i: position}`; `null` is "Don't know". **Save ratings** downloads `R` as `ratings.json`.
+**Building it.** `python src/build_test.py` writes `rate.html` and `data/answer_key.json`. Every title shown, the starting titles too, gets its description from `data/descriptions.json`; if one has none, the build stops, names it and writes neither file. The starting titles are shuffled (seed 7) before any pool, so their order depends on the list of titles only, not on how many picks each has. The picks of one medium are sorted and then shuffled, so their order says nothing about methods. Each screen holds only `id, title, page, about, medium, groups`; every `<` in the data is escaped.
+
+`rate.html` is one self-contained file that asks nothing of any server. Every title links to its Wikipedia article and shows its description, as text. The answers are **Great** (3), **Good** (2), **Similar** (1), **Bad** (0) and **Don't know** (`null`), with their meanings (PLAN 1.8) on every screen. It credits Wikipedia (CC BY-SA 4.0).
+
+**Storage.** All key names come from one constant, `PREFIX='blind-ratings'`.
+
+| Key | Holds | The page |
+|---|---|---|
+| `blind-ratings-v1` | `{R: {start: {pick: 2, 1, 0 or null}}, i}`, written by the earlier page | only reads it |
+| `blind-ratings-v2` | `{ratings: {start: {pick: 3, 2, 1, 0 or null}}, rated_before_text_model?: [start ids]}` | reads and writes it |
+| `…-v1-damaged-N`, `…-v2-damaged-N` | the raw text of a value that couldn't be read in full | writes each different text once, never over another |
+
+**`sync()`** runs on opening, on every answer, on every move and on Save. It reads both keys afresh and layers, weakest first: the old answers converted (2 becomes 3; 0 and null stay; 1, "OK", is left out, so that pick is asked again); what this tab has seen; what `v2` holds now; this tab's clicks that haven't been stored yet, unless dropped (below). It writes `v2` only if the result differs from what is there. So:
+
+- **An answer in `v2` always beats the old one.** An old answer that `v2` lacks is copied at every `sync()`, also one the earlier page adds later. An old answer *changed* later is not copied over the earlier copy.
+- **Two tabs** don't wipe each other: a click replaces only its own pick in what is stored; what the tab remembers never goes over a stored answer, it only fills in what storage has lost. On one pick the later click wins **if each could be stored when it was made**; for a click that had to wait, see below. A tab shows the other's answers after its next click, move or Save; there is no storage listener.
+- **A click that has to wait** (storage full, blocked, or a damaged `v2` that can't be copied) is kept with what was stored for its pick at the click: `v2`'s value, else the old one converted; nothing stored is not the same as `null`. It is dropped if `v2` then holds something else for that pick, and the page shows the stored answer. So **it can lose although it was the later click**: if two tabs both wait on one pick, the one that stores first stays. A click made while storage can't be read is compared with what the tab last read or wrote; if the tab never read, any answer `v2` holds for that pick wins. **The limit:** an answer given again, or changed and changed back, can't be told from no answer, so the waiting click goes over it. Of two waiting clicks in one tab, the second replaces the first.
+- **Nothing is removed.** Answers to picks or titles no longer shown stay in `v2` and are exported, not shown.
+
+**`rated_before_text_model`** (D-11) is the starting titles that had any old answer, "OK" included. It is recorded the first time there are any, and never changed. A first visit without old answers records nothing (the export says `[]`), so old answers that turn up later, from an earlier page still open, are still recorded.
+
+**Damaged storage.** A value that isn't JSON, has the wrong shape or holds something off its scale: what can be read is used, the raw text is copied aside, and the page says so, and goes on saying so while a copy is there. If `v2` is damaged and can't be copied aside, it is not written over. `v1` is left as it is in every case. An unreadable old key records no titles as rated before.
+
+**Blocked or full storage.** If reading or writing fails, the page says that answers aren't being saved and to press Save ratings. The answers stay in the tab, are exported, and are stored at the next action once storage works, except a waiting click that is dropped because `v2` has another answer by then (above). With reading blocked, earlier answers can't be shown or exported (they stay where they are).
+
+**Moving about.** It opens at the first title without an answer to every pick (the first title if none is left). **Next unfinished** goes to the next such title, round to the start again, and is off when there is no other. "Finished" on the page means every pick answered; the scorer's "usable" (DESIGN §4) is stricter.
+
+**Save ratings** downloads `ratings.json`: exactly `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`, with every answer the page holds, shown or not.
 
 ## Scoring
 
@@ -106,8 +142,8 @@ Loose inspirations are left alone on purpose, and a shared game studio makes two
 
 | Format | Shape | Scale |
 |---|---|---|
-| Old (the page as it is today) | `{start: {pick: value}}` | 2, 1, 0 or null. 2 becomes 3. 1 ("OK") counts as not answered, because it will be asked again. The number on picks the verdict needs is printed as asked again, and the number on the titles of D-09 on its own line; those on picks no longer on the page are among the ignored ratings |
-| New (PLAN 1.3) | `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`; the last field is optional | 3, 2, 1, 0 or null (D-14) |
+| Old (the earlier page) | `{start: {pick: value}}` | 2, 1, 0 or null. 2 becomes 3. 1 ("OK") counts as not answered, because it will be asked again. The number on picks the verdict needs is printed as asked again, and the number on the titles of D-09 on its own line; those on picks no longer on the page are among the ignored ratings |
+| New (the page's Save ratings) | `{"version": 2, "ratings": {…}, "rated_before_text_model": [start ids]}`; the scorer takes the last field as optional, the page always writes it | 3, 2, 1, 0 or null (D-14) |
 
 `null` is "Don't know" and is an answer. It stops, naming what is wrong, on: any other version; an id that isn't in `data/catalogue.json`; a value the file's own scale doesn't have (also `true`, `"2"`, `2.0` and `NaN`); a top-level field of a new file other than the three above, so that a misspelt one doesn't pass for a missing one; any other shape; and an answer key in which a starting title doesn't have exactly the five methods.
 
@@ -123,7 +159,7 @@ Loose inspirations are left alone on purpose, and a shared game studio makes two
 
 ## Run it
 
-Python 3.12 at `/opt/anaconda3/bin/python`, with numpy, scikit-learn and pytest.
+Python 3.12 at `/opt/anaconda3/bin/python`, with numpy, scikit-learn and pytest. The page's tests also need [Node](https://nodejs.org) on `PATH` (no package); without it they fail, they are not skipped.
 
 ```
 python -m pytest -q tests        # offline, seconds
@@ -131,6 +167,7 @@ python src/recommend.py severance  # picks for one title; spoils the blind test 
 python src/score.py <ratings>     # the verdict; the first one is saved for good
 python feasibility/power_simulation.py  # the tables of RESULTS R7, about two minutes
 python src/catalogue.py          # network only for what the cache lacks; exits 1 and writes nothing on a problem
+python src/describe.py           # cached pages only; needed again whenever the catalogue's titles or pages change
 python src/embed.py              # local Ollama; needed again whenever the catalogue's titles or texts change
 ```
 

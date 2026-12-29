@@ -35,7 +35,7 @@ def test_all_five_methods_are_listed_without_the_file(path):
 
 def test_missing_file_stops_the_pool_and_says_how_to_make_it(path):
     with pytest.raises(ValueError, match=r"embeddings\.npz.*src/embed\.py"):
-        build_test.build(recommend.Catalogue.load())
+        build_test.build(recommend.Catalogue.load(), {})
 
 
 # ---- the vectors file ----
