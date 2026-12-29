@@ -17,7 +17,7 @@ This page is a test of the engine, not the product.
 
 1. Open `rate.html` in a browser and rate the picks. You aren't told which method chose what.
 2. Finish as many of the 50 starting titles as you can. **30 is the minimum for a verdict, and more is better.** Answers save themselves.
-3. When you are done rating, press **Save ratings**, then run `python src/score.py ~/Downloads/ratings.json`. **The first verdict is final:** it is given the first time you score 30 usable titles or more, and rating more afterwards doesn't replace it.
+3. When you are done rating, press **Save ratings**, then run `python src/score.py` with the file it just saved. If your Downloads folder already holds an older `ratings.json`, the new one has another name, such as `ratings (1).json`: use the newest. **The first verdict is final:** it is given the first time you score 30 usable titles or more, and rating more afterwards doesn't replace it.
 
 To stay blind, don't open anything in `data/`, and don't run `src/recommend.py` on a starting title until you've finished.
 

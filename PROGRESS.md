@@ -10,7 +10,7 @@
 
 Every step of T1 is built, reviewed and committed on `xm-t1-blind-test`, and the page is rebuilt and frozen. Left:
 
-1. **Audit of the whole branch** (`reviewer` with `AUDIT`, range `main..xm-t1-blind-test`). Findings go through the usual loop.
+1. **Audit of the whole branch: PASS** (2026-12-28, no blockers). Its notes are fixed, or listed under Leftovers.
 2. **The user's yes to merge into `main`.** Before they open the new page, they press **Save ratings** once on the old one, as a backup.
 3. After the merge, the user opens `rate.html` in the browser they rated in and checks that their earlier answers are there. If they aren't, stop: nothing is lost (the old key is never written, and the saved file is a second copy).
 4. Then T2: the user rates.
@@ -53,7 +53,10 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 - **Rating effort:** at the current rate, 30 usable titles means rating about 38 of 50 (RESULTS R6).
 - **Weak tests are what fails reviews here.** All four full-review FAILs in 1.4 and 1.5 were for tests that a broken version would pass, never for wrong behaviour. Ask the builder from the start to break every line it adds or changes, one at a time, and to use realistic test data (real method names, texts longer than the 3,000-character fallback).
 - **Agents:** both are listed by name in the app. If not, see the fallback in ENGINEERING §11.1.
-- **Leftovers** (not blocking): no test notices if a `same_story.json` group only joins across media; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
+- **Per-method counts of the rebuild** are in `data/rebuild_counts.md`. Never quote them to the user before the verdict (I1). The research report in the repo folder (line 105) also ties some title pairs to an early method.
+- **Before removing the task worktree,** copy its `data/cache/` to the main checkout: it has 78 files against 65, and `src/describe.py` needs them.
+- **Before any push:** older commits of the task branch hold a local folder path in the build log. Removing it from history needs a rewrite, and the user's yes.
+- **Leftovers** (not blocking): no test ties the committed `rate.html` to `data/answer_key.json` (they agreed at the audit); no test notices if a `same_story.json` group only joins across media; the audit of the whole branch should look at 1.5 again, because its last review was a focused one.
 - **Debatable pairs, left alone:** still joined: *Daredevil* / *Black Panther*, *Excalibur* / *The Once and Future King*, the *Iliad* / *Odyssey*. Still apart: *The Way of Kings* / *Mistborn*, *Ico* / *Shadow of the Colossus* / *The Last Guardian*. The user has been told and hasn't asked for a change.
 - **Known limits of the story text:** some writing about the making of a work remains; *Fargo* keeps its "true story" disclaimer; most of *The First Law*'s text is about the later stand-alone books. No rule is written for one title.
 - **UNVERIFIED test fake:** a page with no Wikidata item in `tests/test_catalogue.py`; no cached page lacks one.
@@ -94,3 +97,4 @@ The 30-title minimum was confirmed for the new scale on 2026-12-28 (D-08). The u
 | 2026-12-28 | T1/1.2 closed: "Don't know" added to the simulation, interval pinned (second FAIL, then PASS on a focused review) | `4d12985` (branch) |
 | 2026-12-28 | T1/1.3b built (interrupted once by a usage limit), reviewed (FAIL, then PASS) and checked in a browser | `f5e994f` (branch) |
 | 2026-12-28 | T1/1.6: catalogue, descriptions, vectors and page rebuilt; 1,203 picks to rate | `06b1228` (branch) |
+| 2026-12-28 | Audit of the whole T1 branch: PASS. Waiting for the user's yes to merge | this commit |
