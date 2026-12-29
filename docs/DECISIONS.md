@@ -149,3 +149,11 @@ Format: **D-nn — title** (date, who decided) · Decision · Alternatives · Wh
 - **Alternatives:** one step at a time per task, as before.
 - **Also decided the same day:** after the second FAIL of steps 1.2 and 1.3a, the user chose a focused review of each last fix, as in 1.5. The audit of the whole branch covers both again.
 - **Where:** ENGINEERING §2.3 and §11.3.
+
+**D-19 — The tests may use Node** (2026-12-28, user)
+
+- **Decision:** tests of the rating page run its real JavaScript with the Node already installed on the user's Mac. Nothing is downloaded, no npm package is used, and the page itself doesn't need it.
+- **Alternatives:** a browser check by hand only, which protects nothing after the next change.
+- **Why:** the page handles the user's saved answers (I2), and a returning visit with old answers has to be tested (P6).
+- **Limits:** whoever runs the tests needs Node. Without it they fail with a message and are not skipped. A real browser is still checked by hand.
+- **Where:** PLAN 1.3b; README, Setup.
